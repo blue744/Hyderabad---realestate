@@ -1,5 +1,5 @@
 {
-  "updatedAt": "Nov 27, 2026",
+  "updatedAt": "Dec 2, 2026",
   "projects": [
     {
       "id": "my-home-apas",
@@ -1258,12 +1258,12 @@
         "3"
       ],
       "bhkLabel": "3 BHK",
-      "areaLabel": "2,010 – 2,725 sq.ft",
+      "areaLabel": "2,010 – 2,890 sq.ft",
       "defaultSqft": 2010,
-      "rateSqft": 7000,
-      "minCr": 1.41,
-      "maxCr": 1.91,
-      "note": "High-rise 3 BHK apartments near Kollur ORR Exit.",
+      "rateSqft": 8650,
+      "minCr": 1.74,
+      "maxCr": 2.5,
+      "note": "High-rise 3 BHK apartments in Osman Nagar / Kollur ORR belt (2 towers, 36 floors, 570 units across 3.76 acres); ~75% open space and 48,000 sq.ft clubhouse (updated Dec 2026).",
       "clubhouse": {
         "size": "G+5 (20.4m height, within 2,00,000 sq.ft lifestyle zone)",
         "details": "Double-height glass-walled G+5 clubhouse with rooftop pool, gym, double-height badminton court, banquet hall, mini theatres, indoor games, co-working & business centre, library, crèche, guest rooms, sauna/steam, and clinic."
@@ -1277,7 +1277,11 @@
         "Co-Working Space, Business Centre & Library",
         "Amphitheatre, Party Lawn & Pet Park",
         "6-Level Base Parking & 24/7 CCTV"
-      ]
+      ],
+      "photo": "https://www.homznspace.com/wp-content/uploads/2025/12/Vaishno-Skyvue-Osman-Nagar-Hyderabad.jpg",
+      "city": "Hyderabad",
+      "reraPortalUrl": "https://rerait.telangana.gov.in/",
+      "sourceUrl": "https://www.homznspace.com/vaishno-skyvue-osman-nagar-hyderabad/"
     },
     {
       "id": "bhavya-evora",
@@ -6256,7 +6260,7 @@
       "rera": "PRM/KA/RERA/1251/309/PR/251126/009131",
       "reraPortalUrl": "https://rera.karnataka.gov.in/",
       "status": "New Launch",
-      "startDate": "Nov 2026",
+      "startDate": "Dec 2026",
       "endDate": "Sep 2031",
       "endYear": 2031,
       "endSort": 203109,
@@ -6275,7 +6279,7 @@
         "https://purvahorizon.co/wp-content/uploads/2026/04/Purva-Horizon-Main-Elevation-Image-1024x474.webp",
         "https://www.purvashorizon.com/images/puravankara-limited/purva-horizon-photos_hero.webp"
       ],
-      "note": "K-RERA registered Nov 25, 2026 (formerly Purva Codename Hennur); 192 low-density homes across 2.98 acres in 1 tower (2 wings, 3B+G+24 floors), ~1 km from Hennur ORR junction.",
+      "note": "K-RERA registered Nov 25, 2026; Puravankara announced official launch on Dec 5, 2026 (formerly Purva Codename Hennur). 192 low-density homes across 2.98 acres in 1 tower (2 wings, 3B+G+24 floors), ~1 km from Hennur ORR junction.",
       "clubhouse": {
         "size": "~20,000 sq.ft Clubhouse",
         "details": "Multi-level clubhouse with gymnasium, swimming pool, indoor games, multipurpose hall, and ~80% open landscaped greens."
@@ -6903,9 +6907,737 @@
         "24/7 Security & Power Backup"
       ],
       "sourceUrl": "https://www.99acres.com/hcbs-auroville-sector-103-gurgaon-npxid-r397755"
+    },
+    {
+      "id": "my-home-vyoma-nanakramguda",
+      "name": "My Home Vyoma",
+      "propertyType": "Apartment",
+      "locality": "Financial District",
+      "zone": "West",
+      "city": "Hyderabad",
+      "builder": "My Home Constructions",
+      "rera": "P02400010883",
+      "reraPortalUrl": "https://rera.telangana.gov.in/",
+      "status": "New Launch",
+      "startDate": "Nov 2026",
+      "endDate": "Feb 2031",
+      "endYear": 2031,
+      "endSort": 203102,
+      "bhks": [
+        3,
+        4
+      ],
+      "bhkLabel": "3 & 4 BHK",
+      "areaLabel": "2,606 – 9,328 sq.ft",
+      "defaultSqft": 3195,
+      "rateSqft": 11200,
+      "minCr": 2.94,
+      "maxCr": 4.74,
+      "photo": "https://backend.myhomeconstructions.com/uploads/Vyoma_Web_Banner_Mobile_500x800_27112026_0a5d8d600b.jpg?v=1795766781746",
+      "photos": [
+        "https://backend.myhomeconstructions.com/uploads/Vyoma_Web_Banner_Mobile_500x800_27112026_0a5d8d600b.jpg?v=1795766781746",
+        "https://newprojects.99acres.com/projects/projectHighlightStory/wvytysk_1792834319_868421479_med.jpg"
+      ],
+      "note": "22.34-acre ultra-luxury lakefront community in Nanakramguda/Financial District with 12 G+50 towers (2,360 units) and 83% open area.",
+      "clubhouse": {
+        "size": "1,00,000+ sq.ft (2 Clubhouses)",
+        "details": "Two grand Club Vyoma clubhouses spanning over 1,00,000 sq.ft with cascading swimming pools, gymnasium, indoor badminton courts, yoga & meditation zone, guest rooms, and central landscape."
+      },
+      "amenities": [
+        "2 Clubhouses (1,00,000+ sq.ft)",
+        "83% Open Green Area",
+        "Cascading Swimming Pools",
+        "Indoor Badminton Courts",
+        "Gymnasium",
+        "Yoga & Meditation Zone",
+        "Cricket Practice Pitch",
+        "24/7 Security & CCTV"
+      ],
+      "sourceUrl": "https://www.myhomeconstructions.com/my-home-vyoma"
+    },
+    {
+      "id": "dsr-infinity-madinaguda",
+      "name": "DSR Infinity",
+      "propertyType": "Apartment",
+      "locality": "Madinaguda",
+      "zone": "West",
+      "city": "Hyderabad",
+      "builder": "DSR Infrastructure",
+      "rera": "P02400011218",
+      "reraPortalUrl": "https://rera.telangana.gov.in/",
+      "status": "New Launch",
+      "startDate": "Oct 2026",
+      "endDate": "Jul 2031",
+      "endYear": 2031,
+      "endSort": 203107,
+      "bhks": [
+        2,
+        2.5,
+        3,
+        3.5,
+        4
+      ],
+      "bhkLabel": "2, 2.5, 3, 3.5 & 4 BHK",
+      "areaLabel": "1,450 – 3,033 sq.ft",
+      "defaultSqft": 1797,
+      "rateSqft": 9020,
+      "minCr": 1.29,
+      "maxCr": 2.73,
+      "photo": "https://newprojects.99acres.com/projects/projectHighlightStory/8zz1xur_1791383261_856596577_med.jpg",
+      "photos": [
+        "https://newprojects.99acres.com/projects/projectHighlightStory/8zz1xur_1791383261_856596577_med.jpg",
+        "https://assets.nobroker.in/media/building/8aa9a8f89ee31775019ee3af842d3f7a/images/8aa9a8f89ee31775019ee3af842d3f7a_project_image_YB5xzSuiUz1789994194774_89991_iris_medium.jpg"
+      ],
+      "note": "~11-acre high-rise residential community in Madinaguda–Kondapur corridor with 5–6 towers rising 38–49 floors.",
+      "clubhouse": {
+        "size": "Dedicated Clubhouse Block",
+        "details": "Dedicated clubhouse block across ~11 acres with gymnasium, indoor games, jogging track, common garden, children's play area, and 24/7 CCTV security."
+      },
+      "amenities": [
+        "Dedicated Clubhouse",
+        "Gymnasium",
+        "Indoor Games",
+        "Jogging Track",
+        "Children's Play Area",
+        "Landscaped Garden",
+        "Rain Water Harvesting",
+        "24/7 CCTV & Security"
+      ],
+      "sourceUrl": "https://www.99acres.com/dsr-infinity-madinaguda-hyderabad-npxid-r473070"
+    },
+    {
+      "id": "serene-bilvani-one-shankarpally",
+      "name": "Serene Bilvani One",
+      "propertyType": "Apartment",
+      "locality": "Shankarpally",
+      "zone": "West",
+      "city": "Hyderabad",
+      "builder": "Serene Communities & Sri Bilvani Homes",
+      "rera": "P02400007448",
+      "reraPortalUrl": "https://rera.telangana.gov.in/",
+      "status": "Under Construction",
+      "startDate": "Oct 2025",
+      "endDate": "Nov 2027",
+      "endYear": 2027,
+      "endSort": 202711,
+      "bhks": [
+        2,
+        3
+      ],
+      "bhkLabel": "2 & 3 BHK (Senior Living)",
+      "areaLabel": "1,025 – 1,400 sq.ft",
+      "defaultSqft": 1025,
+      "rateSqft": 5854,
+      "minCr": 0.6,
+      "maxCr": 0.85,
+      "photo": "https://serenecommunities.in/wp-content/themes/columbia/images/bilvanione/banner-desktop.jpg",
+      "photos": [
+        "https://serenecommunities.in/wp-content/themes/columbia/images/bilvanione/banner-desktop.jpg",
+        "https://www.roofandfloor.com/project/7823/gallery/Serene_Bilvani_One_1.png"
+      ],
+      "note": "3.07-acre integrated senior-living community in Shankarpally with 3 low-rise 5-floor towers (265 residences) and KITES Senior Care oversight.",
+      "clubhouse": {
+        "size": "Senior Wellness Clubhouse",
+        "details": "24x7 KITES health & wellness centre, physiotherapy & spa, bistro & cafe, senior-friendly gym, swimming pool, AV room, multipurpose hall, and sensory therapy garden."
+      },
+      "amenities": [
+        "24x7 Health & Wellness Centre",
+        "Senior-Friendly Gym",
+        "Swimming Pool",
+        "Bistro & Cafe",
+        "Physiotherapy & Spa",
+        "Sensory Therapy Garden",
+        "Multipurpose & AV Hall",
+        "24/7 Security"
+      ],
+      "sourceUrl": "https://synergyinfracon.com/news/serene-bilvani-one-rera-registration-what-hyderabad-buyers-should-check"
+    },
+    {
+      "id": "suraj-nova-mahim-west",
+      "name": "Suraj Nova",
+      "propertyType": "Apartment",
+      "locality": "Mahim West",
+      "zone": "South-Central",
+      "city": "Mumbai",
+      "builder": "Suraj Estate Developers",
+      "rera": "PR1170002602806",
+      "reraPortalUrl": "https://maharera.maharashtra.gov.in/",
+      "status": "New Launch",
+      "startDate": "Nov 2026",
+      "endDate": "Dec 2030",
+      "endYear": 2030,
+      "endSort": 203012,
+      "bhks": [
+        1,
+        2
+      ],
+      "bhkLabel": "1 & 2 BHK",
+      "areaLabel": "374 – 600 sq.ft (Carpet)",
+      "defaultSqft": 374,
+      "rateSqft": 47700,
+      "minCr": 1.94,
+      "maxCr": 3.01,
+      "note": "Compact G+21 single-tower launch off LJ Road in Mahim West on 0.5 acres with 6 podium parking levels and Metro Line 3 access.",
+      "clubhouse": {
+        "size": "Fitness & Podium Amenities",
+        "details": "Dedicated entrance lobby, gymnasium, and 6 levels of podium parking below habitable floors starting from level 7."
+      },
+      "amenities": [
+        "Gymnasium",
+        "Dedicated Entrance Lobby",
+        "6-Level Podium Parking",
+        "Metro Line 3 Access",
+        "24/7 Security"
+      ],
+      "sourceUrl": "https://synergyinfracon.com/projects/suraj-nova"
+    },
+    {
+      "id": "avhad-homestead-mahim-west",
+      "name": "Avhad Homestead",
+      "propertyType": "Apartment",
+      "locality": "Mahim West",
+      "zone": "South-Central",
+      "city": "Mumbai",
+      "builder": "Avhad Group (Hrub Builders LLP)",
+      "rera": "PR1170002601379",
+      "reraPortalUrl": "https://maharera.maharashtra.gov.in/",
+      "status": "New Launch",
+      "startDate": "Jul 2026",
+      "endDate": "Dec 2029",
+      "endYear": 2029,
+      "endSort": 202912,
+      "bhks": [
+        1,
+        2
+      ],
+      "bhkLabel": "1 & 2 BHK",
+      "areaLabel": "445 – 717 sq.ft (Carpet)",
+      "defaultSqft": 445,
+      "rateSqft": 47018,
+      "minCr": 2.16,
+      "maxCr": 3.46,
+      "photo": "https://avhadgroup.com/wp-content/uploads/2026/10/Cam_09_Final-scaled.webp",
+      "photos": [
+        "https://avhadgroup.com/wp-content/uploads/2026/10/Cam_09_Final-scaled.webp",
+        "https://cdn.blox.xyz/projects-2x/avhad-group-avhad-homestead-elevation-1787315165.webp"
+      ],
+      "note": "Boutique 24-unit residential tower on 0.22 acres in Mahim West with covered parking, sea-view layouts, and MahaRERA completion listed as Dec 2029 / Apr 2030.",
+      "clubhouse": {
+        "size": "Rooftop & Fitness Amenities",
+        "details": "Compact boutique tower in Mahim West with covered parking, fitness centre, landscaped terrace seating, and 24/7 CCTV security."
+      },
+      "amenities": [
+        "Covered Car Parking",
+        "Fitness Centre",
+        "Landscaped Terrace",
+        "High-Speed Elevators",
+        "24/7 CCTV & Security"
+      ],
+      "sourceUrl": "https://www.99acres.com/avhad-homestead-mahim-south-mumbai-npxid-r472189"
+    },
+    {
+      "id": "avhad-bayline-residences-mahim-west",
+      "name": "Avhad Bayline Residences",
+      "propertyType": "Apartment",
+      "locality": "Mahim West",
+      "zone": "South-Central",
+      "city": "Mumbai",
+      "builder": "Avhad Group",
+      "rera": "PM1171012502324",
+      "reraPortalUrl": "https://maharera.maharashtra.gov.in/",
+      "status": "New Launch",
+      "startDate": "Aug 2026",
+      "endDate": "Dec 2031",
+      "endYear": 2031,
+      "endSort": 203112,
+      "bhks": [
+        2,
+        3
+      ],
+      "bhkLabel": "2 & 3 BHK",
+      "areaLabel": "762 – 1,256 sq.ft (Carpet)",
+      "defaultSqft": 762,
+      "rateSqft": 54538,
+      "minCr": 3.99,
+      "maxCr": 6.85,
+      "photo": "https://pub-e6c778994f1a4c219002a8c17aded350.r2.dev/projects/33642/avhad-bayline-residences-mahim-tower.webp",
+      "photos": [
+        "https://pub-e6c778994f1a4c219002a8c17aded350.r2.dev/projects/33642/avhad-bayline-residences-mahim-tower.webp",
+        "https://newprojects.99acres.com/projects/projectHighlightStory/h9tg3vn_1782317017_782874428_med.jpg"
+      ],
+      "note": "Single-tower 0.85-acre development off LJ Road near Shitladevi Metro Station in Mahim West (target possession Dec 2030; MahaRERA Dec 2031).",
+      "clubhouse": {
+        "size": "Fitness & Lifestyle Deck",
+        "details": "Includes gymnasium, dance/fitness studio, landscaped podium deck, and 24/7 CCTV security."
+      },
+      "amenities": [
+        "Gymnasium",
+        "Landscaped Podium",
+        "Metro Station Access",
+        "Covered Car Parking",
+        "24/7 CCTV & Security"
+      ],
+      "sourceUrl": "https://www.99acres.com/avhad-bayline-residences-mahim-west-south-mumbai-npxid-r461426"
+    },
+    {
+      "id": "birla-punya-sangamwadi-pune",
+      "name": "Birla Punya (Phase 1)",
+      "propertyType": "Apartment",
+      "locality": "Sangamwadi",
+      "zone": "Central",
+      "city": "Pune",
+      "builder": "Birla Estates",
+      "rera": "P52100079533",
+      "reraPortalUrl": "https://maharera.maharashtra.gov.in/",
+      "status": "Under Construction",
+      "startDate": "Mar 2025",
+      "endDate": "Dec 2029",
+      "endYear": 2029,
+      "endSort": 202912,
+      "bhks": [
+        2,
+        3,
+        4
+      ],
+      "bhkLabel": "2, 3 & 4 BHK",
+      "areaLabel": "869 – 1,735 sq.ft (Carpet)",
+      "defaultSqft": 869,
+      "rateSqft": 20700,
+      "minCr": 1.8,
+      "maxCr": 4.85,
+      "photo": "https://housing-images.n7net.in/4f2250e8/466d887c42cd46cc84eaeb714cc2341f/v0/large/birla_punya_phase_1-sangamvadi-pune-birla_estates_pvt_ltd.jpeg",
+      "photos": [
+        "https://housing-images.n7net.in/4f2250e8/466d887c42cd46cc84eaeb714cc2341f/v0/large/birla_punya_phase_1-sangamvadi-pune-birla_estates_pvt_ltd.jpeg",
+        "https://newprojects.99acres.com/projects/projectHighlightStory/0jhloel_1782340110_782950394_med.jpg"
+      ],
+      "note": "Central Pune development at Sangamwadi / Bund Garden with 50% open area and direct metro connectivity (target Dec 2029; MahaRERA Sep 2031).",
+      "clubhouse": {
+        "size": "Central Pune Clubhouse",
+        "details": "Includes swimming pool, gymnasium, landscaped central greens (50% open area), multipurpose hall, and 24/7 security."
+      },
+      "amenities": [
+        "Clubhouse",
+        "50% Open Area",
+        "Swimming Pool",
+        "Gymnasium",
+        "Metro Connectivity",
+        "24/7 Security"
+      ],
+      "sourceUrl": "https://www.99acres.com/birla-punya-sangamvadi-pune-npxid-r441090"
+    },
+    {
+      "id": "sapphire-by-auro-realty-kondapur",
+      "city": "Hyderabad",
+      "name": "Sapphire by Auro Realty",
+      "propertyType": "Apartment",
+      "locality": "Kondapur (Serilingampally)",
+      "zone": "West",
+      "builder": "Auro Realty Pvt Ltd",
+      "rera": "P02400011463",
+      "reraPortalUrl": "https://rerait.telangana.gov.in/",
+      "status": "New Launch",
+      "startDate": "Nov 2026",
+      "endDate": "Nov 2031",
+      "endYear": 2031,
+      "endSort": 203111,
+      "bhks": [
+        "3",
+        "4"
+      ],
+      "bhkLabel": "3 & 4 BHK",
+      "areaLabel": "2,281 - 3,286 sq.ft",
+      "defaultSqft": 2281,
+      "rateSqft": 9200,
+      "minCr": 2.09,
+      "maxCr": 3.64,
+      "photo": "https://aurorealty.com/images/projectbanner/1795287388hero-aerial.jpg",
+      "photos": [
+        "https://aurorealty.com/images/projectbanner/1795287388hero-aerial.jpg",
+        "https://www.aurosapphire.in/images/gallery/auro-sapphire-aerial-view.webp"
+      ],
+      "note": "TG-RERA registered Nov 26, 2026; four G+47 towers (Arena, Elite, Summit & Crown) with ~1,296 homes across 8.01 acres opposite Hyderabad Central University on Old Mumbai Road, featuring a residence-free ground floor.",
+      "clubhouse": {
+        "size": "60,000+ sq.ft Clubhouse (Club Sapphire)",
+        "details": "G+4 level clubhouse plus 44,000 sq.ft of tower-level stilt amenities and 2,35,000+ sq.ft of landscaped outdoor spaces, including swimming pool, mini theater, cricket nets, pickleball court, skating rink, climbing wall, and pet park."
+      },
+      "amenities": [
+        "60,000+ sq.ft Clubhouse",
+        "Swimming Pool",
+        "Mini Theater",
+        "Cricket Practice Nets",
+        "Pickleball & Multipurpose Court",
+        "Skating Rink & Climbing Wall",
+        "Pet Park",
+        "Miyawaki Plantation",
+        "24/7 Security"
+      ],
+      "sourceUrl": "https://aurorealty.com/residential-projects/sapphire"
+    },
+    {
+      "id": "experion-emerelle-reserve-sector-88a",
+      "city": "Delhi-NCR",
+      "name": "Experion Emerelle Reserve",
+      "propertyType": "Apartment",
+      "locality": "Sector 88A, Dwarka Expressway",
+      "zone": "Gurugram",
+      "builder": "Experion Developers Pvt Ltd",
+      "rera": "RC/REP/HARERA/GGM/1104/836/2026/76",
+      "reraPortalUrl": "https://haryanarera.gov.in/",
+      "status": "New Launch",
+      "startDate": "Nov 2026",
+      "endDate": "Sep 2034",
+      "endYear": 2034,
+      "endSort": 203409,
+      "bhks": [
+        "3",
+        "4"
+      ],
+      "bhkLabel": "3, 3.5 & 4 BHK",
+      "areaLabel": "970 - 1,577 sq.ft (Carpet)",
+      "defaultSqft": 970,
+      "rateSqft": 18000,
+      "minCr": 3.5,
+      "maxCr": 5.89,
+      "photo": "https://backend.grrowpro.com/uploads/media/experion-emerelle-reserve-1793796132812-416085.webp",
+      "photos": [
+        "https://backend.grrowpro.com/uploads/media/experion-emerelle-reserve-1793796132812-416085.webp",
+        "https://100acress.s3.us-east-1.amazonaws.com/watermark-projects/1795690251122-1795690250477-nrslfh8w-g1.webp"
+      ],
+      "note": "HRERA Gurugram registered Nov 16, 2026 (certificate uploaded Nov 20, 2026); Phase 1 covers 320 apartments in two towers on 7.10 acres (7.82-acre licensed TOD site) in Sector 88A, Gurugram. Indicative channel quotes start around ₹3.50 Cr (official price sheet awaited).",
+      "clubhouse": {
+        "size": "Dedicated 0.363-Acre Clubhouse Zone",
+        "details": "Planned clubhouse parcel (0.363 acres in HRERA layout) alongside 1.116 acres of parks and playgrounds, basement/podium/stilt levels, and 5 lifts per residential tower."
+      },
+      "amenities": [
+        "Dedicated Clubhouse",
+        "1.116 Acres Parks & Playgrounds",
+        "High-Speed Lifts (5 per Tower)",
+        "Podium & Stilt Greens",
+        "Basement Parking",
+        "24/7 Security"
+      ],
+      "sourceUrl": "https://propertynivesh.in/experion-emerelle-reserve-dwarka-expressway-sector-88a"
+    },
+    {
+      "id": "embassy-citadel-worli-mumbai",
+      "city": "Mumbai",
+      "name": "Embassy Citadel",
+      "propertyType": "Apartment",
+      "locality": "Worli (Dr. E. Moses Road)",
+      "zone": "South Mumbai",
+      "builder": "Embassy Developments Ltd",
+      "rera": "PR1170002501931",
+      "reraPortalUrl": "https://maharera.maharashtra.gov.in/",
+      "status": "Under Construction",
+      "startDate": "Dec 2025",
+      "endDate": "Jun 2034",
+      "endYear": 2034,
+      "endSort": 203406,
+      "bhks": [
+        "3",
+        "4",
+        "5"
+      ],
+      "bhkLabel": "3, 4 & 5 BHK",
+      "areaLabel": "1,739 - 5,560 sq.ft (Carpet)",
+      "defaultSqft": 1739,
+      "rateSqft": 75000,
+      "minCr": 13.05,
+      "maxCr": 40.39,
+      "photo": "https://newprojects.99acres.com/projects/equinox_india_infraestate_limited/embassy_citadel/khgsglj_1791502291_857622135_med.jpg",
+      "photos": [
+        "https://newprojects.99acres.com/projects/equinox_india_infraestate_limited/embassy_citadel/khgsglj_1791502291_857622135_med.jpg",
+        "https://www.mumbaipropertyexchange.com/img/projects/33676/1.webp"
+      ],
+      "note": "Landmark ~300m single-tower G+81 floor ultra-luxury development in Worli with full upfront 81-floor approvals (316 residences including 2 triplex mansions), 12-ft floor-to-ceiling height, and ₹1,600 Cr+ sales achieved.",
+      "clubhouse": {
+        "size": "1,20,000 sq.ft Lifestyle Spine & 5-Level Clubhouse",
+        "details": "Seven-floor multi-generational lifestyle spine featuring a 5-level clubhouse, 79th-floor Sky Lounge, bowling alley, golf & cricket simulators, padel/pickleball courts, hydrotherapy spa, and mini theatre."
+      },
+      "amenities": [
+        "1,20,000 sq.ft Amenity Spine",
+        "79th-Floor Sky Lounge",
+        "Swimming Pool & Hydrotherapy",
+        "Padel & Pickleball Courts",
+        "Bowling Alley & Mini Theatre",
+        "Golf & Cricket Simulators",
+        "7 Guest Suites",
+        "24/7 Security"
+      ],
+      "sourceUrl": "https://www.99acres.com/embassy-citadel-lower-parel-south-mumbai-npxid-r459618"
     }
   ],
   "news": [
+    {
+      "id": "news-tgrera-qpr-module-dec2026",
+      "date": "Dec 2, 2026",
+      "city": "Hyderabad",
+      "category": "Policy & RERA",
+      "title": "TGRERA to Launch New QPR Module & Promoter/Agent Connect on Dec 3",
+      "summary": "Telangana RERA will activate its upgraded Quarterly Progress Report (QPR) module along with TGRERA Promoter Connect and Agent Connect at 2:00 PM on Dec 3, 2026 to streamline compliance filings.",
+      "sourceName": "PropNewz",
+      "url": "https://www.propnewz.com/blog/tgrera-new-qpr-module-3-december-2026-how-hyderabad-buyers-check-project-registration-survey-number-search-revoked-list-10-percent-advance-hyderabad-buyer-2026-12-02"
+    },
+    {
+      "id": "news-gurugram-price-rally-anarock-dec2026",
+      "date": "Dec 2, 2026",
+      "city": "Delhi-NCR",
+      "category": "Market Trends",
+      "title": "Gurugram Residential Capital Values More Than Double to ₹13,350/sq.ft: ANAROCK",
+      "summary": "ANAROCK data shows Gurugram average residential prices climbed from ₹6,150/sq.ft in 2019 to ₹13,350/sq.ft in Q2 2026, shifting buyer focus toward Dwarka Expressway and SPR infrastructure corridors.",
+      "sourceName": "The Realty Today",
+      "url": "https://therealtytoday.com/news/property-price/after-a-sharp-property-price-rally-what-will-drive-gurugrams-next-real-estate-growth-phase"
+    },
+    {
+      "id": "news-maharera-30day-conciliation-dec2026",
+      "date": "Dec 1, 2026",
+      "city": "Pune",
+      "category": "Policy & RERA",
+      "title": "MahaRERA Halves Homebuyer-Builder Conciliation Period to 30 Days",
+      "summary": "MahaRERA cut the conciliation window from 60 to 30 days and removed the 30-day extension clause, reducing maximum conciliation duration from ~105 days to ~45 days across Pune and Mumbai.",
+      "sourceName": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/city/pune/maharera-halves-conciliation-period-for-homebuyer-builder-disputes-to-30-days/amp_articleshow/136306921.cms"
+    },
+    {
+      "id": "news-embassy-citadel-1600cr-worli-dec2026",
+      "date": "Dec 1, 2026",
+      "city": "Mumbai",
+      "category": "New Launches",
+      "title": "Embassy Citadel in Worli Secures Full 81-Floor Clearance & Hits ₹1,600 Cr Sales",
+      "summary": "Embassy Developments received full upfront approvals for all 81 floors of its 300m Worli luxury tower (278+ residences) and clocked ₹1,600 crore in sales.",
+      "sourceName": "Construction Week India",
+      "url": "https://www.constructionweekonline.in/business/embassy-hits-%E2%82%B91600-cr-sales-at-worli-project"
+    },
+    {
+      "id": "news-hmda-110-plots-eauction-dec2026",
+      "date": "Dec 1, 2026",
+      "city": "Hyderabad",
+      "category": "Market Trends",
+      "title": "HMDA Schedules Dec 14–21 e-Auction for 110 Plots & Parcels Across Hyderabad",
+      "summary": "HMDA notified an MSTC e-auction for 110 residential plots and parcels across Mokila, Shabad, Thurkayamjal, Khanamet, and Kistareddypet, with registration closing Dec 11–19.",
+      "sourceName": "HMDA / SarkariProperty",
+      "url": "https://www.hmda.gov.in/auctions/"
+    },
+    {
+      "id": "news-hrera-5pct-retention-review-dec2026",
+      "date": "Dec 1, 2026",
+      "city": "Delhi-NCR",
+      "category": "Policy & RERA",
+      "title": "Haryana RERA Considers Dropping 5% Post-OC Retention Rule in Gurugram",
+      "summary": "HRERA's Gurugram bench is reviewing whether to drop or replace the 5% post-occupancy-certificate project-cost retention hold with a bank guarantee, and floated a 30-day QPR filing window, subject to Punjab & Haryana High Court review.",
+      "sourceName": "Synergy Infracon / ET Realty",
+      "url": "https://synergyinfracon.com/news/gurugram-developers-may-free-up-5-retention-after-occupancy-certificate"
+    },
+    {
+      "id": "news-banks-raise-mclr-ahead-rbi-dec2026",
+      "date": "Dec 1, 2026",
+      "city": "National",
+      "category": "Finance & Rates",
+      "title": "Seven Major Banks Raise MCLR Lending Rates Ahead of RBI's Dec 2–4 MPC Meet",
+      "summary": "SBI, HDFC Bank, PNB, Canara Bank, Bank of India, Indian Bank, and Bank of Baroda raised MCLR rates by 5–20 bps across tenures ahead of the RBI MPC policy decision, lifting median 1-year MCLR to 8.70%.",
+      "sourceName": "ET BFSI",
+      "url": "https://bfsi.economictimes.indiatimes.com/articles/banks-raise-lending-rates-ahead-of-rbis-december-policy-decision/136311248"
+    },
+    {
+      "id": "news-mumbai-registrations-nov-2026",
+      "date": "Nov 30, 2026",
+      "city": "Mumbai",
+      "category": "Market Trends",
+      "title": "Mumbai Property Registrations Dip 11% YoY to 10,929 Units in Nov: Knight Frank",
+      "summary": "Mumbai (BMC region) recorded 10,929 residential and commercial property registrations in November 2026, down 11% from 12,219 units a year ago on a high base effect, per Knight Frank India.",
+      "sourceName": "Rediff / PTI",
+      "url": "https://money.rediff.com/news/market/mumbai-property-registrations-drop-11-in-nov-knight-frank/59082520261130"
+    },
+    {
+      "id": "news-hyderabad-registrations-unsold-nov2026",
+      "date": "Nov 30, 2026",
+      "city": "Hyderabad",
+      "category": "Market Trends",
+      "title": "Hyderabad Logs 61,033 Home Registrations in Jan–Oct 2026 as Inventory Rises",
+      "summary": "Knight Frank India data shows Hyderabad recorded 61,033 residential registrations in Jan–Oct 2026 (-1% YoY), while unsold inventory rose 7% YoY and Quarters to Sell edged up to 6.1 quarters.",
+      "sourceName": "Telangana Today",
+      "url": "https://telanganatoday.com/residential-property-market"
+    },
+    {
+      "id": "news-neoliv-grand-forest-khopoli-nov2026",
+      "date": "Nov 30, 2026",
+      "city": "Mumbai",
+      "category": "New Launches",
+      "title": "NeoLiv Launches 43-Acre Plotted Project 'NeoLiv Grand Forest' in Khopoli (₹600 Cr GDV)",
+      "summary": "Mumbai-based NeoLiv launched NeoLiv Grand Forest along the Mumbai–Pune corridor in Khopoli, offering 400+ residential plots up to 2,500 sq.ft starting at ₹6,000/sq.ft with a 50,000 sq.ft clubhouse.",
+      "sourceName": "Ghar.tv / Business Standard",
+      "url": "https://www.ghar.tv/blog/neoliv-unveils-43-acre-plotted-development-in-khopoli-targets-600-crore-revenue/artid9424"
+    },
+    {
+      "id": "news-hrera-the-meridian-10-9-interest-nov2026",
+      "date": "Nov 30, 2026",
+      "city": "Delhi-NCR",
+      "category": "Policy & RERA",
+      "title": "Haryana RERA Orders Builder to Pay 10.9% Interest to 'The Meridian' Buyers in Gurugram",
+      "summary": "HRERA directed the developer of The Meridian in Gurugram to pay 10.9% annual delay interest to flat buyers, ruling that a promoter cannot benefit from its own delay.",
+      "sourceName": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/city/gurgaon/pay-10-9-interest-to-the-meridian-buyers-for-delay-in-gurgaon-flat-handover-rera-to-builder-promoter-cannot-benefit-from-its-own-wrong-says-authority/articleshow/136274388.cms"
+    },
+    {
+      "id": "news-up-rera-2342cr-recovery-nov2026",
+      "date": "Nov 29, 2026",
+      "city": "Delhi-NCR",
+      "category": "Policy & RERA",
+      "title": "UP-RERA Facilitates ₹2,342 Crore Payout to Homebuyers Across 8,921 Cases",
+      "summary": "UP-RERA recovered ₹1,743 crore via recovery certificates in 7,036 cases and facilitated ₹599 crore in pre-proceeding settlements, resolving disputes worth ₹6,661 crore.",
+      "sourceName": "ET Realty",
+      "url": "https://realty.economictimes.indiatimes.com/news/rera/uttar-pradesh-rera-facilitates-2342-crore-payment-to-homebuyers-in-8921-cases/136266475"
+    },
+    {
+      "id": "news-lodha-6000cr-fy27-construction-capex-nov2026",
+      "date": "Nov 29, 2026",
+      "city": "Mumbai",
+      "category": "Market & Finance",
+      "title": "Lodha Developers to Invest Over ₹6,000 Crore in FY27 on Construction Across MMR, Pune, Bengaluru & Gurugram",
+      "summary": "Lodha Developers plans ₹6,000+ crore in FY27 construction spend (up from ₹4,800 crore in FY26) as it targets ₹24,000 crore in annual pre-sales.",
+      "sourceName": "Business Standard",
+      "url": "https://www.business-standard.com/industry/news/lodha-developers-to-invest-over-6-000-cr-in-fy27-on-construction-works-126112900380_1.html"
+    },
+    {
+      "id": "news-hyderabad-hilt-9200-acres-affordable-nov2026",
+      "date": "Nov 29, 2026",
+      "city": "Hyderabad",
+      "category": "Policy & RERA",
+      "title": "Telangana Developers Spotlight 9,200 Acres of ORR Industrial Land Under HILT Policy for Affordable Housing",
+      "summary": "CREDAI Hyderabad and NAREDCO Telangana leaders proposed converting ~9,200 acres of ORR industrial land under the HILT policy for affordable housing while seeking a ₹90 lakh PMAY cap.",
+      "sourceName": "The Hindu",
+      "url": "https://www.thehindu.com/news/cities/Hyderabad/developers-seek-90-lakh-affordable-housing-cap-waiver-of-land-conversion-charges/article71757576.ece"
+    },
+    {
+      "id": "news-tg-rera-keesara-plots-villas-fine-nov2026",
+      "date": "Nov 29, 2026",
+      "city": "Hyderabad",
+      "category": "Policy & RERA",
+      "title": "TG-RERA Fines Keesara Developer ₹20.05 Lakh for Marketing Plotted Layout as Villa Township",
+      "summary": "TG-RERA penalised Modi Shelters / Modi Builders ₹20.05 lakh for promoting Golden County at Keesara as a villa township without villa registration, ordering amenities finished in 90 days.",
+      "sourceName": "PropNewz",
+      "url": "https://www.propnewz.com/blog/plots-marketed-as-villa-township-tg-rera-golden-county-keesara-rs-20-05-lakh-penalty-section-3-12-71-what-hyderabad-buyers-should-check-hyderabad-buyer-2026-11-29"
+    },
+    {
+      "id": "news-credai-budget-90l-affordable-cap-nov2026",
+      "date": "Nov 29, 2026",
+      "city": "Pan-India",
+      "category": "Policy & RERA",
+      "title": "CREDAI Seeks ₹90 Lakh Affordable Housing Ceiling & 5% LTCG Tax Rate in Budget 2027-28",
+      "summary": "CREDAI urged the Finance Ministry to adopt a unified area-based affordable housing definition, double the income-tax price cap from ₹45 lakh to ₹90 lakh, and cut LTCG tax on property held 2+ years to 5%.",
+      "sourceName": "The Realty Today",
+      "url": "https://therealtytoday.com/news/trending/credai-calls-for-affordable-housing-reforms-lower-taxes-and-rental-housing-incentives-in-budget-2027-28"
+    },
+    {
+      "id": "news-navi-mumbai-dp-seven-nodes-nov2026",
+      "date": "Nov 29, 2026",
+      "city": "Mumbai",
+      "category": "Policy & RERA",
+      "title": "Maharashtra Finalises Navi Mumbai Development Plan Changes Across Seven Nodes",
+      "summary": "Maharashtra approved the remaining excluded portions of the Navi Mumbai Development Plan across Airoli, Ghansoli, Koparkhairane, Vashi, Sanpada, Nerul, and Belapur.",
+      "sourceName": "Synergy Infracon",
+      "url": "https://synergyinfracon.com/news/maharashtra-finalises-navi-mumbai-plan-changes-across-seven-nodes"
+    },
+    {
+      "id": "news-ixp-500cr-north-india-rera-fund-nov2026",
+      "date": "Nov 29, 2026",
+      "city": "Delhi-NCR",
+      "category": "Market & Finance",
+      "title": "SEBI Clears ₹500 Crore IXP Real Estate Fund 1 Targeting RERA-Approved North India Projects",
+      "summary": "InvestoXpert and SKI Capital received SEBI approval for a ₹500 crore Category II AIF providing structured debt and last-mile funding to RERA-approved residential projects in North India.",
+      "sourceName": "Synergy Infracon",
+      "url": "https://synergyinfracon.com/news/new-rs-500-crore-real-estate-fund-eyes-rera-approved-north-india-projects"
+    },
+    {
+      "id": "news-bengaluru-property-tax-penalty-nov2026",
+      "date": "Nov 29, 2026",
+      "city": "Bengaluru",
+      "category": "Policy & RERA",
+      "title": "Bengaluru 2026-27 Unpaid Property Tax Penalty Takes Effect From Nov 29",
+      "summary": "Bengaluru's official property tax portal notified that penalties on unpaid 2026-27 property tax begin Nov 29, 2026, with second-half interest starting Dec 1, 2026.",
+      "sourceName": "PropNewz",
+      "url": "https://www.propnewz.com/blog/bengaluru-property-tax-2026-27-penalty-from-29-november-2026-second-half-interest-1-december-new-city-corporation-ward-check-who-pays-seller-buyer-tp-act-section-55-rera-11-4-g-bengaluru-buyer-2026-11-18"
+    },
+    {
+      "id": "news-tnhb-616-flats-chennai-lottery-nov2026",
+      "date": "Nov 28, 2026",
+      "city": "Chennai",
+      "category": "Policy & RERA",
+      "title": "TNHB Opens Online Applications for 616 HIG & MIG Flats in Chennai Until Dec 27",
+      "summary": "Tamil Nadu Housing Board opened applications for 608 HIG and 8 MIG flats (₹1.62 Cr–₹3.25 Cr) across Ashok Nagar, Arumbakkam, Besant Nagar, and Padikuppam via computerised lottery.",
+      "sourceName": "BiddingPulse",
+      "url": "https://biddingpulse.com/auctions/tnhb/premium-apartments-chennai-lottery-616-flats-2026"
+    },
+    {
+      "id": "news-tg-rera-shamirpet-refund-nov2026",
+      "date": "Nov 28, 2026",
+      "city": "Hyderabad",
+      "category": "Policy & RERA",
+      "title": "TG-RERA Orders ₹22.22 Lakh Refund with 10.85% Interest in Shamirpet Unregistered Pre-Launch Case",
+      "summary": "TG-RERA directed Bhuvanteza Infra Projects to refund ₹22.22 lakh with 10.85% annual interest within 60 days after finding the Shamirpet project lacked registration and statutory approvals.",
+      "sourceName": "PropNewz",
+      "url": "https://www.propnewz.com/blog/shamirpet-happy-homes-2-tg-rera-rs-22-22-lakh-refund-10-85-percent-sbi-mclr-plus-2-rule-15-unregistered-pre-launch-section-3-18-59-60-days-hyderabad-buyer-2026-11-28"
+    },
+    {
+      "id": "news-nhb-affordable-housing-tier2-3-nov2026",
+      "date": "Nov 28, 2026",
+      "city": "Pan-India",
+      "category": "Policy & RERA",
+      "title": "NHB Proposes Separate Affordable Housing Loan Category (Up to ₹15 Lakh) for Tier-II & Tier-III Cities",
+      "summary": "The National Housing Bank wrote to the Department of Financial Services seeking a distinct ₹15 lakh affordable housing loan classification for Tier-II and Tier-III towns while scaling RMBS securitisation.",
+      "sourceName": "The Realty Today",
+      "url": "https://therealtytoday.com/news/regulatory/nhb-proposes-affordable-housing-loan-category-for-tier-ii-and-tier-iii-cities"
+    },
+    {
+      "id": "news-hmda-kokapet-moosapet-zero-bids-nov2026",
+      "date": "Nov 27, 2026",
+      "city": "Hyderabad",
+      "category": "Market & Land",
+      "title": "HMDA Kokapet Neopolis & Moosapet Land E-Auctions Draw Zero Bids",
+      "summary": "HMDA received no bids on Nov 27 for its 4.59-acre Kokapet Neopolis and 3.15-acre Moosapet parcels (₹99 Cr/acre upset price), following an unsold Banjara Hills auction earlier in the week.",
+      "sourceName": "Urban Acres",
+      "url": "https://urbanacres.in/hmda-land-auctions-draw-no-bids-in-hyderabad-setback-uaf4cac1e35e9ab203/"
+    },
+    {
+      "id": "news-apple-india-lake-shore-mall-kukatpally-nov2026",
+      "date": "Nov 27, 2026",
+      "city": "Hyderabad",
+      "category": "Commercial & Retail",
+      "title": "Apple India Leases 11,890 Sq.Ft at Hyderabad's Lake Shore Mall for ₹18.50 Lakh/Month",
+      "summary": "Apple India signed a 10-year, 9-month retail lease at Lake Shore Mall in Kukatpally at ₹155.50/sq.ft starting rent (~₹2.22 Cr/year), with the store opening December 10, 2026.",
+      "sourceName": "Hindustan Times",
+      "url": "https://www.hindustantimes.com/real-estate/apple-india-leases-11-890-sq-ft-in-hyderabads-lake-shore-mall-for-starting-monthly-rent-of-18-50-lakh-101795770601253.html"
+    },
+    {
+      "id": "news-hotel101-hyderabad-kokapet-nov2026",
+      "date": "Nov 27, 2026",
+      "city": "Hyderabad",
+      "category": "Commercial & Hospitality",
+      "title": "Hotel101 Global Signs JV with Pooja Crafted Homes for ~625-Room Hotel101-Hyderabad in Kokapet",
+      "summary": "Hotel101 Global announced a ₹5.95 billion ($64.4M) joint venture occupying the top seven floors of the 36-storey Harvest Building in Kokapet, targeted for 2029 completion.",
+      "sourceName": "GlobeNewswire",
+      "url": "https://www.globenewswire.com/news-release/2026/11/27/3411151/0/en/today-hotel101-global-enters-the-most-populous-country-in-the-world-india.html"
+    },
+    {
+      "id": "news-delhi-ncr-grap-stage3-delays-nov2026",
+      "date": "Nov 27, 2026",
+      "city": "Delhi-NCR",
+      "category": "Policy & RERA",
+      "title": "GRAP Stage III Construction Ban Threatens Delays Across 400+ Delhi-NCR Housing Projects",
+      "summary": "Pollution-linked construction curbs in Delhi-NCR risk delaying over 400 residential projects (~2 lakh homes) by 3–4 months and adding up to ₹40/sq.ft in developer costs.",
+      "sourceName": "Rediff",
+      "url": "https://m.rediff.com/business/report/grap-brings-delhi-ncr-housing-projects-to-a-grinding-halt/20261127.htm"
+    },
+    {
+      "id": "news-ozone-group-ed-attachment-bengaluru-nov2026",
+      "date": "Nov 27, 2026",
+      "city": "Bengaluru",
+      "category": "Policy & RERA",
+      "title": "ED Attaches Flats & Land Worth ₹702.70 Crore in Ozone Group Housing Fraud Probe",
+      "summary": "The Enforcement Directorate provisionally attached ₹702.70 crore in flats and land linked to Ozone Group over incomplete residential projects, bringing total attachments to ₹1,126.07 crore.",
+      "sourceName": "The Indian Express",
+      "url": "https://indianexpress.com/article/cities/bangalore/ozone-group-fraud-ed-attaches-properties-rs-702-crore-10981474/"
+    },
     {
       "id": "news-maharashtra-vertical-property-card-nov2026",
       "date": "Nov 26, 2026",
