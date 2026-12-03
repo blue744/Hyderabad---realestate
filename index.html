@@ -3139,6 +3139,76 @@
     // =========================================================================
     // MEMBER SIGN IN / LOGIN & ALL-CATEGORIES SPLIT MENU
     // =========================================================================
+    // NAVIGATION TABS & LEGAL MODALS
+    // =========================================================================
+    function switchMainTab(tabName) {
+      ['directory', 'auctions', 'emi', 'trends'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+
+      document.querySelectorAll('.main-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'main-tab px-4 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap bg-[#0F172A] text-amber-400 shadow-xs'
+          : 'main-tab px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+
+      if (tabName === 'auctions') renderAuctions();
+      if (tabName === 'emi') {
+        recalculateAllIn();
+        trackGadsConversion('AW-18586247124/9CDNCO3m878dENS_zp5F');
+      }
+    }
+
+    function openLegalModal(type) {
+      const titleEl = document.getElementById('legalModalTitle');
+      const bodyEl = document.getElementById('legalModalBody');
+
+      if (type === 'about') {
+        titleEl.textContent = 'About The Way Prop India';
+        bodyEl.innerHTML = `
+          <p><strong>The Way Prop India (thewaypropindia.com)</strong> is a RERA-first real estate intelligence directory covering 193+ residential projects across Hyderabad, Bengaluru, Mumbai, Chennai, Delhi NCR, and Pune.</p>
+          <p>Unlike legacy classifieds, we verify State RERA registration numbers, display transparent ₹/sq.ft asking rates, calculate true all-in flat costs (Base + Infra + GST + Stamp Duty), and protect homebuyers from unsolicited broker spam.</p>
+        `;
+      } else if (type === 'privacy') {
+        titleEl.textContent = 'Privacy Policy';
+        bodyEl.innerHTML = `
+          <p>We respect homebuyer privacy. Your enquiry details are routed directly to our verification desk (<strong>${ADMIN_EMAIL}</strong>) solely to share official RERA brochures, floor plans, or site visit coordination requested by you.</p>
+          <p>We never sell or broadcast your phone number to third-party telemarketing call centers.</p>
+        `;
+      } else {
+        titleEl.textContent = 'Terms & RERA Disclaimer';
+        bodyEl.innerHTML = `
+          <p>All RERA registration IDs, possession timelines, and project specifications are compiled from official State RERA portals (TG-RERA, K-RERA, TNRERA, HARERA, UP-RERA, MahaRERA) and developer disclosures.</p>
+          <p>Prices, GST, and Stamp Duty figures are indicative estimates for buyer planning. Please verify final unit availability and payment schedules directly with the RERA-registered promoter prior to booking.</p>
+        `;
+      }
+      document.getElementById('legalModal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // SYNC LIVE LISTINGS FROM PYTHON FLASK DATABASE (/api/live-listings)
+    // =========================================================================
+    async function loadLiveDatabaseListings() {
+      try {
+        const res = await fetch('/api/live-listings');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.listings)) {
+          data.listings.forEach(item => {
+            if (!PROJECTS.some(p => p.id === item.id)) {
+              PROJECTS.unshift(item);
+            }
+          });
+          renderDiscoverySections();
+          applyFilters();
+        }
+      } catch (err) {}
+    }
+
+    // =========================================================================
+    // MEMBER SIGN IN / LOGIN & COMMAND SHEET MENU
+    // =========================================================================
     function renderMenuUserBox() {
       const box = document.getElementById('menuUserBox');
       if (!box) return;
@@ -3258,10 +3328,49 @@
     }
 
     function toggleMenuDrawer(open) {
-      document.getElementById('menuDrawer').classList.toggle('hidden', !open);
+      const drawer = document.getElementById('menuDrawer');
+      if (!drawer) return;
+      drawer.classList.toggle('hidden', !open);
       if (open) {
         renderMenuUserBox();
         const defaultBtn = document.querySelector('.menu-rail-btn');
         selectMenuCategory('buy', defaultBtn);
       }
     }
+
+    // =========================================================================
+    // INITIALIZE ON LOAD
+    // =========================================================================
+    (function initPortal() {
+      const params = new URLSearchParams(window.location.search);
+      const qParam = params.get('q');
+      const cityParam = params.get('city');
+      const tabParam = params.get('tab');
+
+      if (cityParam && CITY_CORRIDORS[cityParam]) {
+        selectCity(cityParam);
+      } else {
+        selectCity('Hyderabad');
+      }
+
+      if (qParam) {
+        const input = document.getElementById('searchInput');
+        if (input) {
+          input.value = qParam;
+          document.getElementById('clearSearchBtn').classList.remove('hidden');
+          state.showAll = true;
+          applyFilters();
+        }
+      }
+
+      if (tabParam && ['directory', 'auctions', 'emi', 'trends'].includes(tabParam)) {
+        switchMainTab(tabParam);
+      }
+
+      recalculateAllIn();
+      updateActivityBadges();
+      loadLiveDatabaseListings();
+    })();
+  </script>
+</body>
+</html>
