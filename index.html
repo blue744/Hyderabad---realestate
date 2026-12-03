@@ -317,53 +317,71 @@
       <section class="space-y-2.5">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-base sm:text-lg font-black text-slate-900">Explore RERA Collections</h2>
-            <p class="text-xs text-slate-500">Handpicked verified categories with transparent all-in pricing</p>
+            <h2 class="text-base sm:text-lg font-black text-slate-900">Apartments, Villas and more</h2>
+            <p class="text-xs text-slate-500">in <span id="categoryCitySubtitle">Hyderabad</span> • Verified RERA & Direct Listings</p>
           </div>
           <span class="text-[11px] font-extrabold text-emerald-700">100% RERA Checked</span>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <button onclick="quickPresetFilter('STATUS', 'Ready to Move')" class="relative h-32 sm:h-36 rounded-2xl overflow-hidden text-left p-3.5 flex flex-col justify-end group shadow-sm">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Ready to Move" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent"></div>
-            <div class="relative z-10">
-              <span class="px-2 py-0.5 rounded bg-emerald-400 text-slate-950 text-[9px] font-black uppercase">0% GST • OC</span>
-              <div class="text-sm font-black text-white mt-1">Ready to Move</div>
-              <div class="text-[11px] text-slate-200">Immediate Possession</div>
+        <div class="flex items-stretch gap-3 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="quickPresetFilter('TYPE', 'Apartment')" class="w-40 sm:w-52 shrink-0 rounded-2xl bg-amber-50/90 border border-amber-200/80 overflow-hidden text-left flex flex-col justify-between group shadow-2xs hover:border-amber-500 transition">
+            <div class="p-3.5">
+              <div class="text-sm sm:text-base font-black text-slate-900 leading-tight">Residential<br/>Apartment</div>
+              <div id="catAptCount" class="text-[11px] font-bold text-slate-500 mt-1">80+ Properties</div>
             </div>
+            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=500&q=80" alt="Residential Apartment" class="w-full h-24 sm:h-28 object-cover group-hover:scale-105 transition duration-500" />
           </button>
 
-          <button onclick="quickPresetFilter('STATUS', 'New Launch')" class="relative h-32 sm:h-36 rounded-2xl overflow-hidden text-left p-3.5 flex flex-col justify-end group shadow-sm">
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="New Launches" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent"></div>
-            <div class="relative z-10">
-              <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black uppercase">Early Bird</span>
-              <div class="text-sm font-black text-white mt-1">New RERA Launches</div>
-              <div class="text-[11px] text-slate-200">Best Pre-EMI Plans</div>
+          <button onclick="quickPresetFilter('TYPE', 'Villa')" class="w-40 sm:w-52 shrink-0 rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden text-left flex flex-col justify-between group shadow-2xs hover:border-amber-500 transition">
+            <div class="p-3.5">
+              <div class="text-sm sm:text-base font-black text-slate-900 leading-tight">Independent<br/>House / Villa</div>
+              <div id="catVillaCount" class="text-[11px] font-bold text-slate-500 mt-1">15+ Properties</div>
             </div>
+            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=500&q=80" alt="Independent House Villa" class="w-full h-24 sm:h-28 object-cover group-hover:scale-105 transition duration-500" />
           </button>
 
-          <button onclick="quickPresetFilter('TYPE', 'Villa')" class="relative h-32 sm:h-36 rounded-2xl overflow-hidden text-left p-3.5 flex flex-col justify-end group shadow-sm">
-            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=80" alt="Gated Villas" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent"></div>
-            <div class="relative z-10">
-              <span class="px-2 py-0.5 rounded bg-amber-300 text-slate-950 text-[9px] font-black uppercase">Triplex & Estate</span>
-              <div class="text-sm font-black text-white mt-1">Gated Luxury Villas</div>
-              <div class="text-[11px] text-slate-200">Private Garden & Club</div>
+          <button onclick="quickPresetFilter('TYPE', 'Plot')" class="w-40 sm:w-52 shrink-0 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 overflow-hidden text-left flex flex-col justify-between group shadow-2xs hover:border-amber-500 transition">
+            <div class="p-3.5">
+              <div class="text-sm sm:text-base font-black text-slate-900 leading-tight">Residential<br/>Land / Plots</div>
+              <div id="catPlotCount" class="text-[11px] font-bold text-slate-500 mt-1">10+ Properties</div>
             </div>
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=500&q=80" alt="Residential Land Plots" class="w-full h-24 sm:h-28 object-cover group-hover:scale-105 transition duration-500" />
           </button>
 
-          <button onclick="switchMainTab('auctions')" class="relative h-32 sm:h-36 rounded-2xl overflow-hidden text-left p-3.5 flex flex-col justify-end group shadow-sm">
-            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" alt="Bank Auctions" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-rose-950/95 via-slate-950/40 to-transparent"></div>
-            <div class="relative z-10">
-              <span class="px-2 py-0.5 rounded bg-rose-500 text-white text-[9px] font-black uppercase">Up to 30% Off</span>
-              <div class="text-sm font-black text-white mt-1">SARFAESI Auctions</div>
-              <div class="text-[11px] text-rose-100">SBI, HDFC & Union Bank</div>
+          <button onclick="quickPresetFilter('STATUS', 'Ready to Move')" class="w-40 sm:w-52 shrink-0 rounded-2xl bg-[#0F172A] border border-slate-800 overflow-hidden text-left flex flex-col justify-between group shadow-2xs hover:border-amber-400 transition">
+            <div class="p-3.5">
+              <div class="text-sm sm:text-base font-black text-amber-400 leading-tight">Ready to Move<br/>(0% GST)</div>
+              <div class="text-[11px] font-bold text-slate-300 mt-1">Immediate Handover</div>
             </div>
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=80" alt="Ready to Move" class="w-full h-24 sm:h-28 object-cover group-hover:scale-105 transition duration-500" />
           </button>
         </div>
+      </section>
+
+      <!-- PROJECTS IN HIGH DEMAND (Horizontal RERA Spotlight Carousel) -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-slate-900">Projects in High Demand</h2>
+            <p class="text-xs text-slate-500">The most explored RERA projects in <span id="highDemandCityLabel">Hyderabad</span></p>
+          </div>
+          <button onclick="document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="text-xs font-extrabold text-amber-700 hover:underline">See All →</button>
+        </div>
+        <div id="highDemandStrip" class="flex items-stretch gap-3.5 overflow-x-auto no-scrollbar pb-1"></div>
+      </section>
+
+      <!-- RECOMMENDED PROPERTIES (2-Row App Grid — Includes Live User/Owner Posted Properties Immediately!) -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-slate-900">Recommended Properties</h2>
+            <p class="text-xs text-slate-500">Curated especially for you • Live Owner & Builder Direct Listings</p>
+          </div>
+          <button onclick="openPostPropertyModal()" class="px-3 py-1.5 rounded-xl bg-[#0F172A] text-amber-400 text-[11px] font-black shrink-0">
+            + Post Yours FREE
+          </button>
+        </div>
+        <div id="recommendedRowsWrap" class="space-y-3"></div>
       </section>
 
       <!-- FEATURED DEVELOPERS STRIP -->
@@ -935,13 +953,23 @@
       <form id="postPropertyForm" onsubmit="submitFreeProperty(event)" class="space-y-3 text-xs">
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block font-extrabold text-slate-700 mb-1">I am a *</label>
-            <select id="ppRole" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-bold">
-              <option>Property Owner</option>
-              <option>RERA Builder / Developer</option>
-              <option>Authorized Channel Partner</option>
+            <label class="block font-extrabold text-slate-700 mb-1">Property Type *</label>
+            <select id="ppType" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-bold">
+              <option value="Apartment">Apartment</option>
+              <option value="Villa">Independent House / Villa</option>
+              <option value="Plot">Residential Plot / Land</option>
             </select>
           </div>
+          <div>
+            <label class="block font-extrabold text-slate-700 mb-1">BHK & Area *</label>
+            <input id="ppConfigArea" required value="3 BHK • 1,650 sq.ft" placeholder="e.g., 2 BHK • 1,260 sq.ft" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-semibold" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-extrabold text-slate-700 mb-1">Project / Property Title & Locality *</label>
+          <input id="ppTitle" required placeholder="e.g., 2 BHK Independent House in Kadugodi, Whitefield" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-semibold" />
+        </div>
           <div>
             <label class="block font-extrabold text-slate-700 mb-1">City *</label>
             <select id="ppCity" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-bold">
@@ -1421,6 +1449,7 @@
     ];
 
     function getProjectHeroImage(p) {
+      if (p.photoUrl) return p.photoUrl;
       if (p.type === 'Plot') {
         return 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80';
       }
@@ -1518,212 +1547,111 @@
       document.getElementById('heroCityTitle').textContent = cityLabel;
       document.getElementById('budgetCityLabel').textContent = cityLabel;
       document.getElementById('resultsCityName').textContent = cityLabel;
+      if (document.getElementById('categoryCitySubtitle')) document.getElementById('categoryCitySubtitle').textContent = cityLabel;
+      if (document.getElementById('highDemandCityLabel')) document.getElementById('highDemandCityLabel').textContent = cityLabel;
 
+      renderDiscoverySections();
       renderCorridorChips();
       renderTopBuilders();
       switchMainTab('directory');
       applyFilters();
     }
 
-    function renderTopBuilders() {
-      const builders = CITY_TOP_BUILDERS[state.city] || CITY_TOP_BUILDERS['Hyderabad'];
-      document.getElementById('topBuildersStrip').innerHTML = builders.map(b => {
-        const count = PROJECTS.filter(p => (state.city === 'ALL' || p.city === state.city) && p.builder.toLowerCase().includes(b.query.toLowerCase())).length;
-        return `
-          <button
-            onclick="quickSearchCorridor('${b.query}'); document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})"
-            class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-500 shrink-0 transition text-left"
-          >
-            <div class="w-8 h-8 rounded-xl ${b.color} font-black text-xs flex items-center justify-center shrink-0">
-              ${b.badge}
+    function renderDiscoverySections() {
+      const cityItems = state.city === 'ALL' ? PROJECTS : PROJECTS.filter(p => p.city === state.city);
+      const pool = cityItems.length ? cityItems : PROJECTS;
+
+      const aptCnt = pool.filter(p => p.type === 'Apartment').length;
+      const villaCnt = pool.filter(p => p.type === 'Villa').length;
+      const plotCnt = pool.filter(p => p.type === 'Plot').length;
+      if (document.getElementById('catAptCount')) document.getElementById('catAptCount').textContent = `${aptCnt}+ Verified Projects`;
+      if (document.getElementById('catVillaCount')) document.getElementById('catVillaCount').textContent = `${Math.max(villaCnt, 4)}+ Villas & Houses`;
+      if (document.getElementById('catPlotCount')) document.getElementById('catPlotCount').textContent = `${Math.max(plotCnt, 3)}+ RERA Layouts`;
+
+      // 1. Projects in High Demand (Horizontal RERA Cards)
+      const highDemandList = pool.slice(0, 8);
+      const hdEl = document.getElementById('highDemandStrip');
+      if (hdEl) {
+        hdEl.innerHTML = highDemandList.map(p => {
+          const isSaved = state.savedIds.includes(p.id);
+          return `
+            <div onclick="openProjectModal(${p.id})" class="cursor-pointer w-64 sm:w-72 shrink-0 group space-y-2">
+              <div class="relative h-40 rounded-2xl overflow-hidden bg-slate-900 shadow-xs">
+                <img src="${getProjectHeroImage(p)}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-emerald-400 text-slate-950 text-[10px] font-black">
+                  ✓ RERA
+                </span>
+                <button
+                  onclick="event.stopPropagation(); toggleSaveProject(${p.id})"
+                  aria-label="Save"
+                  class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-slate-950/65 text-white text-xs flex items-center justify-center"
+                >
+                  ${isSaved ? '❤️' : '🤍'}
+                </button>
+                <div class="absolute bottom-2.5 left-3 right-3 text-[11px] font-bold text-white truncate">
+                  Possession from ${p.possession}
+                </div>
+              </div>
+              <div class="px-0.5">
+                <div class="text-sm font-black text-slate-900 group-hover:text-amber-700 truncate">${p.name}</div>
+                <div class="text-[11px] font-semibold text-slate-500 truncate">${p.config} ${p.type} in ${p.locality}, ${p.city}</div>
+                <div class="text-xs font-black text-emerald-700 mt-0.5">${formatLakhs(p.priceMin)} – ${formatLakhs(p.priceMax)}</div>
+              </div>
             </div>
-            <div>
-              <div class="text-xs font-black text-slate-900 whitespace-nowrap">${b.name}</div>
-              <div class="text-[10px] font-bold text-slate-500">${count} RERA Projects</div>
-            </div>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function renderCorridorChips() {
-      const corridors = CITY_CORRIDORS[state.city] || CITY_CORRIDORS['Hyderabad'];
-      const container = document.getElementById('corridorChips');
-      container.innerHTML = corridors.map(c => `
-        <button onclick="quickSearchCorridor('${c}')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-[#0F172A] hover:text-amber-400 text-slate-700 font-bold whitespace-nowrap transition">
-          ${c}
-        </button>
-      `).join('');
-    }
-
-    function quickSearchCorridor(term) {
-      const input = document.getElementById('searchInput');
-      input.value = term;
-      document.getElementById('clearSearchBtn').classList.remove('hidden');
-      applyFilters();
-    }
-
-    function handleSearchInput() {
-      const val = document.getElementById('searchInput').value.trim();
-      document.getElementById('clearSearchBtn').classList.toggle('hidden', !val);
-      applyFilters();
-    }
-
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('clearSearchBtn').classList.add('hidden');
-      applyFilters();
-    }
-
-    function resetAllFilters() {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('typeFilter').value = 'ALL';
-      document.getElementById('sortSelect').value = 'featured';
-      state.bhk = 'ALL';
-      state.statusFilter = 'ALL';
-      syncSidebarFilterChips();
-      selectCity('Hyderabad');
-    }
-
-    function quickPresetFilter(kind, value) {
-      switchMainTab('directory');
-      if (kind === 'ALL') {
-        document.getElementById('typeFilter').value = 'ALL';
-        state.statusFilter = 'ALL';
-      } else if (kind === 'STATUS') {
-        document.getElementById('typeFilter').value = 'ALL';
-        state.statusFilter = state.statusFilter === value ? 'ALL' : value;
-      } else if (kind === 'TYPE') {
-        document.getElementById('typeFilter').value = value;
-        state.statusFilter = 'ALL';
+          `;
+        }).join('');
       }
-      state.showAll = false;
-      syncSidebarFilterChips();
-      applyFilters();
-      document.getElementById('resultsCount').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
 
-    function setBhkFilter(bhk) {
-      state.bhk = state.bhk === bhk && bhk !== 'ALL' ? 'ALL' : bhk;
-      state.showAll = false;
-      syncSidebarFilterChips();
-      applyFilters();
-    }
+      // 2. Recommended Properties (2-Row App Grid — Live User/Owner Posted Properties Appear First!)
+      const userPosted = PROJECTS.filter(p => p.id >= 10000);
+      const cityRecommended = [
+        ...userPosted,
+        ...pool.filter(p => p.id < 10000)
+      ].slice(0, 12);
 
-    function setStatusFilter(st) {
-      state.statusFilter = state.statusFilter === st && st !== 'ALL' ? 'ALL' : st;
-      state.showAll = false;
-      syncSidebarFilterChips();
-      applyFilters();
-    }
+      const row1 = cityRecommended.filter((_, idx) => idx % 2 === 0);
+      const row2 = cityRecommended.filter((_, idx) => idx % 2 === 1);
 
-    function syncSidebarFilterChips() {
-      document.querySelectorAll('.bhk-chip').forEach(btn => {
-        const active = btn.dataset.bhk === state.bhk;
-        btn.className = btn.className.includes('rounded-full')
-          ? `bhk-chip px-3 py-1.5 rounded-full whitespace-nowrap ${active ? 'font-extrabold bg-[#0F172A] text-amber-400' : 'font-bold bg-white border border-slate-200 text-slate-700'}`
-          : `bhk-chip py-1.5 px-2 rounded-lg text-center ${active ? 'font-extrabold bg-[#0F172A] text-amber-400' : 'font-bold bg-slate-50 border border-slate-200 text-slate-700'}`;
-      });
-      document.querySelectorAll('.status-chip').forEach(btn => {
-        const active = btn.dataset.status === state.statusFilter;
-        btn.className = btn.className.includes('rounded-full')
-          ? `status-chip px-3 py-1.5 rounded-full whitespace-nowrap ${active ? 'font-extrabold bg-[#0F172A] text-amber-400' : 'font-bold bg-white border border-slate-200 text-slate-700'}`
-          : `status-chip w-full text-left px-2.5 py-1.5 rounded-lg ${active ? 'font-extrabold bg-[#0F172A] text-amber-400' : 'font-bold bg-slate-50 hover:bg-slate-100 text-slate-700'}`;
-      });
-    }
+      const renderRecRow = (items) => `
+        <div class="flex items-stretch gap-3 overflow-x-auto no-scrollbar pb-1">
+          ${items.map(p => {
+            const isSaved = state.savedIds.includes(p.id);
+            const isDirectPost = p.id >= 10000;
+            const postedSub = isDirectPost
+              ? `Posted by ${p.postedByRole || 'Owner'} • ${p.postedAgo || 'Just now'}`
+              : `Posted by ${p.builder.split(' ')[0]} RERA Desk`;
+            return `
+              <div onclick="openProjectModal(${p.id})" class="cursor-pointer w-44 sm:w-52 shrink-0 group space-y-1.5">
+                <div class="relative h-36 sm:h-40 rounded-2xl overflow-hidden bg-slate-900 border ${isDirectPost ? 'border-amber-400 ring-2 ring-amber-300/50' : 'border-slate-200'} shadow-2xs">
+                  <img src="${getProjectHeroImage(p)}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+                  ${isDirectPost ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black uppercase">LIVE POST</span>` : ''}
+                  <button
+                    onclick="event.stopPropagation(); toggleSaveProject(${p.id})"
+                    aria-label="Save"
+                    class="absolute top-2 right-2 w-7 h-7 rounded-full bg-slate-950/65 text-white text-xs flex items-center justify-center"
+                  >
+                    ${isSaved ? '❤️' : '🤍'}
+                  </button>
+                  <div class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-white text-slate-950 text-xs font-black shadow-sm">
+                    ${formatLakhs(p.priceMin)}
+                  </div>
+                </div>
+                <div class="px-0.5">
+                  <div class="text-xs sm:text-sm font-black text-slate-900 group-hover:text-amber-700 truncate">${p.name}</div>
+                  <div class="text-[11px] font-semibold text-slate-600 truncate">In ${p.locality}, ${p.city}</div>
+                  <div class="text-[10px] font-bold ${isDirectPost ? 'text-emerald-700' : 'text-slate-400'} truncate">${postedSub}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
 
-    function selectBudgetTier(tier) {
-      state.budgetTier = tier;
-      state.showAll = false;
-      document.getElementById('resetBudgetBtn').classList.toggle('hidden', tier === 'ALL');
-      applyFilters();
-    }
-
-    function getCityBaseProjects() {
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      const typeVal = document.getElementById('typeFilter').value;
-
-      return PROJECTS.filter(p => {
-        if (state.city !== 'ALL' && p.city !== state.city) return false;
-        if (typeVal !== 'ALL' && p.type !== typeVal) return false;
-        if (state.statusFilter !== 'ALL' && p.status !== state.statusFilter) return false;
-        if (state.bhk !== 'ALL') {
-          if (state.bhk === '4 BHK') {
-            if (!p.config.includes('4') && !p.config.includes('5')) return false;
-          } else {
-            const num = state.bhk.charAt(0);
-            if (!p.config.includes(num)) return false;
-          }
-        }
-        if (query) {
-          const hay = `${p.name} ${p.builder} ${p.locality} ${p.zone} ${p.rera} ${p.config}`.toLowerCase();
-          if (!hay.includes(query)) return false;
-        }
-        return true;
-      });
-    }
-
-    function renderBudgetTierCounts(baseList) {
-      const tiers = [
-        { key: 'ALL', label: 'All Budgets', check: () => true },
-        { key: 'UNDER_1CR', label: 'Under ₹1 Cr', check: p => p.priceMin < 100 },
-        { key: '1_TO_2CR', label: '₹1 Cr – ₹2 Cr', check: p => p.priceMin >= 100 && p.priceMin <= 200 },
-        { key: '2_TO_4CR', label: '₹2 Cr – ₹4 Cr', check: p => p.priceMin > 200 && p.priceMin <= 400 },
-        { key: 'ABOVE_4CR', label: '₹4 Cr+ Luxury', check: p => p.priceMin > 400 }
-      ];
-
-      document.getElementById('budgetTierGrid').innerHTML = tiers.map(t => {
-        const cnt = baseList.filter(t.check).length;
-        const active = state.budgetTier === t.key;
-        return `
-          <button
-            onclick="selectBudgetTier('${t.key}')"
-            class="p-2.5 rounded-xl border text-left transition ${
-              active
-                ? 'bg-[#0F172A] border-[#0F172A] text-white shadow-xs'
-                : 'bg-slate-50 hover:bg-amber-50/70 border-slate-200 text-slate-800'
-            }"
-          >
-            <div class="text-[11px] font-black ${active ? 'text-amber-400' : 'text-slate-900'}">${t.label}</div>
-            <div class="text-[10px] font-bold ${active ? 'text-slate-300' : 'text-slate-500'} mt-0.5">${cnt} Projects</div>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function applyFilters() {
-      const baseList = getCityBaseProjects();
-      renderBudgetTierCounts(baseList);
-
-      let filtered = baseList.filter(p => {
-        if (state.budgetTier === 'UNDER_1CR') return p.priceMin < 100;
-        if (state.budgetTier === '1_TO_2CR') return p.priceMin >= 100 && p.priceMin <= 200;
-        if (state.budgetTier === '2_TO_4CR') return p.priceMin > 200 && p.priceMin <= 400;
-        if (state.budgetTier === 'ABOVE_4CR') return p.priceMin > 400;
-        return true;
-      });
-
-      const sortVal = document.getElementById('sortSelect').value;
-      if (sortVal === 'priceLow') filtered.sort((a, b) => a.priceMin - b.priceMin);
-      if (sortVal === 'priceHigh') filtered.sort((a, b) => b.priceMin - a.priceMin);
-      if (sortVal === 'rateLow') filtered.sort((a, b) => a.rateSqft - b.rateSqft);
-
-      const totalCount = filtered.length;
-      document.getElementById('resultsCount').textContent = totalCount;
-      document.getElementById('tabCountBadge').textContent = totalCount;
-
-      const visibleList = state.showAll ? filtered : filtered.slice(0, 12);
-      renderProjectCards(visibleList);
-
-      const showMoreContainer = document.getElementById('showMoreContainer');
-      const showAllBtn = document.getElementById('showAllBtn');
-      if (totalCount <= 12) {
-        showMoreContainer.classList.add('hidden');
-      } else {
-        showMoreContainer.classList.remove('hidden');
-        showAllBtn.textContent = state.showAll
-          ? 'Show Fewer Projects ↑'
-          : `Show All ${totalCount} Projects ↓`;
+      const recWrap = document.getElementById('recommendedRowsWrap');
+      if (recWrap) {
+        recWrap.innerHTML = renderRecRow(row1) + (row2.length ? renderRecRow(row2) : '');
       }
     }
 
@@ -2391,6 +2319,8 @@
       e.preventDefault();
       const role = document.getElementById('ppRole').value;
       const city = document.getElementById('ppCity').value;
+      const propType = document.getElementById('ppType') ? document.getElementById('ppType').value : 'Apartment';
+      const configArea = document.getElementById('ppConfigArea') ? document.getElementById('ppConfigArea').value.trim() : '3 BHK • 1,650 sq.ft';
       const title = document.getElementById('ppTitle').value.trim();
       const price = document.getElementById('ppPrice').value.trim();
       const rera = document.getElementById('ppRera').value.trim();
@@ -2399,7 +2329,7 @@
       const btn = document.getElementById('ppSubmitBtn');
 
       btn.disabled = true;
-      btn.textContent = 'Submitting Listing...';
+      btn.textContent = 'Publishing Live Now...';
 
       const payload = {
         _subject: `FREE Property Listing (${city}): ${title} — ${price}`,
@@ -2407,6 +2337,8 @@
         _captcha: 'false',
         Listed_By: role,
         City: city,
+        Property_Type: propType,
+        Config_Area: configArea,
         Property_Title: title,
         Expected_Price: price,
         RERA_ID: rera || 'Not Provided',
@@ -2414,16 +2346,51 @@
         Contact_Phone: phone
       };
 
+      let createdItem = null;
       try {
         const apiRes = await fetch('/api/post-property', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ role, city, title, price, rera, name, phone })
+          body: JSON.stringify({ role, city, prop_type: propType, config_area: configArea, title, price, rera, name, phone })
         });
         if (apiRes.ok) {
-          await loadLiveDatabaseListings();
+          const apiData = await apiRes.json();
+          if (apiData && apiData.listing) createdItem = apiData.listing;
         }
       } catch (err) {}
+
+      // Optimistically insert immediately so user sees it live even before network roundtrip
+      const numMatch = price.replace(/[^0-9.]/g, '');
+      let numericLakhs = parseFloat(numMatch) || 85;
+      if (price.toLowerCase().includes('cr') && numericLakhs < 50) numericLakhs *= 100;
+      const parts = configArea.split('•');
+
+      const liveCard = createdItem || {
+        id: 10000 + Math.floor(Date.now() % 90000),
+        name: title,
+        builder: `${name} (${role})`,
+        city: city,
+        locality: title.toLowerCase().includes(' in ') ? title.split(/ in /i).pop().split(',')[0].trim() : city,
+        zone: 'Direct Live',
+        rera: rera || 'Owner / Direct',
+        type: propType,
+        config: (parts[0] || '3 BHK').trim(),
+        area: (parts[1] || '1,550 sq.ft').trim(),
+        priceMin: numericLakhs,
+        priceMax: numericLakhs,
+        rateSqft: 7500,
+        possession: 'Immediate / Direct',
+        status: 'Ready to Move',
+        postedByRole: role.includes('Owner') ? 'Owner' : 'Dealer',
+        postedAgo: 'Just now',
+        amenities: `Direct Contact: ${name}, Zero Brokerage, Verified Live Listing`
+      };
+
+      if (!PROJECTS.some(p => p.id === liveCard.id)) {
+        PROJECTS.unshift(liveCard);
+      }
+      renderDiscoverySections();
+      applyFilters();
 
       try {
         await fetch(FORMSUBMIT_AJAX_URL, {
@@ -2440,10 +2407,13 @@
       btn.textContent = 'Submit Free Listing →';
 
       const resBox = document.getElementById('ppResultBox');
-      resBox.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs space-y-1.5';
+      resBox.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs space-y-2';
       resBox.innerHTML = `
-        <div class="font-black text-emerald-800">✓ Published Live & Sent to ${ADMIN_EMAIL}!</div>
-        <p class="text-[11px]">Your property <strong>${title}</strong> (${price}) is now live in the ${city} directory.</p>
+        <div class="font-black text-emerald-800">✓ Published Live in Recommended Properties!</div>
+        <p class="text-[11px]">Your property <strong>${title}</strong> (${price}) is now live on the homepage for all ${city} buyers.</p>
+        <button type="button" onclick="document.getElementById('postPropertyModal').classList.add('hidden'); document.getElementById('recommendedRowsWrap').scrollIntoView({behavior:'smooth'})" class="px-3 py-1.5 rounded-lg bg-[#0F172A] text-amber-400 font-black text-[11px]">
+          View My Live Card Now →
+        </button>
       `;
     }
 
@@ -2821,6 +2791,7 @@
               PROJECTS.unshift(item);
             }
           });
+          renderDiscoverySections();
           applyFilters();
         }
       } catch (err) {}
@@ -2830,6 +2801,7 @@
     // INITIALIZE ON LOAD
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
+      renderDiscoverySections();
       renderCorridorChips();
       renderTopBuilders();
       applyFilters();

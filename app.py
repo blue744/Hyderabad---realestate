@@ -171,6 +171,7 @@ def get_live_listings():
 
     results = []
     for r in rows:
+        role_label = "Owner" if "owner" in (r["role"] or "").lower() else "Dealer"
         results.append(
             {
                 "id": 10000 + r["id"],
@@ -187,7 +188,9 @@ def get_live_listings():
                 "priceMax": r["price_lakhs"],
                 "rateSqft": r["rate_sqft"],
                 "possession": "Immediate / Direct",
-                "status": "Owner / Direct Live",
+                "status": "Ready to Move",
+                "postedByRole": role_label,
+                "postedAgo": r["created_at"],
                 "amenities": f"Direct Contact: {r['contact_name']}, Zero Brokerage, Verified Live Listing",
             }
         )
@@ -201,6 +204,8 @@ def post_property():
     title = (data.get("title") or "").strip()
     city = (data.get("city") or "Hyderabad").strip()
     role = (data.get("role") or "Property Owner").strip()
+    prop_type = (data.get("prop_type") or "Apartment").strip()
+    config_area = (data.get("config_area") or "3 BHK • 1,650 sq.ft").strip()
     price_str = (data.get("price") or "100").strip()
     rera = (data.get("rera") or "Direct Listing").strip()
     name = (data.get("name") or "").strip()
@@ -218,14 +223,18 @@ def post_property():
     except ValueError:
         numeric_val = 95.0
 
+    parts = config_area.split("•")
+    config_val = parts[0].strip() if parts else "3 BHK"
+    area_val = parts[1].strip() if len(parts) > 1 else "1,550 sq.ft"
     locality = title.split(" in ")[-1].split(",")[0].strip() if " in " in title.lower() else city
+    created_ts = datetime.now().strftime("%Y-%m-%d %H:%M")
 
     with get_db() as conn:
         cur = conn.execute(
             """
             INSERT INTO live_listings
-            (role, city, locality, title, price_lakhs, price_display, rera_id, contact_name, contact_phone, status, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Approved', ?)
+            (role, city, locality, title, price_lakhs, price_display, prop_type, config, area, rera_id, contact_name, contact_phone, status, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Approved', ?)
             """,
             (
                 role,
@@ -234,49 +243,40 @@ def post_property():
                 title,
                 numeric_val,
                 price_str,
+                prop_type,
+                config_val,
+                area_val,
                 rera,
                 name,
                 phone,
-                datetime.now().strftime("%Y-%m-%d %H:%M"),
+                created_ts,
             ),
         )
         new_id = cur.lastrowid
 
-    return jsonify({"ok": True, "id": 10000 + new_id, "message": "Published live to database!"})
+    role_label = "Owner" if "owner" in role.lower() else "Dealer"
+    live_listing_obj = {
+        "id": 10000 + new_id,
+        "name": title,
+        "builder": f"{name} ({role})",
+        "city": city,
+        "locality": locality,
+        "zone": "Verified Direct",
+        "rera": rera or "Owner Direct",
+        "type": prop_type,
+        "config": config_val,
+        "area": area_val,
+        "priceMin": numeric_val,
+        "priceMax": numeric_val,
+        "rateSqft": 7500,
+        "possession": "Immediate / Direct",
+        "status": "Ready to Move",
+        "postedByRole": role_label,
+        "postedAgo": "Just now",
+        "amenities": f"Direct Contact: {name}, Zero Brokerage, Verified Live Listing",
+    }
 
-
-@app.route("/api/enquire", methods=["POST"])
-def save_enquiry():
-    """Stores buyer enquiries in SQLite alongside email notification."""
-    data = request.get_json(silent=True) or {}
-    buyer_name = (data.get("Buyer_Name") or "").strip()
-    buyer_phone = (data.get("Buyer_Phone") or "").strip()
-    if not buyer_name or not buyer_phone:
-        return jsonify({"ok": False, "error": "Name and phone required"}), 400
-
-    with get_db() as conn:
-        conn.execute(
-            """
-            INSERT INTO enquiries
-            (project_name, builder, city, rera_id, buyer_name, buyer_phone, requirement, notes, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                data.get("Project_Name", ""),
-                data.get("Builder", ""),
-                data.get("City_Locality", ""),
-                data.get("RERA_ID", ""),
-                buyer_name,
-                buyer_phone,
-                data.get("Requirement", ""),
-                data.get("Notes", ""),
-                datetime.now().strftime("%Y-%m-%d %H:%M"),
-            ),
-        )
-    return jsonify({"ok": True})
-
-
-@app.route("/api/login", methods=["POST"])
+    return jsonify({"ok": True, "id": 10000 + new_id, "listing": live_listing_obj, "message": "Published live to database!"})
 def save_member():
     """Registers or updates a member profile in SQLite."""
     data = request.get_json(silent=True) or {}
