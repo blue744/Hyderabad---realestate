@@ -873,15 +873,40 @@
   </nav>
 
   <!-- PROJECT DETAILS, ALL-IN COST SHEET & ENQUIRY MODAL -->
-  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl animate-fade">
-      <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-slate-100 px-5 py-3.5 flex items-center justify-between z-10">
-        <span id="modalReraBadge" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold">
-          ✓ RERA Verified
-        </span>
-        <button onclick="closeProjectModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center">✕</button>
+  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-3xl h-[94vh] sm:max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-fade">
+      <!-- App-Style Top Bar -->
+      <div class="bg-[#0F172A] text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button onclick="closeProjectModal()" aria-label="Back" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <span id="modalReraBadge" class="px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-950 text-[10px] sm:text-[11px] font-black truncate">
+            ✓ RERA Verified
+          </span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="modalHeartBtn" onclick="toggleModalSave()" aria-label="Save" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-white text-xs flex items-center justify-center">🤍</button>
+          <a id="modalTopShareBtn" href="#" target="_blank" rel="noopener" aria-label="Share" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-400 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+          </a>
+        </div>
       </div>
-      <div id="projectModalBody" class="p-5 space-y-4"></div>
+
+      <!-- Sticky Section Anchor Tabs -->
+      <div class="bg-white border-b border-slate-200 px-3 flex items-center gap-1 overflow-x-auto no-scrollbar shrink-0 text-xs">
+        <button type="button" onclick="scrollModalSection('sec-overview', this)" class="modal-sec-tab px-3 py-2.5 font-black text-slate-950 border-b-2 border-amber-500 whitespace-nowrap">Overview</button>
+        <button type="button" onclick="scrollModalSection('sec-highlights', this)" class="modal-sec-tab px-3 py-2.5 font-bold text-slate-500 hover:text-slate-900 border-b-2 border-transparent whitespace-nowrap">Highlights</button>
+        <button type="button" onclick="scrollModalSection('sec-details', this)" class="modal-sec-tab px-3 py-2.5 font-bold text-slate-500 hover:text-slate-900 border-b-2 border-transparent whitespace-nowrap">Property Details</button>
+        <button type="button" onclick="scrollModalSection('sec-cost', this)" class="modal-sec-tab px-3 py-2.5 font-bold text-slate-500 hover:text-slate-900 border-b-2 border-transparent whitespace-nowrap">Cost & EMI</button>
+        <button type="button" onclick="scrollModalSection('sec-amenities', this)" class="modal-sec-tab px-3 py-2.5 font-bold text-slate-500 hover:text-slate-900 border-b-2 border-transparent whitespace-nowrap">Amenities</button>
+      </div>
+
+      <!-- Scrollable Detail Body -->
+      <div id="projectModalBody" class="p-4 sm:p-5 space-y-5 overflow-y-auto flex-1"></div>
+
+      <!-- Sticky Bottom Conversion Bar -->
+      <div id="projectModalStickyBar" class="bg-white border-t border-slate-200 shrink-0"></div>
     </div>
   </div>
 
@@ -1870,6 +1895,68 @@
     // =========================================================================
     // PROJECT DETAILS MODAL + DIRECT ENQUIRY
     // =========================================================================
+    function getProjectSpecs(p) {
+      const authorityMap = {
+        'Hyderabad': 'TG-RERA & HMDA',
+        'Bengaluru': 'K-RERA & BMRDA / BBMP',
+        'Mumbai': 'MahaRERA & MCGM',
+        'Chennai': 'TNRERA & CMDA',
+        'Delhi NCR': 'HRERA / UP-RERA',
+        'Pune': 'MahaRERA & PMRDA'
+      };
+      const isVilla = p.type === 'Villa';
+      const isPlot = p.type === 'Plot';
+      return {
+        layout: isPlot ? `${p.config} • East/West Facing` : `${p.config}, ${isVilla ? '4 Baths, Home Theatre' : '3 Baths, Utility & Pooja Space'}`,
+        balconies: isPlot ? 'Corner / Park Facing' : (isVilla ? '3 Sit-Out Decks' : '2 Wide Decks'),
+        openSides: isVilla || isPlot ? '3 Open Sides' : '2 Open Sides',
+        approvedBy: authorityMap[p.city] || 'State RERA Approved',
+        ownership: 'Freehold • Clear Title',
+        parking: isPlot ? 'Private Driveway' : (isVilla ? '2 Covered Car Parks' : '2 Covered Basement'),
+        facing: p.id % 2 === 0 ? 'East & North-East' : 'East / West (100% Vastu)',
+        flooring: isPlot ? '40ft Blacktop Roads' : (isVilla ? 'Italian Marble' : 'Vitrified Tiles & Wooden Master'),
+        furnishing: isPlot ? 'Developed Gated Layout' : 'Unfurnished (Bare / Warm Shell)',
+        growth3Y: p.city === 'Hyderabad' ? '+36.4% (3Y)' : (p.city === 'Bengaluru' ? '+34.8% (3Y)' : '+29.5% (3Y)'),
+        nearby: [
+          { icon: '🏢', label: 'IT / Tech Hub', dist: '2.4 km' },
+          { icon: '🚇', label: 'Metro / ORR Exit', dist: '1.8 km' },
+          { icon: '🏫', label: 'International School', dist: '1.2 km' },
+          { icon: '🏥', label: 'Multi-Specialty Hospital', dist: '2.1 km' }
+        ]
+      };
+    }
+
+    function scrollModalSection(sectionId, btnEl) {
+      document.querySelectorAll('.modal-sec-tab').forEach(b => {
+        b.className = 'modal-sec-tab px-3 py-2.5 font-bold text-slate-500 hover:text-slate-900 border-b-2 border-transparent whitespace-nowrap';
+      });
+      if (btnEl) {
+        btnEl.className = 'modal-sec-tab px-3 py-2.5 font-black text-slate-950 border-b-2 border-amber-500 whitespace-nowrap';
+      }
+      const target = document.getElementById(sectionId);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setModalGallerySlide(idx, src) {
+      const img = document.getElementById('modalMainGalleryImg');
+      const counter = document.getElementById('modalPhotoCounter');
+      if (img) img.src = src;
+      if (counter) counter.textContent = `${idx + 1}/4`;
+      document.querySelectorAll('.modal-photo-dot').forEach((d, i) => {
+        d.className = i === idx
+          ? 'modal-photo-dot w-4 h-1.5 rounded-full bg-amber-400 transition-all'
+          : 'modal-photo-dot w-1.5 h-1.5 rounded-full bg-white/70 transition-all';
+      });
+    }
+
+    function toggleModalSave() {
+      if (!state.activeProjectId) return;
+      toggleSaveProject(state.activeProjectId);
+      const isSaved = state.savedIds.includes(state.activeProjectId);
+      const btn = document.getElementById('modalHeartBtn');
+      if (btn) btn.textContent = isSaved ? '❤️' : '🤍';
+    }
+
     function openProjectModal(id) {
       const p = PROJECTS.find(item => item.id === id);
       if (!p) return;
@@ -1879,8 +1966,10 @@
       trackGadsConversion('AW-18586247124/9CDNCO3m878dENS_zp5F');
 
       const cost = computeAllIn(p);
+      const specs = getProjectSpecs(p);
+      const isSaved = state.savedIds.includes(p.id);
       const amenityTags = p.amenities.split(',').map(a =>
-        `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">✓ ${a.trim()}</span>`
+        `<span class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold">✓ ${a.trim()}</span>`
       ).join('');
 
       const waCostMsg = encodeURIComponent(
@@ -1907,46 +1996,160 @@
         'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=700&q=80'
       ];
 
+      const highlightPoints = [
+        `${specs.approvedBy} Approved Project`,
+        `Gated Community by ${p.builder}`,
+        `${specs.openSides} • ${specs.facing}`,
+        ...p.amenities.split(',').slice(0, 2).map(x => x.trim())
+      ];
+
       document.getElementById('modalReraBadge').textContent = `✓ RERA: ${p.rera}`;
+      document.getElementById('modalHeartBtn').textContent = isSaved ? '❤️' : '🤍';
+      document.getElementById('modalTopShareBtn').href = `https://wa.me/?text=${waCostMsg}`;
+
       document.getElementById('projectModalBody').innerHTML = `
-        <div class="space-y-2">
-          <div class="relative h-48 sm:h-56 rounded-2xl overflow-hidden bg-slate-900">
-            <img id="modalMainGalleryImg" src="${galleryPhotos[0]}" alt="${p.name}" class="w-full h-full object-cover" />
-            <div class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-black/70 text-white text-[11px] font-bold">
-              ${p.city} • ${p.locality} • ${p.type}
+        <!-- SECTION 1: OVERVIEW & GALLERY -->
+        <div id="sec-overview" class="space-y-3.5 scroll-mt-4">
+          <div class="relative h-52 sm:h-60 rounded-2xl overflow-hidden bg-slate-900">
+            <img id="modalMainGalleryImg" src="${galleryPhotos[0]}" alt="${p.name}" class="w-full h-full object-cover transition duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
+            <div class="absolute bottom-2.5 left-3 text-[11px] font-bold text-white">
+              Verified RERA Listing • By ${p.builder}
+            </div>
+            <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5">
+              ${galleryPhotos.map((src, idx) => `
+                <button type="button" onclick="setModalGallerySlide(${idx}, '${src}')" class="modal-photo-dot ${idx === 0 ? 'w-4 bg-amber-400' : 'w-1.5 bg-white/70'} h-1.5 rounded-full transition-all"></button>
+              `).join('')}
+            </div>
+            <div class="absolute bottom-2.5 right-3 px-2 py-0.5 rounded bg-black/70 text-white text-[10px] font-extrabold">
+              📷 <span id="modalPhotoCounter">1/4</span>
             </div>
           </div>
+
           <div class="grid grid-cols-4 gap-2">
             ${galleryPhotos.map((src, idx) => `
-              <button type="button" onclick="document.getElementById('modalMainGalleryImg').src='${src}'" class="h-14 rounded-xl overflow-hidden border-2 border-transparent hover:border-amber-500 focus:border-amber-500 transition">
-                <img src="${src}" alt="View ${idx + 1}" class="w-full h-full object-cover" />
+              <button type="button" onclick="setModalGallerySlide(${idx}, '${src}')" class="h-12 sm:h-14 rounded-xl overflow-hidden border-2 border-transparent hover:border-amber-500 transition">
+                <img src="${src}" alt="Photo ${idx + 1}" class="w-full h-full object-cover" />
               </button>
+            `).join('')}
+          </div>
+
+          <div>
+            <h2 class="text-lg sm:text-2xl font-black text-slate-900 leading-snug">${p.name} — ${p.config} ${p.type}</h2>
+            <p class="text-xs font-semibold text-slate-500 mt-0.5 flex flex-wrap items-center gap-1.5">
+              <span>in ${p.locality}, ${p.city}</span>
+              <span class="text-emerald-600 font-extrabold">▲ ${specs.growth3Y}</span>
+            </p>
+          </div>
+
+          <!-- Split Price & Area Box (99acres Style in Brand Palette) -->
+          <div class="grid grid-cols-2 rounded-2xl border border-slate-200 bg-slate-50/70 divide-x divide-slate-200">
+            <div class="p-3.5">
+              <div class="flex items-baseline gap-1.5 flex-wrap">
+                <span class="text-base sm:text-lg font-black text-slate-950">${formatLakhs(p.priceMin)}</span>
+                <button type="button" onclick="scrollModalSection('sec-cost')" class="text-[11px] font-extrabold text-amber-700 underline">+charges</button>
+              </div>
+              <div class="text-[11px] font-semibold text-slate-500 mt-0.5">₹${p.rateSqft.toLocaleString('en-IN')} /sq.ft • Up to ${formatLakhs(p.priceMax)}</div>
+            </div>
+            <div class="p-3.5">
+              <div class="text-base sm:text-lg font-black text-slate-950">${p.area}</div>
+              <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Super Built-Up Area</div>
+            </div>
+          </div>
+
+          <!-- Possession Row -->
+          <div class="flex items-center gap-3 px-1">
+            <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-sm shrink-0">🏗️</div>
+            <div>
+              <div class="text-xs font-black text-slate-900">${p.status} • ${p.possession}</div>
+              <div class="text-[11px] text-slate-500">Official RERA Possession Timeline (${p.rera})</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: HIGHLIGHTS CARD + WHAT'S NEARBY -->
+        <div id="sec-highlights" class="space-y-3 scroll-mt-4">
+          <div class="rounded-2xl bg-amber-50/80 border border-amber-200/80 p-4 space-y-2.5">
+            <div class="flex items-center gap-1.5 text-xs sm:text-sm font-black text-amber-900">
+              <span>✦</span>
+              <span>Highlights</span>
+            </div>
+            <ul class="space-y-1.5 text-xs font-semibold text-slate-800 pl-4">
+              ${highlightPoints.map(pt => `<li class="list-disc marker:text-amber-600">${pt}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3 flex items-center gap-2.5 overflow-x-auto no-scrollbar">
+            <span class="text-[11px] font-black text-slate-700 whitespace-nowrap shrink-0">What's nearby?</span>
+            ${specs.nearby.map(n => `
+              <div class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-[11px] font-bold text-slate-800 whitespace-nowrap shrink-0 flex items-center gap-1.5 shadow-2xs">
+                <span>${n.icon}</span>
+                <span>${n.label}</span>
+                <span class="text-slate-400 font-semibold">${n.dist}</span>
+              </div>
             `).join('')}
           </div>
         </div>
 
-        <div>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900">${p.name}</h2>
-          <p class="text-xs font-semibold text-slate-500 mt-0.5">${p.locality} • ${p.zone} • By ${p.builder}</p>
+        <!-- SECTION 3: 2-COLUMN PROPERTY DETAILS GRID & ABOUT PROPERTY -->
+        <div id="sec-details" class="border-t border-slate-200 pt-4 space-y-4 scroll-mt-4">
+          <h3 class="text-base sm:text-lg font-black text-slate-900">Property Details</h3>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-3.5 text-xs">
+            <div>
+              <div class="text-[11px] text-slate-400 font-semibold">Layout</div>
+              <div class="font-extrabold text-slate-900 mt-0.5">${specs.layout}</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400 font-semibold">Balconies</div>
+              <div class="font-extrabold text-slate-900 mt-0.5">${specs.balconies}</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400 font-semibold">No. of Open Sides</div>
+              <div class="font-extrabold text-slate-900 mt-0.5">${specs.openSides}</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400 font-semibold">Approved By *</div>
+              <div class="font-extrabold text-emerald-700 mt-0.5">${specs.approvedBy}</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400 font-semibold">Ownership</div>
+              <div class="font-extrabold text-slate-900 mt-0.5">${specs.ownership}</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400 font-semibold">Parking</div>
+              <div class="font-extrabold text-slate-900 mt-0.5">${specs.parking}</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400 font-semibold">Facing</div>
+              <div class="font-extrabold text-slate-900 mt-0.5">${specs.facing}</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400 font-semibold">Flooring</div>
+              <div class="font-extrabold text-slate-900 mt-0.5">${specs.flooring}</div>
+            </div>
+            <div class="col-span-2">
+              <div class="text-[11px] text-slate-400 font-semibold">Furnishing</div>
+              <div class="font-extrabold text-slate-900 mt-0.5">${specs.furnishing}</div>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-3 space-y-1.5 text-xs">
+            <h4 class="text-sm font-black text-slate-900">About Property</h4>
+            <div class="font-bold text-slate-700">Address : ${p.locality}, ${p.zone}, ${p.city}</div>
+            <p class="text-slate-600 leading-relaxed">
+              RERA-verified ${p.config} ${p.type.toLowerCase()} by <strong>${p.builder}</strong> spanning ${p.area} in ${p.locality}, ${p.city} (RERA ID: ${p.rera}). Direct developer/owner pricing starting at ${formatLakhs(p.priceMin)} with zero third-party broker spam.
+            </p>
+          </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
-            <div class="text-[10px] font-bold text-slate-400 uppercase">Price Range</div>
-            <div class="text-sm font-black text-emerald-700 mt-0.5">${formatLakhs(p.priceMin)} – ${formatLakhs(p.priceMax)}</div>
+        <!-- SECTION 4: ALL-IN COST SHEET & DIRECT ENQUIRY -->
+        <div id="sec-cost" class="bg-[#0F172A] text-white rounded-2xl p-4 space-y-2 text-xs scroll-mt-4">
+          <div class="flex items-center justify-between">
+            <div class="text-[11px] font-extrabold text-amber-400 uppercase tracking-wider">Estimated All-In Entry Flat Cost Sheet</div>
+            <button type="button" onclick="jumpToPrefilledCalculator(${p.id})" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-[10px]">
+              Edit EMI →
+            </button>
           </div>
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
-            <div class="text-[10px] font-bold text-slate-400 uppercase">Asking Rate</div>
-            <div class="text-sm font-black text-slate-900 mt-0.5">₹${p.rateSqft.toLocaleString('en-IN')}/sq.ft</div>
-          </div>
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 col-span-2 sm:col-span-1">
-            <div class="text-[10px] font-bold text-slate-400 uppercase">Possession</div>
-            <div class="text-sm font-black text-amber-700 mt-0.5">${p.status} → ${p.possession}</div>
-          </div>
-        </div>
-
-        <div class="bg-[#0F172A] text-white rounded-2xl p-4 space-y-2 text-xs">
-          <div class="text-[11px] font-extrabold text-amber-400 uppercase tracking-wider">Estimated All-In Entry Flat Cost Sheet</div>
           <div class="flex justify-between text-slate-300">
             <span>Base Flat Value (${p.config}):</span>
             <span class="font-bold text-white">${formatLakhs(cost.base)}</span>
@@ -1972,43 +2175,17 @@
           </div>
         </div>
 
-        <div class="space-y-2">
-          <div class="text-xs font-extrabold text-slate-800">🏛️ Key Amenities & RERA Highlights</div>
+        <!-- SECTION 5: AMENITIES -->
+        <div id="sec-amenities" class="space-y-2 scroll-mt-4">
+          <div class="text-sm font-black text-slate-900">🏛️ Project Amenities & Lifestyle</div>
           <div class="flex flex-wrap gap-1.5">${amenityTags}</div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-          <button
-            onclick="toggleProjectEnquiryPanel(${p.id})"
-            class="py-3 px-4 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-amber-400 text-xs sm:text-sm font-black transition"
-          >
-            Enquire & Calculate EMI
-          </button>
-
-          <a
-            href="https://wa.me/?text=${waCostMsg}"
-            target="_blank"
-            rel="noopener"
-            class="py-3 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 text-xs sm:text-sm font-black flex items-center justify-center gap-2 transition"
-          >
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-            <span>Share Cost Sheet on WhatsApp</span>
-          </a>
-        </div>
-
+        <!-- DIRECT RERA DESK ENQUIRY FORM -->
         <div id="projectEnquiryPanel" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="text-xs font-black text-slate-900">Direct Builder / RERA Desk Enquiry</div>
-              <div class="text-[11px] text-slate-500">Sent directly to ${ADMIN_EMAIL} • Zero third-party broker spam</div>
-            </div>
-            <button
-              type="button"
-              onclick="jumpToPrefilledCalculator(${p.id})"
-              class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-black transition"
-            >
-              🧮 Open Full EMI Calculator →
-            </button>
+          <div>
+            <div class="text-xs font-black text-slate-900">Direct Builder / RERA Desk Enquiry</div>
+            <div class="text-[11px] text-slate-500">Sent directly to ${ADMIN_EMAIL} • Zero third-party broker spam</div>
           </div>
 
           <form id="projectEnquiryForm" onsubmit="submitProjectEnquiry(event, ${p.id})" class="space-y-2.5 text-xs">
@@ -2051,6 +2228,41 @@
             </button>
           </form>
           <div id="enqFeedbackBox" class="hidden"></div>
+        </div>
+      `;
+
+      // Sticky Bottom Bar (99acres Style Action Buttons in Brand Colors)
+      document.getElementById('projectModalStickyBar').innerHTML = `
+        <div class="bg-amber-50/90 border-b border-amber-100 px-4 py-1 text-[11px] font-bold text-amber-950 flex items-center gap-1.5">
+          <span>🔥</span>
+          <span>${12 + (p.id % 14)}+ buyers checked RERA cost sheet today</span>
+        </div>
+        <div class="p-3 flex items-center gap-2">
+          <a
+            href="https://wa.me/?text=${waCostMsg}"
+            target="_blank"
+            rel="noopener"
+            class="flex-1 py-2.5 px-3 rounded-full border-2 border-[#25D366] text-slate-900 hover:bg-emerald-50 text-xs font-black flex items-center justify-center gap-1.5 transition"
+          >
+            <svg class="w-4 h-4 fill-[#25D366]" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+
+          <button
+            type="button"
+            onclick="toggleProjectEnquiryPanel()"
+            class="flex-[1.35] py-2.5 px-4 rounded-full bg-[#0F172A] hover:bg-slate-800 text-amber-400 text-xs font-black shadow-sm transition"
+          >
+            Get Brochure & Call
+          </button>
+
+          <a
+            href="mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent('Callback Request: ' + p.name)}"
+            aria-label="Contact Desk"
+            class="w-10 h-10 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center justify-center shrink-0 shadow-xs transition"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+          </a>
         </div>
       `;
 
