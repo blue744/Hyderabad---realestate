@@ -1769,6 +1769,14 @@
       };
 
       try {
+        await fetch('/api/enquire', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {}
+
+      try {
         await fetch(FORMSUBMIT_AJAX_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -1849,6 +1857,17 @@
       };
 
       try {
+        const apiRes = await fetch('/api/post-property', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ role, city, title, price, rera, name, phone })
+        });
+        if (apiRes.ok) {
+          await loadLiveDatabaseListings();
+        }
+      } catch (err) {}
+
+      try {
         await fetch(FORMSUBMIT_AJAX_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -1899,15 +1918,15 @@
     }
 
     function submitMemberLogin(e) {
-      e.preventDefault();
-      const name = document.getElementById('loginName').value.trim();
-      const phone = document.getElementById('loginPhone').value.trim();
-      const email = document.getElementById('loginEmail').value.trim();
-
-      state.user = { name, phone, email };
-      localStorage.setItem('tw_user', JSON.stringify(state.user));
-      renderMenuUserBox();
-      document.getElementById('loginModal').classList.add('hidden');
+      fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          Member_Name: name,
+          Member_Phone: phone,
+          Member_Email: email || ''
+        })
+      }).catch(() => {});
 
       fetch(FORMSUBMIT_AJAX_URL, {
         method: 'POST',
@@ -2213,12 +2232,36 @@
     // =========================================================================
     // INITIALIZE ON LOAD
     // =========================================================================
+    // SYNC LIVE LISTINGS FROM PYTHON FLASK DATABASE (/api/live-listings)
+    // =========================================================================
+    async function loadLiveDatabaseListings() {
+      try {
+        const res = await fetch('/api/live-listings');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.listings)) {
+          data.listings.forEach(item => {
+            if (!PROJECTS.some(p => p.id === item.id)) {
+              PROJECTS.unshift(item);
+            }
+          });
+          applyFilters();
+        }
+      } catch (err) {
+        // Works seamlessly in static GitHub Pages mode too
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZE ON LOAD
+    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       renderCorridorChips();
       applyFilters();
       recalculateAllIn();
       updateActivityBadges();
       renderMenuUserBox();
+      loadLiveDatabaseListings();
     });
   </script>
 </body>
