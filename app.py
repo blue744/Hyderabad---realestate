@@ -16,8 +16,9 @@ from datetime import datetime
 from functools import wraps
 from flask import Flask, jsonify, request, send_from_directory, render_template_string, Response
 
-app = Flask(__name__, static_folder=".")
-DB_PATH = os.environ.get("DB_PATH", "thewaypropindia.db")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+app = Flask(__name__, static_folder=BASE_DIR)
+DB_PATH = os.environ.get("DB_PATH", os.path.join(BASE_DIR, "thewaypropindia.db"))
 ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
 ADMIN_PASS = os.environ.get("ADMIN_PASS", "TheWayProp@2026")
 
@@ -79,6 +80,10 @@ def init_db() -> None:
         )
 
 
+# Initialize SQLite tables immediately on module import (required for Gunicorn on Render)
+init_db()
+
+
 # =============================================================================
 # BASIC AUTH FOR ADMIN DASHBOARD (/admin)
 # =============================================================================
@@ -106,23 +111,23 @@ def requires_auth(f):
 # =============================================================================
 @app.route("/")
 def serve_home():
-    return send_from_directory(".", "index.html")
+    return send_from_directory(BASE_DIR, "index.html")
 
 
 @app.route("/sitemap.xml")
 def serve_sitemap():
-    return send_from_directory(".", "sitemap.xml")
+    return send_from_directory(BASE_DIR, "sitemap.xml")
 
 
 @app.route("/robots.txt")
 def serve_robots():
-    return send_from_directory(".", "robots.txt")
+    return send_from_directory(BASE_DIR, "robots.txt")
 
 
 @app.errorhandler(404)
 def page_not_found(e):
-    if os.path.exists("404.html"):
-        return send_from_directory(".", "404.html"), 404
+    if os.path.exists(os.path.join(BASE_DIR, "404.html")):
+        return send_from_directory(BASE_DIR, "404.html"), 404
     return jsonify({"error": "Not found"}), 404
 
 
@@ -389,6 +394,5 @@ def delete_listing(listing_id: int):
 
 
 if __name__ == "__main__":
-    init_db()
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port, debug=True)
