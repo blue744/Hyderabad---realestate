@@ -1,5 +1,5 @@
 {
-  "updatedAt": "Dec 2, 2026",
+  "updatedAt": "Dec 3, 2026",
   "projects": [
     {
       "id": "my-home-apas",
@@ -7365,9 +7365,151 @@
         "24/7 Security"
       ],
       "sourceUrl": "https://www.99acres.com/embassy-citadel-lower-parel-south-mumbai-npxid-r459618"
+    },
+    {
+      "id": "elevate-vista-sector-63a-gurugram",
+      "city": "Delhi-NCR",
+      "name": "Elevate Vista",
+      "propertyType": "Apartment",
+      "locality": "Sector 63A, Golf Course Extension Road",
+      "zone": "Gurugram",
+      "builder": "Elevate Homes (Hines & Conscient JV)",
+      "rera": "HRERA 69 of 2026",
+      "reraPortalUrl": "https://haryanarera.gov.in/",
+      "status": "New Launch",
+      "startDate": "Dec 2026",
+      "endDate": "Dec 2030",
+      "endYear": 2030,
+      "endSort": 203012,
+      "bhks": [
+        "3",
+        "4"
+      ],
+      "bhkLabel": "3.5 & 4.5 BHK",
+      "areaLabel": "2,750 - 3,800 sq.ft",
+      "defaultSqft": 2750,
+      "rateSqft": 23000,
+      "minCr": 7.1,
+      "maxCr": 8.74,
+      "photo": "https://www.constructionweekonline.in/cloud/2026/12/02/edit8.jpg",
+      "photos": [
+        "https://www.constructionweekonline.in/cloud/2026/12/02/edit8.jpg",
+        "https://synergyinfracon.com/images/news/sector-63a-gets-380-premium-homes-as-elevate-vista-enters-the-market.webp"
+      ],
+      "note": "Launched Dec 2, 2026 by Hines & Conscient JV (+ Groz Engineering Tools); 10.5-acre IGBC Platinum pre-certified community designed by Benoy London (Phase 1: 7.825 acres, 380 residences across 4 towers, ₹5,000 Cr total GDV).",
+      "clubhouse": {
+        "size": "European-Arcade Clubhouse & 75%+ Open Greens",
+        "details": "Car-free ground floor with European stone arcades connecting towers to the luxury clubhouse, 12-ft ceilings, 3-level basement parking, swimming pool, and landscaped water bodies."
+      },
+      "amenities": [
+        "Luxury Clubhouse",
+        "75%+ Open Green Space",
+        "Swimming Pool",
+        "Car-Free Ground Floor",
+        "3-Level Basement Parking",
+        "IGBC Platinum Pre-Certified",
+        "24/7 Security"
+      ],
+      "sourceUrl": "https://www.constructionweekonline.in/projects-tenders/elevate-vista-launched-in-gurugram"
+    },
+    {
+      "id": "prateek-canary-sector-150-noida",
+      "city": "Delhi-NCR",
+      "name": "Prateek Canary",
+      "propertyType": "Apartment",
+      "locality": "Sector 150, Noida-Greater Noida Expressway",
+      "zone": "Noida",
+      "builder": "Prateek Group",
+      "rera": "UPRERAPRJ591510",
+      "reraPortalUrl": "https://www.up-rera.in/",
+      "status": "Under Construction",
+      "startDate": "May 2019",
+      "endDate": "Oct 2027",
+      "endYear": 2027,
+      "endSort": 202710,
+      "bhks": [
+        "3",
+        "4"
+      ],
+      "bhkLabel": "3 & 4 BHK",
+      "areaLabel": "1,700 - 3,355 sq.ft",
+      "defaultSqft": 1700,
+      "rateSqft": 17000,
+      "minCr": 2.89,
+      "maxCr": 7.38,
+      "photo": "https://newprojects.99acres.com/projects/strongbiz_propbuild/strongbiz_prateek_canary/1iww62y_1783531848_790790148_med.jpg",
+      "photos": [
+        "https://newprojects.99acres.com/projects/strongbiz_propbuild/strongbiz_prateek_canary/1iww62y_1783531848_790790148_med.jpg",
+        "https://prateekgroup.com/wp-content/uploads/2026/09/imgi_28_overview-img.webp"
+      ],
+      "note": "Low-density golf-course-facing development across 12.55 acres (9 towers, 664 units) in Noida's green sports sector; UP-RERA completion extended to Oct 29, 2027.",
+      "clubhouse": {
+        "size": "Double-Decker Clubhouse & Dedicated Sports Zone",
+        "details": "Double-decker clubhouse with elevated adult & kids swimming pools, gymnasium, mini theatre, spa & sauna, indoor games, forest-themed leisure zones, and jogging/cycling tracks."
+      },
+      "amenities": [
+        "Double-Decker Clubhouse",
+        "Elevated Swimming Pools",
+        "Dedicated Sports Zone",
+        "Mini Theatre & Spa",
+        "Gymnasium",
+        "Jogging & Cycling Tracks",
+        "24/7 Security"
+      ],
+      "sourceUrl": "https://jingorealty.com/prateek-canary-sector-150-noida/"
     }
   ],
   "news": [
+    {
+      "id": "news-tgrera-incor-lake-city-interest-dec2026",
+      "date": "Dec 3, 2026",
+      "city": "Hyderabad",
+      "category": "Policy & RERA",
+      "title": "TG-RERA Orders Incor Lake City to Complete Patancheru Flats & Pay 10.8% Interest",
+      "summary": "TG-RERA directed Incor Lake City Projects to finish 7 complainants' flats within 6 months and pay 10.8%–10.85% annual delay interest, ruling builders cannot unilaterally revise possession dates.",
+      "sourceName": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/city/hyderabad/rera-orders-incor-lake-city-to-pay-10-8-interest-for-delayed-flat-handovers/amp_articleshow/136388642.cms"
+    },
+    {
+      "id": "news-bengaluru-80200-luxury-unsold-dec2026",
+      "date": "Dec 3, 2026",
+      "city": "Bengaluru",
+      "category": "Market Trends",
+      "title": "Bengaluru Logs 80,200 Unsold ₹2 Cr+ Homes as Launches Outpace Sales",
+      "summary": "Market data cited by The Hindu shows Bengaluru saw 63,800 residential launches vs 48,400 units sold in Jan–Sep 2026, leaving 80,200 unsold luxury homes priced at ₹2 crore and above.",
+      "sourceName": "The Hindu",
+      "url": "https://www.thehindu.com/news/national/karnataka/bengaluru-has-80200-swanky-ghost-homes-priced-at-1-crore-and-above/article71770505.ece"
+    },
+    {
+      "id": "news-bombay-hc-rera-delay-interest-dec2026",
+      "date": "Dec 2, 2026",
+      "city": "Mumbai",
+      "category": "Policy & RERA",
+      "title": "Bombay HC Rules Homebuyers' Right to RERA Delay Interest Is Indefeasible",
+      "summary": "Dismissing a builder's appeal against a MahaRERA order, the Bombay High Court held that a homebuyer's right to monthly delay interest under RERA remains intact even after accepting delayed possession.",
+      "sourceName": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/business/india-business/builder-says-homebuyers-accepted-delayed-possession-without-notice-to-claim-compensation-challenges-rs-29-10-lakh-refund-with-interest-bombay-hc-rejects-plea-holds-rera-protects-homebuyers-right-to-interest-for-every-month-of-delay/articleshow/136364051.cms"
+    },
+    {
+      "id": "news-brigade-ifc-840cr-housing-dec2026",
+      "date": "Dec 2, 2026",
+      "city": "Hyderabad",
+      "category": "New Launches",
+      "title": "Brigade Group & IFC Announce ₹840 Cr Partnership, Starting in Osman Nagar",
+      "summary": "Brigade Group and World Bank's IFC will invest up to ₹840 Cr across 3,000 sustainable mid-segment homes in South India, kicking off with ₹300 Cr for a 2M sq.ft project in Osman Nagar, Hyderabad.",
+      "sourceName": "NSE Filing / Brigade",
+      "url": "https://nsearchives.nseindia.com/corporate/BRIGADE_02122026184434_40PressReleaseIFCBrigade.pdf"
+    },
+    {
+      "id": "news-elevate-vista-63a-launch-dec2026",
+      "date": "Dec 2, 2026",
+      "city": "Delhi-NCR",
+      "category": "New Launches",
+      "title": "Hines & Conscient JV Launches Elevate Vista (₹5,000 Cr GDV) in Gurugram",
+      "summary": "Elevate Homes launched Elevate Vista in Sector 63A, Golf Course Extension Road, featuring 380 Phase-1 residences across 4 towers on a 10.5-acre IGBC Platinum pre-certified site.",
+      "sourceName": "Construction Week India",
+      "url": "https://www.constructionweekonline.in/projects-tenders/elevate-vista-launched-in-gurugram"
+    },
     {
       "id": "news-tgrera-qpr-module-dec2026",
       "date": "Dec 2, 2026",
