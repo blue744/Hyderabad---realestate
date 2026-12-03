@@ -14,7 +14,7 @@ import os
 import sqlite3
 from datetime import datetime
 from functools import wraps
-from flask import Flask, jsonify, request, send_from_directory, render_template_string, Response
+from flask import Flask, jsonify, request, send_from_directory, render_template_string, Response, redirect
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__, static_folder=BASE_DIR)
@@ -109,9 +109,29 @@ def requires_auth(f):
 # =============================================================================
 # FRONTEND & SEO ROUTES
 # =============================================================================
+@app.before_request
+def enforce_canonical_domain():
+    """Redirects www.thewaypropindia.com to canonical https://thewaypropindia.com (301)."""
+    host = request.host.lower()
+    if host.startswith("www.thewaypropindia.com"):
+        target = request.url.replace("www.thewaypropindia.com", "thewaypropindia.com", 1)
+        return redirect(target, code=301)
+
+
 @app.route("/")
 def serve_home():
     return send_from_directory(BASE_DIR, "index.html")
+
+
+@app.route("/projects/<path:subpath>")
+@app.route("/builders/<path:subpath>")
+def redirect_legacy_pages(subpath):
+    """301 redirects legacy static project/builder URLs so Google Search Console clears 404s."""
+    file_path = os.path.join(BASE_DIR, request.path.lstrip("/"))
+    if os.path.isfile(file_path):
+        return send_from_directory(BASE_DIR, request.path.lstrip("/"))
+    slug_query = subpath.replace(".html", "").replace("-", " ").strip()
+    return redirect(f"https://thewaypropindia.com/?q={slug_query}", code=301)
 
 
 @app.route("/sitemap.xml")
