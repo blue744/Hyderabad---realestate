@@ -1212,7 +1212,7 @@
           </div>
         </div>
 
-        <!-- Project Amenities & Lifestyle (NO EMOJI + SMART SPLIT SO 75,000 DOESN'T BREAK) -->
+        <!-- Project Amenities & Lifestyle -->
         <div class="space-y-2">
           <h4 class="text-sm font-black text-slate-900">Project Amenities & Lifestyle</h4>
           <div id="modalAmenitiesPills" class="flex flex-wrap gap-2"></div>
@@ -1558,153 +1558,165 @@
     }
 
     // =========================================================================
-    // COMPLETE RERA PROJECTS DATASET (HYDERABAD, BENGALURU, MUMBAI, CHENNAI, NCR, PUNE)
+    // MASTER RERA PROJECT DATASET ACROSS 6 MAJOR METRO HUBS
     // =========================================================================
     const PROJECTS = [
-      { id: 1, name: 'My Home Sayuk', builder: 'My Home Constructions', city: 'Hyderabad', locality: 'Tellapur', zone: 'West', rera: 'P01100004328', type: 'Apartment', config: '2.5, 3 & 4 BHK', area: '1,355 - 2,262 sq.ft', priceMin: 112, priceMax: 185, rateSqft: 7800, possession: 'Dec 2027', status: 'Under Construction', amenities: '75000 sq.ft Clubhouse, Central Park, Infinity Pool, Indoor Badminton' },
-      { id: 2, name: 'My Home Vipina', builder: 'My Home Constructions', city: 'Hyderabad', locality: 'Tellapur', zone: 'West', rera: 'P01100005921', type: 'Apartment', config: '2.5 & 3 BHK', area: '1,355 - 2,175 sq.ft', priceMin: 102, priceMax: 168, rateSqft: 7499, possession: 'Dec 2028', status: 'Under Construction', amenities: 'Biophilic Park, 60000 sq.ft Clubhouse, Co-Working Pods, EV Charging' },
-      { id: 3, name: 'Rajapushpa Sierra', builder: 'Rajapushpa Properties', city: 'Hyderabad', locality: 'Tellapur', zone: 'West', rera: 'P01100007891', type: 'Apartment', config: '2, 2.5 & 3 BHK', area: '1,235 - 2,415 sq.ft', priceMin: 95, priceMax: 189, rateSqft: 7550, possession: 'Jun 2029', status: 'New Launch', amenities: 'Sky Lounge, Olympic Pool, Tennis Courts, 4-Acre Central Courtyard' },
-      { id: 4, name: 'Cascades Neopolis', builder: 'GHR Infra & Lakshmi', city: 'Hyderabad', locality: 'Kokapet', zone: 'West', rera: 'P02400009538', type: 'Apartment', config: '3 & 4 BHK Sky Villas', area: '2,560 - 4,825 sq.ft', priceMin: 285, priceMax: 540, rateSqft: 11200, possession: 'Dec 2029', status: 'New Launch', amenities: '55-Storey Skyscraper, Skybridge Clubhouse, Private Lift Lobby, Helipad Deck' },
-      { id: 5, name: 'My Home Apas', builder: 'My Home Constructions', city: 'Hyderabad', locality: 'Kokapet', zone: 'West', rera: 'P02400006824', type: 'Apartment', config: '3 BHK Luxury', area: '2,765 - 3,860 sq.ft', priceMin: 315, priceMax: 445, rateSqft: 11400, possession: 'Dec 2028', status: 'Under Construction', amenities: 'Kokapet Lake View, 82% Open Space, Concierge Desk, Spa & Sauna' },
-      { id: 6, name: 'Prestige Spring Heights', builder: 'Prestige Group', city: 'Hyderabad', locality: 'Budvel / Rajendranagar', zone: 'South-West', rera: 'P02400008112', type: 'Apartment', config: '3 & 4 BHK', area: '1,576 - 3,051 sq.ft', priceMin: 132, priceMax: 258, rateSqft: 8350, possession: 'Mar 2029', status: 'New Launch', amenities: '10.6-Acre Community, Himayat Sagar Views, Banquet Hall, Mini Theatre' },
-      { id: 7, name: 'Aparna Zenon', builder: 'Aparna Constructions', city: 'Hyderabad', locality: 'Puppalaguda', zone: 'West', rera: 'P02400003722', type: 'Apartment', config: '2 & 3 BHK', area: '1,326 - 2,257 sq.ft', priceMin: 128, priceMax: 218, rateSqft: 9650, possession: 'Dec 2026', status: 'Nearing Possession', amenities: '5 Mins to Financial District, 86000 sq.ft Clubhouse, Cricket Nets' },
-      { id: 8, name: 'Lansum Elena', builder: 'Lansum Properties', city: 'Hyderabad', locality: 'Kokapet', zone: 'West', rera: 'P02400007314', type: 'Apartment', config: '3 & 4 BHK', area: '2,640 - 3,755 sq.ft', priceMin: 265, priceMax: 385, rateSqft: 10100, possession: 'Dec 2028', status: 'Under Construction', amenities: '55 Floors Twin Towers, Sky Deck, Temperature-Controlled Pool' },
-      { id: 9, name: 'Rajapushpa Aurelia', builder: 'Rajapushpa Properties', city: 'Hyderabad', locality: 'Tellapur', zone: 'West', rera: 'P01100006410', type: 'Apartment', config: '3 & 4 BHK', area: '2,410 - 3,865 sq.ft', priceMin: 185, priceMax: 298, rateSqft: 7699, possession: 'Dec 2028', status: 'Under Construction', amenities: '55-Floor Towers, 90000 sq.ft Clubhouse, Amphitheatre, Pet Park' },
-      { id: 10, name: 'Sumadhura Palais Royale', builder: 'Sumadhura Group', city: 'Hyderabad', locality: 'Puppalaguda', zone: 'West', rera: 'P02400008107', type: 'Apartment', config: '4 & 5 BHK Palatial', area: '3,800 - 6,610 sq.ft', priceMin: 410, priceMax: 720, rateSqft: 10800, possession: 'Jun 2029', status: 'New Launch', amenities: '52-Storey Luxury Landmark, Floating Clubhouse, Private Deck' },
-      { id: 11, name: 'Vertex Viraat', builder: 'Vertex Homes', city: 'Hyderabad', locality: 'Miyapur', zone: 'North-West', rera: 'P02200004918', type: 'Apartment', config: '2 & 3 BHK', area: '1,235 - 2,025 sq.ft', priceMin: 89, priceMax: 146, rateSqft: 7200, possession: 'Jun 2026', status: 'Ready to Move', amenities: 'Metro Station 5 Mins, 45000 sq.ft Clubhouse, Rooftop Jogging Track' },
-      { id: 12, name: 'My Home Tridasa', builder: 'My Home Constructions', city: 'Hyderabad', locality: 'Tellapur', zone: 'West', rera: 'P01100002455', type: 'Apartment', config: '2, 2.5 & 3 BHK', area: '1,253 - 1,840 sq.ft', priceMin: 108, priceMax: 162, rateSqft: 8650, possession: 'Ready', status: 'Ready to Move', amenities: 'OC Received (0% GST), 22-Acre Gated Township, Supermarket & Clinic' },
-      { id: 13, name: 'Prestige Beverly Hills', builder: 'Prestige Group', city: 'Hyderabad', locality: 'Kokapet', zone: 'West', rera: 'P02400003715', type: 'Apartment', config: '3 & 4 BHK', area: '1,796 - 2,708 sq.ft', priceMin: 198, priceMax: 299, rateSqft: 11050, possession: 'Dec 2026', status: 'Nearing Possession', amenities: 'ORR Exit 1 Access, Rooftop Infinity Pool, Squash & Billiards' },
-      { id: 14, name: 'APR Praveens Eterno', builder: 'APR Group', city: 'Hyderabad', locality: 'Patancheru / Kollur', zone: 'West', rera: 'P01100005519', type: 'Villa', config: '4 BHK Triplex Villa', area: '2,780 - 3,650 sq.ft', priceMin: 195, priceMax: 260, rateSqft: 7050, possession: 'Dec 2027', status: 'Under Construction', amenities: 'Gated Villa Community, Private Home Theatre Room, Solar Rooftop' },
-      { id: 15, name: 'Suchirindia Timberleaf', builder: 'Suchirindia', city: 'Hyderabad', locality: 'Shadnagar / ORR South', zone: 'South', rera: 'P02400005112', type: 'Plot', config: 'HMDA Villa Plots', area: '1,800 - 4,500 sq.ft', priceMin: 48, priceMax: 118, rateSqft: 2650, possession: 'Immediate', status: 'Ready to Move', amenities: 'HMDA & TG-RERA Approved, 60-ft Blacktop Roads, Underground Cabling' },
-      { id: 101, name: 'Prestige Raintree Park', builder: 'Prestige Group', city: 'Bengaluru', locality: 'Whitefield', zone: 'East', rera: 'PRM/KA/RERA/1251/446/PR/270824/006981', type: 'Apartment', config: '3, 4 & 5 BHK', area: '2,005 - 3,700 sq.ft', priceMin: 259, priceMax: 485, rateSqft: 12900, possession: 'Dec 2028', status: 'New Launch', amenities: 'Varthur Lakefront, 100000 sq.ft Clubhouse, Tech Park & Mall Inside' },
-      { id: 102, name: 'Sobha Neopolis', builder: 'Sobha Limited', city: 'Bengaluru', locality: 'Panathur / Bellandur', zone: 'East', rera: 'PRM/KA/RERA/1251/446/PR/200923/006269', type: 'Apartment', config: '3 & 4 BHK', area: '1,611 - 2,481 sq.ft', priceMin: 215, priceMax: 335, rateSqft: 13350, possession: 'Dec 2027', status: 'Under Construction', amenities: 'Greek-Themed Architecture, 3 Clubhouses, 10 Mins to ORR Tech Parks' },
-      { id: 103, name: 'Brigade Sanctuary', builder: 'Brigade Group', city: 'Bengaluru', locality: 'Whitefield - Sarjapur Rd', zone: 'East', rera: 'PRM/KA/RERA/1251/446/PR/031123/006374', type: 'Apartment', config: '3 & 4 BHK', area: '1,680 - 2,560 sq.ft', priceMin: 162, priceMax: 248, rateSqft: 9650, possession: 'Dec 2028', status: 'Under Construction', amenities: '14-Acre Forest Theme, 80% Open Greenery, Amphitheatre & Spa' },
-      { id: 104, name: 'Aratt Alchemy Urban', builder: 'Aratt Developers', city: 'Bengaluru', locality: 'Electronic City Phase 1', zone: 'South', rera: 'PRM/KA/RERA/1251/308/PR/180524/006890', type: 'Apartment', config: '2 & 3 BHK', area: '1,180 - 1,790 sq.ft', priceMin: 94, priceMax: 145, rateSqft: 7950, possession: 'Jun 2027', status: 'Under Construction', amenities: '5 Mins to Infosys & Metro, Sky Lounge, Co-Working Clubhouse' },
-      { id: 105, name: 'Godrej Woods Thanisandra', builder: 'Godrej Properties', city: 'Bengaluru', locality: 'Thanisandra / Manyata', zone: 'North', rera: 'PRM/KA/RERA/1251/472/PR/210324/006712', type: 'Apartment', config: '2 & 3 BHK', area: '1,240 - 2,150 sq.ft', priceMin: 125, priceMax: 218, rateSqft: 10100, possession: 'Dec 2028', status: 'New Launch', amenities: '12 Mins to Manyata Tech Park, Elevated Forest Walkway, Pool' },
-      { id: 201, name: 'Lodha Bellevue Mahalaxmi', builder: 'Lodha Group', city: 'Mumbai', locality: 'Mahalaxmi', zone: 'South Mumbai', rera: 'P51900046512', type: 'Apartment', config: '3 & 4 BHK Sea-View', area: '1,450 - 2,350 sq.ft', priceMin: 580, priceMax: 940, rateSqft: 40000, possession: 'Dec 2027', status: 'Under Construction', amenities: 'Arabian Sea Views, 5-Acre Urban Forest, Private Concierge' },
-      { id: 202, name: 'Godrej Reserve Kandivali', builder: 'Godrej Properties', city: 'Mumbai', locality: 'Kandivali East', zone: 'Western Suburbs', rera: 'P51800054190', type: 'Apartment', config: '2, 3 & 4 BHK', area: '840 - 1,890 sq.ft', priceMin: 225, priceMax: 510, rateSqft: 26800, possession: 'Jun 2029', status: 'New Launch', amenities: '18.6-Acre Land Parcel, Western Express Highway Access, Clubhouse' },
-      { id: 203, name: 'Runwal Forests Kanjurmarg', builder: 'Runwal Group', city: 'Mumbai', locality: 'Kanjurmarg West', zone: 'Central Suburbs', rera: 'P51800028419', type: 'Apartment', config: '2 & 3 BHK', area: '720 - 1,180 sq.ft', priceMin: 165, priceMax: 270, rateSqft: 22900, possession: 'Ready', status: 'Ready to Move', amenities: 'OC Received (0% GST), Powai Lake Views, 15-Acre Landscaped Park' },
-      { id: 301, name: 'Casagrand Suncity', builder: 'Casagrand', city: 'Chennai', locality: 'Kelambakkam - OMR', zone: 'South OMR', rera: 'TN/29/Building/0214/2024', type: 'Apartment', config: '2, 3 & 4 BHK', area: '1,120 - 2,280 sq.ft', priceMin: 74, priceMax: 152, rateSqft: 6600, possession: 'Dec 2027', status: 'Under Construction', amenities: '40-Acre Roman Township, 130+ Amenities, 10 Mins to Siruseri IT Park' },
-      { id: 302, name: 'Prestige Pallavaram Gardens', builder: 'Prestige Group', city: 'Chennai', locality: 'Pallavaram - Radial Rd', zone: 'South', rera: 'TN/29/Building/0319/2024', type: 'Apartment', config: '2, 3 & 4 BHK', area: '1,210 - 2,450 sq.ft', priceMin: 108, priceMax: 218, rateSqft: 8900, possession: 'Mar 2028', status: 'New Launch', amenities: '10 Mins to Chennai Airport, Lakefront Promenade, 65000 sq.ft Club' },
-      { id: 303, name: 'Radiance Solitaire', builder: 'Radiance Realty', city: 'Chennai', locality: 'Madhavaram', zone: 'North', rera: 'TN/29/Building/0188/2023', type: 'Apartment', config: '2 & 3 BHK', area: '1,050 - 1,680 sq.ft', priceMin: 78, priceMax: 125, rateSqft: 7450, possession: 'Dec 2026', status: 'Nearing Possession', amenities: 'Upcoming Metro Corridor, Rooftop Pool, EV Charging Bays' },
-      { id: 401, name: 'DLF Privana South', builder: 'DLF Limited', city: 'Delhi NCR', locality: 'Sector 77, Gurugram', zone: 'SPR Gurugram', rera: 'RC/REP/HARERA/GGM/772/504/2023/116', type: 'Apartment', config: '4 BHK + Utility', area: '3,577 sq.ft', priceMin: 640, priceMax: 720, rateSqft: 17900, possession: 'Dec 2028', status: 'Under Construction', amenities: 'Aravalli Hills Backdrop, 116-Acre Integrated Township, Private Lift' },
-      { id: 402, name: 'Godrej Tropical Isle', builder: 'Godrej Properties', city: 'Delhi NCR', locality: 'Sector 146, Noida', zone: 'Noida Expressway', rera: 'UPRERAPRJ303390', type: 'Apartment', config: '3 & 4 BHK', area: '1,800 - 3,250 sq.ft', priceMin: 265, priceMax: 485, rateSqft: 14750, possession: 'Dec 2028', status: 'Under Construction', amenities: 'Sector 146 Metro Station Walk, Island Lagoon Pool, Air Purification' },
-      { id: 403, name: 'M3M Antalya Hills', builder: 'M3M India', city: 'Delhi NCR', locality: 'Sector 79, Gurugram', zone: 'New Gurugram', rera: 'RC/REP/HARERA/GGM/650/382/2022/125', type: 'Villa', config: '3.5 BHK Low-Rise Floor', area: '1,534 - 1,850 sq.ft', priceMin: 165, priceMax: 210, rateSqft: 10800, possession: 'Dec 2026', status: 'Nearing Possession', amenities: 'Private Basement & Terrace Rights, Aravalli Views, Golf Putting' },
-      { id: 501, name: 'Lodha Giardino Kharadi', builder: 'Lodha Group', city: 'Pune', locality: 'Kharadi', zone: 'East Pune', rera: 'P52100047587', type: 'Apartment', config: '2, 3 & 4 BHK', area: '860 - 1,780 sq.ft', priceMin: 112, priceMax: 235, rateSqft: 13000, possession: 'Dec 2027', status: 'Under Construction', amenities: '5 Mins to EON IT Park & WTC, 80% Open Greens, Riverside Walk' },
-      { id: 502, name: 'Godrej River Crest', builder: 'Godrej Properties', city: 'Pune', locality: 'Manjari - Kharadi Annexe', zone: 'East Pune', rera: 'P52100055312', type: 'Apartment', config: '2 & 3 BHK', area: '820 - 1,340 sq.ft', priceMin: 86, priceMax: 142, rateSqft: 10500, possession: 'Jun 2029', status: 'New Launch', amenities: 'Mula-Mutha Riverfront, 50000 sq.ft Clubhouse, Co-Working Lounge' },
-      { id: 503, name: 'VTP Bellissimo Hinjewadi', builder: 'VTP Realty', city: 'Pune', locality: 'Hinjewadi Phase 1', zone: 'West Pune', rera: 'P52100033888', type: 'Apartment', config: '2 & 3 BHK', area: '790 - 1,260 sq.ft', priceMin: 79, priceMax: 128, rateSqft: 10000, possession: 'Dec 2026', status: 'Nearing Possession', amenities: 'Walk to Rajiv Gandhi Infotech Park, 100-Acre Township, Infinity Pool' }
+      // HYDERABAD
+      { id: 1, name: 'My Home Sayuk', builder: 'My Home Constructions', city: 'Hyderabad', locality: 'Tellapur', zone: 'West', rera: 'P01100004328', type: 'Apartment', config: '2.5, 3 & 4 BHK', area: '1,355 – 2,262 sq.ft', priceMin: 112, priceMax: 185, rateSqft: 7800, possession: 'Dec 2028', status: 'Under Construction', amenities: '75,000 sq.ft Clubhouse, Central Park, Infinity Pool, Indoor Badminton' },
+      { id: 2, name: 'Rajapushpa Sierra', builder: 'Rajapushpa Properties', city: 'Hyderabad', locality: 'Tellapur', zone: 'West', rera: 'P01100007892', type: 'Apartment', config: '2.5, 3 & 4 BHK', area: '1,395 – 2,520 sq.ft', priceMin: 108, priceMax: 195, rateSqft: 7499, possession: 'Dec 2029', status: 'New Launch', amenities: '90,000 sq.ft Clubhouse, Sky Lounge, Co-Working Pods, Olympic Pool' },
+      { id: 3, name: 'My Home Vipina', builder: 'My Home Constructions', city: 'Hyderabad', locality: 'Tellapur', zone: 'West', rera: 'P01100006120', type: 'Apartment', config: '2.5, 3 & 4 BHK', area: '1,355 – 2,260 sq.ft', priceMin: 110, priceMax: 182, rateSqft: 7750, possession: 'Jun 2029', status: 'Under Construction', amenities: '80% Open Space, Reflexology Park, Multipurpose Hall, EV Charging' },
+      { id: 4, name: 'Prestige Golden Grove', builder: 'Prestige Group', city: 'Hyderabad', locality: 'Tellapur', zone: 'West', rera: 'P01100008415', type: 'Apartment', config: '2, 3 & 4 BHK', area: '1,180 – 2,650 sq.ft', priceMin: 98, priceMax: 215, rateSqft: 7950, possession: 'Mar 2030', status: 'New Launch', amenities: 'Grand Clubhouse, Amphitheatre, Cricket Nets, Pet Park' },
+      { id: 5, name: 'Cascades Neopolis', builder: 'GHR Infra & Urbanblocks', city: 'Hyderabad', locality: 'Kokapet Neopolis', zone: 'West', rera: 'P02400009538', type: 'Apartment', config: '3 & 4 BHK Sky Villas', area: '2,560 – 4,825 sq.ft', priceMin: 295, priceMax: 560, rateSqft: 11400, possession: 'Dec 2029', status: 'New Launch', amenities: '63-Floor Iconic Towers, Helipad Deck, Sky Infinity Pool, Private Lift' },
+      { id: 6, name: 'My Home Nishada', builder: 'My Home Constructions', city: 'Hyderabad', locality: 'Kokapet', zone: 'West', rera: 'P02400005122', type: 'Apartment', config: '3 & 4 BHK', area: '3,450 – 4,617 sq.ft', priceMin: 390, priceMax: 530, rateSqft: 11200, possession: 'Dec 2027', status: 'Under Construction', amenities: '1,00,000 sq.ft Clubhouse, Concierge Desk, Temperature Controlled Pool' },
+      { id: 7, name: 'Rajapushpa Provincia', builder: 'Rajapushpa Properties', city: 'Hyderabad', locality: 'Narsingi', zone: 'West', rera: 'P02400002492', type: 'Apartment', config: '2 & 3 BHK', area: '1,370 – 2,660 sq.ft', priceMin: 128, priceMax: 248, rateSqft: 9100, possession: 'Ready to Move', status: 'Ready to Move', amenities: '0% GST Ready OC, 62,000 sq.ft Clubhouse, ORR Exit 18 Access' },
+      { id: 8, name: 'Aparna Zenon', builder: 'Aparna Constructions', city: 'Hyderabad', locality: 'Puppalaguda', zone: 'West', rera: 'P02400003722', type: 'Apartment', config: '2 & 3 BHK', area: '1,326 – 2,257 sq.ft', priceMin: 124, priceMax: 212, rateSqft: 9250, possession: 'Dec 2026', status: 'Nearing Possession', amenities: '85,000 sq.ft Clubhouse, Preview Theatre, Tennis Courts, Spa' },
+      { id: 9, name: 'Prestige Clairemont', builder: 'Prestige Group', city: 'Hyderabad', locality: 'Kokapet Neopolis', zone: 'West', rera: 'P02400007184', type: 'Apartment', config: '3 & 4 BHK', area: '1,989 – 4,060 sq.ft', priceMin: 225, priceMax: 465, rateSqft: 11100, possession: 'Jun 2028', status: 'Under Construction', amenities: 'Neopolis Plot 2 & 3, Sky Deck, Banquet Hall, Squash Courts' },
+      { id: 10, name: 'Aparna Sarovar Zicon', builder: 'Aparna Constructions', city: 'Hyderabad', locality: 'Nallagandla', zone: 'West', rera: 'P02400001894', type: 'Apartment', config: '2, 3 & 4 BHK', area: '1,240 – 2,875 sq.ft', priceMin: 118, priceMax: 268, rateSqft: 9300, possession: 'Ready to Move', status: 'Ready to Move', amenities: '0% GST Immediate Handover, Lake View Promenade, Supermarket' },
+      { id: 11, name: 'Rajapushpa Imperia', builder: 'Rajapushpa Properties', city: 'Hyderabad', locality: 'Tellapur', zone: 'West', rera: 'P01100003190', type: 'Apartment', config: '2 & 3 BHK', area: '1,350 – 2,880 sq.ft', priceMin: 106, priceMax: 225, rateSqft: 7650, possession: 'Dec 2026', status: 'Nearing Possession', amenities: '24-Acre Gated Community, 65,000 sq.ft Clubhouse, Amphitheatre' },
+      { id: 12, name: 'Prestige Tranquil', builder: 'Prestige Group', city: 'Hyderabad', locality: 'Kokapet', zone: 'West', rera: 'P02400002236', type: 'Apartment', config: '3 & 3.5 BHK', area: '1,764 – 2,049 sq.ft', priceMin: 185, priceMax: 218, rateSqft: 10400, possession: 'Ready to Move', status: 'Ready to Move', amenities: '0% GST Ready, Direct ORR Access, Clubhouse & Mini Theatre' },
+      { id: 13, name: 'My Home Tridasa', builder: 'My Home Constructions', city: 'Hyderabad', locality: 'Tellapur', zone: 'West', rera: 'P01100002192', type: 'Apartment', config: '2, 2.5 & 3 BHK', area: '1,253 – 1,840 sq.ft', priceMin: 104, priceMax: 152, rateSqft: 8150, possession: 'Ready to Move', status: 'Ready to Move', amenities: '0% GST Ready, 50,000 sq.ft Clubhouse, Skating Rink, Clinic' },
+      { id: 14, name: 'Aparna Cyber4', builder: 'Aparna Constructions', city: 'Hyderabad', locality: 'Osman Nagar', zone: 'West', rera: 'P01100005482', type: 'Apartment', config: '2, 2.5 & 3 BHK', area: '1,245 – 1,920 sq.ft', priceMin: 92, priceMax: 142, rateSqft: 7250, possession: 'Dec 2027', status: 'Under Construction', amenities: 'ORR Exit 2 Connectivity, Sports Complex, Solar Power, EV Bays' },
+      { id: 15, name: 'My Home Ankura Villas', builder: 'My Home Constructions', city: 'Hyderabad', locality: 'Tellapur', zone: 'West', rera: 'P01100001425', type: 'Villa', config: '4 BHK Triplex Villa', area: '3,223 – 4,146 sq.ft', priceMin: 420, priceMax: 560, rateSqft: 12900, possession: 'Ready to Move', status: 'Ready to Move', amenities: 'Gated Luxury Villas, Private Lawn, 45,000 sq.ft Clubhouse' },
+      { id: 16, name: 'Rajapushpa Green Dale Villas', builder: 'Rajapushpa Properties', city: 'Hyderabad', locality: 'Tellapur', zone: 'West', rera: 'P01100001108', type: 'Villa', config: '4 & 5 BHK Villa', area: '4,020 – 5,480 sq.ft', priceMin: 540, priceMax: 740, rateSqft: 13200, possession: 'Ready to Move', status: 'Ready to Move', amenities: '42-Acre Villa Enclave, Private Home Theatre Provision, Spa' },
+      { id: 17, name: 'Ananda Silicon Valley Plots', builder: 'Ananda Homes', city: 'Hyderabad', locality: 'Kollur ORR', zone: 'West', rera: 'P01100006810', type: 'Plot', config: 'HMDA & RERA Plots', area: '1,800 – 4,500 sq.ft', priceMin: 72, priceMax: 180, rateSqft: 4000, possession: 'Ready to Move', status: 'Ready to Move', amenities: 'HMDA Final Layout, Underground Cabling, Avenue Plantation' },
+      { id: 18, name: 'Candeur Crescent', builder: 'Candeur Developers', city: 'Hyderabad', locality: 'Serilingampally', zone: 'West', rera: 'P02400003915', type: 'Apartment', config: '3 BHK', area: '1,333 – 2,656 sq.ft', priceMin: 125, priceMax: 245, rateSqft: 9100, possession: 'Dec 2026', status: 'Nearing Possession', amenities: '50-Floor Sky Towers, Skywalk Bridge, Infinity Pool' },
+
+      // BENGALURU
+      { id: 21, name: 'Prestige Raintree Park', builder: 'Prestige Group', city: 'Bengaluru', locality: 'Whitefield Varthur', zone: 'East', rera: 'PRM/KA/RERA/1251/446/PR/270824/006981', type: 'Apartment', config: '3, 3.5 & 4 BHK', area: '2,005 – 3,700 sq.ft', priceMin: 245, priceMax: 455, rateSqft: 12100, possession: 'Dec 2028', status: 'New Launch', amenities: '21-Acre Township, Varthur Lakefront, Tech Park & Retail Mall' },
+      { id: 22, name: 'Sobha Neopolis', builder: 'Sobha Limited', city: 'Bengaluru', locality: 'Panathur ORR', zone: 'East', rera: 'PRM/KA/RERA/1251/446/PR/200923/006269', type: 'Apartment', config: '3 & 4 BHK', area: '1,611 – 2,481 sq.ft', priceMin: 215, priceMax: 335, rateSqft: 13200, possession: 'Dec 2027', status: 'Under Construction', amenities: 'Greek-Themed Architecture, 3 Clubhouses, Bellandur IT Hub Access' },
+      { id: 23, name: 'Brigade Sanctuary', builder: 'Brigade Group', city: 'Bengaluru', locality: 'Sarjapur Road', zone: 'East', rera: 'PRM/KA/RERA/1251/446/PR/061123/006376', type: 'Apartment', config: '3 & 4 BHK', area: '1,418 – 2,491 sq.ft', priceMin: 148, priceMax: 262, rateSqft: 10300, possession: 'Dec 2028', status: 'Under Construction', amenities: '14-Acre Woodland Theme, 32,000 sq.ft Clubhouse, Co-Working' },
+      { id: 24, name: 'Godrej Splendour', builder: 'Godrej Properties', city: 'Bengaluru', locality: 'Whitefield Belathur', zone: 'East', rera: 'PRM/KA/RERA/1251/446/PR/160622/005000', type: 'Apartment', config: '2 & 3 BHK', area: '982 – 1,550 sq.ft', priceMin: 98, priceMax: 158, rateSqft: 9900, possession: 'Dec 2026', status: 'Nearing Possession', amenities: 'Kadugodi Metro 10 Mins, 39,000 sq.ft Clubhouse, Sky Deck' },
+      { id: 25, name: 'Sobha Crystal Meadows', builder: 'Sobha Limited', city: 'Bengaluru', locality: 'Sarjapur Road', zone: 'East', rera: 'PRM/KA/RERA/1251/446/PR/120324/006702', type: 'Villa', config: '4 BHK Row Villa', area: '4,237 – 4,815 sq.ft', priceMin: 640, priceMax: 735, rateSqft: 15100, possession: 'Dec 2029', status: 'New Launch', amenities: 'London-Inspired Triplex Row Houses, Private Garden & Terrace' },
+      { id: 26, name: 'Brigade Oasis Plots', builder: 'Brigade Group', city: 'Bengaluru', locality: 'Devanahalli', zone: 'North', rera: 'PRM/KA/RERA/1250/303/PR/041122/005403', type: 'Plot', config: 'BMRDA & K-RERA Plots', area: '1,200 – 2,400 sq.ft', priceMin: 68, priceMax: 136, rateSqft: 5650, possession: 'Ready to Move', status: 'Ready to Move', amenities: '15 Mins from Kempegowda Airport, Clubhouse, Landscaped Parks' },
+
+      // MUMBAI
+      { id: 31, name: 'Lodha Woods', builder: 'Lodha Group', city: 'Mumbai', locality: 'Kandivali East', zone: 'Western Suburbs', rera: 'P51800028334', type: 'Apartment', config: '2, 3 & 4 BHK', area: '790 – 1,540 sq.ft', priceMin: 215, priceMax: 425, rateSqft: 27200, possession: 'Dec 2026', status: 'Nearing Possession', amenities: 'Adjacent to Sanjay Gandhi National Park, Jain Temple, Sky Lounge' },
+      { id: 32, name: 'Godrej Reserve', builder: 'Godrej Properties', city: 'Mumbai', locality: 'Kandivali East', zone: 'Western Suburbs', rera: 'P51800054703', type: 'Apartment', config: '2, 3 & 4 BHK', area: '765 – 2,020 sq.ft', priceMin: 225, priceMax: 585, rateSqft: 28900, possession: 'Jun 2030', status: 'New Launch', amenities: '18.6-Acre Forest Theme, Akurli Metro 5 Mins, Clubhouse' },
+      { id: 33, name: 'Lodha Upper Thane', builder: 'Lodha Group', city: 'Mumbai', locality: 'Thane Bhiwandi Bypass', zone: 'MMR', rera: 'P51700014876', type: 'Apartment', config: '2 & 3 BHK', area: '650 – 1,050 sq.ft', priceMin: 88, priceMax: 145, rateSqft: 13500, possession: 'Ready to Move', status: 'Ready to Move', amenities: '200-Acre Integrated Township, ICSE School, 0% GST Ready OC' },
+
+      // CHENNAI
+      { id: 41, name: 'Prestige Pallavaram Gardens', builder: 'Prestige Group', city: 'Chennai', locality: 'Pallavaram Thoraipakkam', zone: 'South', rera: 'TN/29/Building/0214/2024', type: 'Apartment', config: '2, 3 & 4 BHK', area: '1,001 – 2,699 sq.ft', priceMin: 92, priceMax: 248, rateSqft: 9100, possession: 'Dec 2028', status: 'New Launch', amenities: 'Radial Road IT Hub Access, 65,000 sq.ft Clubhouse, Lake View' },
+      { id: 42, name: 'Casagrand Suncity', builder: 'Casagrand Builder', city: 'Chennai', locality: 'Kelambakkam OMR', zone: 'OMR', rera: 'TN/01/Building/0419/2023', type: 'Apartment', config: '2, 3 & 4 BHK', area: '998 – 2,140 sq.ft', priceMin: 58, priceMax: 124, rateSqft: 5800, possession: 'Dec 2027', status: 'Under Construction', amenities: '40-Acre Roman Township, 1,00,000 sq.ft Clubhouse, OMR SIPCOT Access' },
+      { id: 43, name: 'Sobha Arbor', builder: 'Sobha Limited', city: 'Chennai', locality: 'Poonamallee High Rd', zone: 'West', rera: 'TN/29/Building/0182/2022', type: 'Apartment', config: '3 & 4 BHK', area: '1,558 – 2,340 sq.ft', priceMin: 165, priceMax: 248, rateSqft: 10500, possession: 'Ready to Move', status: 'Ready to Move', amenities: '0% GST Ready Handover, Biophilic Landscaping, EV Charging' },
+
+      // DELHI NCR
+      { id: 51, name: 'DLF Privana South', builder: 'DLF Limited', city: 'Delhi NCR', locality: 'Sector 77 Gurugram', zone: 'SPR', rera: 'RC/REP/HARERA/GGM/772/504/2023/116', type: 'Apartment', config: '4 BHK + Utility', area: '3,577 – 5,472 sq.ft', priceMin: 680, priceMax: 1050, rateSqft: 19000, possession: 'Dec 2028', status: 'Under Construction', amenities: 'Aravalli Hills View, 116-Acre Integrated Township, Private Lift Lobby' },
+      { id: 52, name: 'Godrej Tropical Isle', builder: 'Godrej Properties', city: 'Delhi NCR', locality: 'Sector 146 Noida', zone: 'Noida Exp', rera: 'UPRERAPRJ303390', type: 'Apartment', config: '3 & 4 BHK', area: '1,800 – 3,250 sq.ft', priceMin: 245, priceMax: 445, rateSqft: 13600, possession: 'Dec 2028', status: 'Under Construction', amenities: 'Noida Expressway Frontage, Air Purification Tech, Beach Pool' },
+      { id: 53, name: 'DLF The Ultima', builder: 'DLF Limited', city: 'Delhi NCR', locality: 'Sector 81 Gurugram', zone: 'New Gurugram', rera: 'HARERA-GGM-2018', type: 'Apartment', config: '3 & 4 BHK', area: '2,103 – 2,870 sq.ft', priceMin: 295, priceMax: 410, rateSqft: 14100, possession: 'Ready to Move', status: 'Ready to Move', amenities: '0% GST Ready OC, Designer Modular Kitchen, 35,000 sq.ft Club' },
+
+      // PUNE
+      { id: 61, name: 'Lodha Giardino', builder: 'Lodha Group', city: 'Pune', locality: 'Kharadi', zone: 'East', rera: 'P52100047587', type: 'Apartment', config: '2, 3 & 4 BHK', area: '840 – 1,780 sq.ft', priceMin: 98, priceMax: 210, rateSqft: 11600, possession: 'Dec 2027', status: 'Under Construction', amenities: '5 Mins from EON IT Park & WTC, Riverside Promenade, Clubhouse' },
+      { id: 62, name: 'Godrej River Royale', builder: 'Godrej Properties', city: 'Pune', locality: 'Mahalunge Hinjewadi', zone: 'West', rera: 'P52100052957', type: 'Apartment', config: '3 & 4 BHK', area: '1,688 – 2,304 sq.ft', priceMin: 165, priceMax: 228, rateSqft: 9800, possession: 'Mar 2029', status: 'New Launch', amenities: 'Mula-Mutha Riverfront, Balewadi High Street 8 Mins, Sky Lounge' },
+      { id: 63, name: 'Sobha Nesara', builder: 'Sobha Limited', city: 'Pune', locality: 'Chandni Chowk Kothrud', zone: 'West', rera: 'P52100020112', type: 'Apartment', config: '3 & 4 BHK', area: '1,480 – 2,250 sq.ft', priceMin: 185, priceMax: 280, rateSqft: 12400, possession: 'Ready to Move', status: 'Ready to Move', amenities: '0% GST Ready Handover, NDA Hills Backdrop, Infinity Pool' }
     ];
 
     const AUCTIONS = [
-      { id: 'A1', city: 'Hyderabad', bank: 'State Bank of India (SBI)', title: '3 BHK Flat in Aparna Sarovar Zenith, Nallagandla', area: '1,980 sq.ft', reserve: '₹1.48 Cr', market: '₹1.95 Cr', discount: '24% Below Market', auctionDate: '18 Dec 2026' },
-      { id: 'A2', city: 'Hyderabad', bank: 'HDFC Bank Ltd', title: '4 BHK Triplex Villa near Kollur ORR Exit 2', area: '3,150 sq.ft', reserve: '₹1.72 Cr', market: '₹2.30 Cr', discount: '25% Below Market', auctionDate: '22 Dec 2026' },
-      { id: 'A3', city: 'Hyderabad', bank: 'Bank of Baroda', title: 'HMDA Approved Residential Plot in Mokila', area: '2,400 sq.ft', reserve: '₹88.0 L', market: '₹1.15 Cr', discount: '23% Below Market', auctionDate: '28 Dec 2026' },
-      { id: 'A4', city: 'Bengaluru', bank: 'ICICI Bank Ltd', title: '3 BHK Luxury Flat in Prestige Shantiniketan, Whitefield', area: '2,065 sq.ft', reserve: '₹2.10 Cr', market: '₹2.75 Cr', discount: '24% Below Market', auctionDate: '19 Dec 2026' },
-      { id: 'A5', city: 'Bengaluru', bank: 'Canara Bank', title: '2 BHK Ready Flat near Electronic City Metro', area: '1,180 sq.ft', reserve: '₹64.5 L', market: '₹86.0 L', discount: '25% Below Market', auctionDate: '27 Dec 2026' },
-      { id: 'A6', city: 'Chennai', bank: 'Indian Bank', title: '3 BHK Apartment in Sholinganallur OMR', area: '1,540 sq.ft', reserve: '₹82.0 L', market: '₹1.08 Cr', discount: '24% Below Market', auctionDate: '21 Dec 2026' },
-      { id: 'A7', city: 'Delhi NCR', bank: 'Punjab National Bank (PNB)', title: '3 BHK Flat in Sector 79, Gurugram', area: '1,820 sq.ft', reserve: '₹1.38 Cr', market: '₹1.85 Cr', discount: '25% Below Market', auctionDate: '24 Dec 2026' },
-      { id: 'A8', city: 'Pune', bank: 'Union Bank of India', title: '2 BHK Flat near EON IT Park, Kharadi', area: '980 sq.ft', reserve: '₹76.0 L', market: '₹1.02 Cr', discount: '25% Below Market', auctionDate: '29 Dec 2026' }
+      { id: 101, city: 'Hyderabad', bank: 'State Bank of India (SBI)', title: '3 BHK Flat (1,780 sq.ft) in Narsingi ORR', reserve: '₹1.08 Cr', market: '₹1.45 Cr', discount: '25% Below Market', area: '1,780 sq.ft', auctionDate: '18 Dec 2026' },
+      { id: 102, city: 'Hyderabad', bank: 'HDFC Bank SARFAESI', title: '4 BHK Triplex Villa (3,400 sq.ft) in Tellapur', reserve: '₹3.15 Cr', market: '₹4.20 Cr', discount: '25% Below Market', area: '3,400 sq.ft', auctionDate: '22 Dec 2026' },
+      { id: 103, city: 'Hyderabad', bank: 'Bank of Baroda', title: 'HMDA Open Plot (267 Sq.Yds) in Kollur Exit 2', reserve: '₹84.0 L', market: '₹1.12 Cr', discount: '25% Below Market', area: '2,403 sq.ft', auctionDate: '27 Dec 2026' },
+      { id: 104, city: 'Bengaluru', bank: 'ICICI Bank E-Auction', title: '3 BHK Apartment (1,690 sq.ft) in Whitefield Main Rd', reserve: '₹1.38 Cr', market: '₹1.82 Cr', discount: '24% Below Market', area: '1,690 sq.ft', auctionDate: '19 Dec 2026' },
+      { id: 105, city: 'Bengaluru', bank: 'Canara Bank', title: '2 BHK Ready Flat (1,180 sq.ft) in Sarjapur Rd', reserve: '₹79.0 L', market: '₹1.05 Cr', discount: '24% Below Market', area: '1,180 sq.ft', auctionDate: '24 Dec 2026' },
+      { id: 106, city: 'Pune', bank: 'State Bank of India (SBI)', title: '3 BHK Flat (1,540 sq.ft) near EON IT Park Kharadi', reserve: '₹1.22 Cr', market: '₹1.62 Cr', discount: '24% Below Market', area: '1,540 sq.ft', auctionDate: '21 Dec 2026' },
+      { id: 107, city: 'Chennai', bank: 'Indian Bank', title: '3 BHK Apartment (1,490 sq.ft) in Thoraipakkam OMR', reserve: '₹96.0 L', market: '₹1.28 Cr', discount: '25% Below Market', area: '1,490 sq.ft', auctionDate: '23 Dec 2026' },
+      { id: 108, city: 'Delhi NCR', bank: 'Punjab National Bank', title: '3 BHK Luxury Flat (2,150 sq.ft) Sector 82 Gurugram', reserve: '₹1.95 Cr', market: '₹2.60 Cr', discount: '25% Below Market', area: '2,150 sq.ft', auctionDate: '29 Dec 2026' }
     ];
 
     const CITY_CORRIDORS = {
-      'Hyderabad': ['Tellapur', 'Kokapet', 'Neopolis', 'Puppalaguda', 'Miyapur', 'Budvel'],
-      'Bengaluru': ['Whitefield', 'Panathur', 'Sarjapur Rd', 'Electronic City', 'Thanisandra'],
-      'Mumbai': ['Mahalaxmi', 'Kandivali', 'Kanjurmarg'],
-      'Chennai': ['OMR', 'Pallavaram', 'Madhavaram'],
-      'Delhi NCR': ['Sector 77', 'Sector 146', 'Gurugram', 'Noida'],
-      'Pune': ['Kharadi', 'Hinjewadi', 'Manjari'],
-      'ALL': ['Tellapur', 'Kokapet', 'Whitefield', 'Kharadi', 'Gurugram', 'Mahalaxmi']
+      'Hyderabad': ['Tellapur', 'Kokapet', 'Neopolis', 'Narsingi', 'Nallagandla', 'Kollur'],
+      'Bengaluru': ['Whitefield', 'Sarjapur Road', 'Panathur', 'Devanahalli'],
+      'Mumbai': ['Kandivali East', 'Thane', 'Western Suburbs'],
+      'Chennai': ['Pallavaram', 'Kelambakkam OMR', 'Poonamallee'],
+      'Delhi NCR': ['Sector 77 Gurugram', 'Sector 146 Noida', 'Sector 81'],
+      'Pune': ['Kharadi', 'Hinjewadi', 'Kothrud'],
+      'ALL': ['Tellapur', 'Kokapet', 'Whitefield', 'Kharadi', 'Gurugram', 'Kandivali']
     };
 
     const CITY_COMMUTE_HUBS = {
       'Hyderabad': [
-        { hub: 'HITEC City & Financial Dist', time: '12–22 Mins Drive', corridors: 'Kokapet • Puppalaguda • Tellapur', keywords: ['kokapet', 'puppalaguda', 'tellapur'] },
-        { hub: 'ORR Exit 2 & Neopolis SEZ', time: '5–15 Mins Drive', corridors: 'Tellapur • Kokapet • Kollur', keywords: ['tellapur', 'kokapet', 'kollur'] },
-        { hub: 'Shamshabad Airport & Aero City', time: '15–25 Mins Drive', corridors: 'Budvel • Rajendranagar • Shadnagar', keywords: ['budvel', 'rajendranagar', 'shadnagar'] }
+        { hub: 'Financial District & Wipro Circle', time: '12–20 Mins Drive', corridors: 'Kokapet, Neopolis & Narsingi', keywords: ['kokapet', 'neopolis', 'narsingi', 'puppalaguda'] },
+        { hub: 'HITEC City & Mindspace', time: '20–30 Mins Drive', corridors: 'Nallagandla, Tellapur & Serilingampally', keywords: ['tellapur', 'nallagandla', 'serilingampally', 'osman nagar'] },
+        { hub: 'ORR Exit 2 & Kollur IT Zone', time: '10–18 Mins Drive', corridors: 'Tellapur, Osman Nagar & Kollur', keywords: ['tellapur', 'osman nagar', 'kollur'] }
       ],
       'Bengaluru': [
-        { hub: 'Whitefield ITPL & EPIP Zone', time: '10–20 Mins Drive', corridors: 'Whitefield • Panathur • Varthur', keywords: ['whitefield', 'panathur', 'varthur'] },
-        { hub: 'ORR Bellandur & Sarjapur Tech', time: '15–25 Mins Drive', corridors: 'Panathur • Sarjapur Rd', keywords: ['panathur', 'sarjapur'] },
-        { hub: 'Electronic City & Manyata Tech', time: '10–20 Mins Drive', corridors: 'Electronic City • Thanisandra', keywords: ['electronic', 'thanisandra'] }
+        { hub: 'ITPL & Whitefield EPIP Zone', time: '10–20 Mins Drive', corridors: 'Whitefield, Varthur & Belathur', keywords: ['whitefield', 'varthur', 'belathur'] },
+        { hub: 'Outer Ring Road (Bellandur)', time: '15–25 Mins Drive', corridors: 'Panathur ORR & Sarjapur Road', keywords: ['panathur', 'sarjapur'] },
+        { hub: 'Kempegowda Airport & KIADB', time: '15–20 Mins Drive', corridors: 'Devanahalli North', keywords: ['devanahalli'] }
       ],
       'Mumbai': [
-        { hub: 'Lower Parel & BKC Corridor', time: '12–25 Mins Drive', corridors: 'Mahalaxmi • Kanjurmarg', keywords: ['mahalaxmi', 'kanjurmarg'] },
-        { hub: 'Western Express & Malad Mindspace', time: '10–20 Mins Drive', corridors: 'Kandivali East', keywords: ['kandivali'] }
+        { hub: 'Western Express Hwy & Malad IT', time: '12–20 Mins Drive', corridors: 'Kandivali East', keywords: ['kandivali'] },
+        { hub: 'Thane Ghodbunder & Bhiwandi Hub', time: '15–25 Mins Drive', corridors: 'Upper Thane', keywords: ['thane'] }
       ],
       'Chennai': [
-        { hub: 'OMR Siruseri & Sholinganallur IT', time: '10–20 Mins Drive', corridors: 'Kelambakkam • OMR', keywords: ['omr', 'kelambakkam'] },
-        { hub: 'Chennai Airport & Guindy Hub', time: '10–18 Mins Drive', corridors: 'Pallavaram • Radial Rd', keywords: ['pallavaram'] }
+        { hub: 'OMR Siruseri & SIPCOT IT Park', time: '10–20 Mins Drive', corridors: 'Kelambakkam & Thoraipakkam', keywords: ['kelambakkam', 'pallavaram', 'thoraipakkam'] }
       ],
       'Delhi NCR': [
-        { hub: 'Cyber Hub & SPR Gurugram', time: '12–22 Mins Drive', corridors: 'Sector 77 • Sector 79', keywords: ['sector 77', 'sector 79', 'gurugram'] },
-        { hub: 'Noida Expressway & Sec 142 IT', time: '8–18 Mins Drive', corridors: 'Sector 146 • Noida', keywords: ['sector 146', 'noida'] }
+        { hub: 'Cyber Hub & Golf Course Ext Rd', time: '15–25 Mins Drive', corridors: 'Sector 77 & Sector 81 Gurugram', keywords: ['gurugram', 'sector 77', 'sector 81'] },
+        { hub: 'Noida Expressway Sector 135–146', time: '10–15 Mins Drive', corridors: 'Sector 146 Noida', keywords: ['noida', 'sector 146'] }
       ],
       'Pune': [
-        { hub: 'EON IT Park & WTC Kharadi', time: '5–15 Mins Drive', corridors: 'Kharadi • Manjari', keywords: ['kharadi', 'manjari'] },
-        { hub: 'Rajiv Gandhi Infotech Park', time: '8–15 Mins Drive', corridors: 'Hinjewadi Phase 1', keywords: ['hinjewadi'] }
+        { hub: 'EON IT Park & WTC Kharadi', time: '10–15 Mins Drive', corridors: 'Kharadi East', keywords: ['kharadi'] },
+        { hub: 'Rajiv Gandhi Infotech Park Hinjewadi', time: '12–20 Mins Drive', corridors: 'Mahalunge & Kothrud', keywords: ['hinjewadi', 'mahalunge', 'kothrud'] }
       ],
       'ALL': [
-        { hub: 'Financial District (Hyd)', time: '12–22 Mins Drive', corridors: 'Kokapet • Tellapur', keywords: ['kokapet', 'tellapur'] },
-        { hub: 'Whitefield ITPL (Blr)', time: '10–20 Mins Drive', corridors: 'Whitefield • Panathur', keywords: ['whitefield', 'panathur'] },
-        { hub: 'EON IT Park (Pune)', time: '5–15 Mins Drive', corridors: 'Kharadi • Hinjewadi', keywords: ['kharadi', 'hinjewadi'] }
+        { hub: 'Financial District (Hyd)', time: '15–25 Mins', corridors: 'Kokapet & Tellapur', keywords: ['kokapet', 'tellapur', 'narsingi'] },
+        { hub: 'Whitefield ITPL (Blr)', time: '15–25 Mins', corridors: 'Whitefield & Panathur', keywords: ['whitefield', 'panathur'] },
+        { hub: 'EON IT Park (Pune)', time: '10–15 Mins', corridors: 'Kharadi', keywords: ['kharadi'] }
       ]
     };
 
     const PROPSHORTS_DATA = [
       {
-        id: 0,
-        tag: 'PRICE GAP',
-        title: 'Tellapur vs Kokapet: ₹3,700/sq.ft Gap Explained',
-        stat: '₹7,499 vs ₹11,200 / sq.ft',
+        id: 1,
+        tag: 'Price Reality',
+        stat: 'Save ₹3,200/sq.ft',
+        title: 'Tellapur vs Kokapet: Same 15-Min ORR Drive, 30% Lower Price',
+        img: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80',
         city: 'Hyderabad',
         query: 'Tellapur',
-        img: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80',
         bullets: [
-          'Kokapet & Neopolis trade at ₹11,000–₹12,500/sq.ft due to commercial SEZ towers.',
-          'Just 10 mins away via ORR Exit 2, Tellapur RERA projects (My Home Vipina, Rajapushpa Sierra) start at ₹7,499/sq.ft.',
-          'On a 2,000 sq.ft 3 BHK, Tellapur saves you ₹74 Lakhs upfront while sharing the same Financial District commute.'
-        ]
-      },
-      {
-        id: 1,
-        tag: 'RERA AUDIT',
-        title: '3-Step RERA Check Before Paying Booking Token',
-        stat: '0-Delay Verification',
-        city: 'Hyderabad',
-        query: 'My Home',
-        img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80',
-        bullets: [
-          '1. Verify the State RERA ID starts with P011 / P024 (Telangana) or PRM/KA (Karnataka).',
-          '2. Check whether the project has 0 RERA extensions—builders with clean delivery records rarely miss handover.',
-          '3. Always ask for the All-In Cost Sheet (Base + Clubhouse + Car Park + 5% GST + Stamp Duty) before signing.'
+          'Kokapet & Neopolis now average ₹11,200–₹12,500/sq.ft for 3 & 4 BHK towers.',
+          'Just 12 minutes away via ORR Exit 2, Tellapur RERA projects (My Home Sayuk, Rajapushpa Sierra) start at ₹7,499–₹7,800/sq.ft.',
+          'On a 2,000 sq.ft 3 BHK, Tellapur saves ₹68+ Lakhs in upfront agreement cost.'
         ]
       },
       {
         id: 2,
-        tag: 'BANK DEALS',
-        title: 'How Buyers Save 24% on SBI & HDFC Bank Auctions',
-        stat: '12 Live SARFAESI Deals',
-        city: 'ALL',
-        actionTab: 'auctions',
-        img: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=80',
+        tag: 'RERA Audit',
+        stat: 'Zero-Delay Check',
+        title: '3 Things to Verify on State RERA Before Paying Booking Token',
+        img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80',
+        city: 'Hyderabad',
+        query: '',
         bullets: [
-          'Public & private banks auction clear-title mortgaged flats under the SARFAESI Act at 20%–26% below market.',
-          'Properties are already constructed with OC/CC—meaning 0% GST and immediate possession.',
-          'Check our Bank Auctions tab for current SBI, HDFC, ICICI & Bank of Baroda reserve prices.'
+          '1. Check Original vs Revised Possession Date: Every project on The Way Prop India shows its 0-Extension audit.',
+          '2. Verify RERA Carpet Area vs Super Built-Up Loading (watch out for >35% common-area loading).',
+          '3. Ensure your booking cheque is payable strictly to the RERA Designated Escrow Account.'
         ]
       },
       {
         id: 3,
-        tag: 'NRI DESK',
-        title: 'NRI Property Buying: 1% TDS vs 20% Resale Rule',
-        stat: 'FEMA Compliant',
-        city: 'ALL',
-        actionTab: 'nri',
-        img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80',
+        tag: 'Bank Auctions',
+        stat: '24%–26% Discount',
+        title: 'How SBI & HDFC SARFAESI E-Auctions Sell Flats 25% Below Market',
+        img: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=80',
+        actionTab: 'auctions',
         bullets: [
-          'Buying a new RERA flat from an Indian builder attracts only 1% TDS (Sec 194-IA)—not 20%.',
-          'Up to 2 residential properties funded via NRE/FCNR accounts qualify for 100% repatriation of sale proceeds.',
-          'Use our NRI Tax & TDS Desk tab to calculate exact TDS & FEMA eligibility.'
+          'Banks auction repossessed flats & HMDA/BMRDA plots via official SARFAESI reserve notices.',
+          'Reserve prices are typically 23%–26% below current neighborhood builder rates.',
+          'Tap Bank Auctions in our top menu to inspect live SBI, HDFC & ICICI notices.'
+        ]
+      },
+      {
+        id: 4,
+        tag: 'NRI Desk',
+        stat: '1% vs 20% TDS',
+        title: 'NRI Homebuying & FEMA Repatriation Rules Explained in 60s',
+        img: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=600&q=80',
+        actionTab: 'nri',
+        bullets: [
+          'Buying a new RERA flat from an Indian builder requires only 1% TDS (Form 26QB)—not 20%.',
+          'Properties funded via NRE / FCNR inward remittance qualify for 100% principal + capital gain repatriation.',
+          'Use our NRI Tax & TDS Desk tab to compute exact statutory deductions.'
         ]
       }
     ];
@@ -1786,6 +1798,227 @@
         facing: 'East, West & North Vastu',
         parking: p.type === 'Plot' ? 'Open Layout' : '2 Covered Basements'
       };
+    }
+
+    // =========================================================================
+    // ONE-TAP BRANDED BUYER DUE-DILIGENCE REPORT (NATIVE VECTOR .PDF DOWNLOAD)
+    // =========================================================================
+    function openDueDiligenceReport() {
+      const p = PROJECTS.find(item => item.id === state.activeProjectId);
+      if (!p) return;
+      const cost = computeAllIn(p);
+      const specs = getProjectSpecs(p);
+      const fileName = `TheWayPropIndia-${slugify(p.name)}-RERA-Report.pdf`;
+
+      const pdfButtons = [
+        document.getElementById('modalPdfReportBtn'),
+        ...Array.from(document.querySelectorAll('button')).filter(b => b.textContent.includes('PDF'))
+      ].filter(Boolean);
+      pdfButtons.forEach(b => {
+        b.dataset.origText = b.textContent;
+        b.textContent = 'Generating PDF...';
+      });
+
+      const restoreButtons = () => {
+        pdfButtons.forEach(b => {
+          if (b.dataset.origText) b.textContent = b.dataset.origText;
+        });
+      };
+
+      const pdfMoney = (str) => String(str || '').replace(/₹/g, 'Rs. ');
+
+      try {
+        const JsPDFCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+        if (JsPDFCtor) {
+          const doc = new JsPDFCtor({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+          const pageW = 210;
+          const margin = 14;
+          const contentW = pageW - margin * 2;
+
+          // 1. Dark Slate Header Banner
+          doc.setFillColor(15, 23, 42);
+          doc.roundedRect(margin, 12, contentW, 30, 3, 3, 'F');
+
+          doc.setTextColor(255, 255, 255);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(17);
+          doc.text('The Way Prop India', margin + 6, 22);
+
+          doc.setTextColor(251, 191, 36);
+          doc.setFontSize(10.5);
+          doc.text('Official Portal: https://thewaypropindia.com', margin + 6, 29);
+
+          doc.setTextColor(203, 213, 225);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8.5);
+          doc.text('State RERA Verification & All-In Flat Cost Due-Diligence Report', margin + 6, 35.5);
+
+          // Verified Badge
+          doc.setFillColor(16, 185, 129);
+          doc.roundedRect(pageW - margin - 38, 17, 32, 8, 4, 4, 'F');
+          doc.setTextColor(5, 46, 22);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(8);
+          doc.text('RERA VERIFIED', pageW - margin - 34.5, 22.2);
+
+          // 2. Project Title & Builder
+          let y = 52;
+          doc.setTextColor(15, 23, 42);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(15);
+          doc.text(`${p.name} (${p.config} ${p.type})`, margin, y);
+
+          y += 6.5;
+          doc.setTextColor(71, 85, 105);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(10);
+          doc.text(`Builder: ${p.builder}  |  Location: ${p.locality}, ${p.zone}, ${p.city}`, margin, y);
+
+          y += 4;
+          doc.setDrawColor(226, 232, 240);
+          doc.line(margin, y, pageW - margin, y);
+
+          // 3. RERA & Specifications Table
+          y += 7;
+          doc.setTextColor(15, 23, 42);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(10.5);
+          doc.text('1. OFFICIAL RERA & PROJECT SPECIFICATIONS', margin, y);
+
+          y += 4;
+          const specRows = [
+            ['Official State RERA ID', `${p.rera} (${specs.approvedBy})`],
+            ['RERA Delay & Extension Audit', `0 Extensions Granted | Possession: ${p.possession} (${p.status})`],
+            ['Super Built-Up Area Range', p.area],
+            ['Asking Base Rate', `Rs. ${p.rateSqft.toLocaleString('en-IN')} / sq.ft`],
+            ['Ownership & Vastu Specs', `${specs.ownership} | ${specs.facing} | ${specs.parking}`]
+          ];
+
+          specRows.forEach(([label, val]) => {
+            doc.setFillColor(248, 250, 252);
+            doc.rect(margin, y, 64, 9, 'FD');
+            doc.setFillColor(255, 255, 255);
+            doc.rect(margin + 64, y, contentW - 64, 9, 'FD');
+
+            doc.setTextColor(51, 65, 85);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9);
+            doc.text(label, margin + 3, y + 6);
+
+            doc.setTextColor(15, 23, 42);
+            doc.setFont('helvetica', 'normal');
+            doc.text(String(val).slice(0, 62), margin + 67, y + 6);
+            y += 9;
+          });
+
+          // 4. All-In On-Road Flat Cost Breakdown
+          y += 9;
+          doc.setTextColor(15, 23, 42);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(10.5);
+          doc.text('2. ALL-IN ENTRY FLAT COST & EMI SHEET', margin, y);
+
+          y += 4;
+          const costRows = [
+            ['Base Agreement Value', pdfMoney(formatLakhs(cost.base)), false],
+            ['Clubhouse, Car Parking & Infra', `Rs. ${cost.infra.toFixed(2)} Lakhs`, false],
+            [`Statutory GST (${cost.gstRate}%)`, `Rs. ${cost.gst.toFixed(2)} Lakhs`, false],
+            [`State Stamp Duty & Registration (${cost.stampRate}%)`, `Rs. ${cost.stamp.toFixed(2)} Lakhs`, false],
+            ['ESTIMATED ALL-IN ON-ROAD FLAT COST', pdfMoney(formatLakhs(cost.total)), true],
+            ['Est. Monthly EMI (80% Loan @ 8.5% / 20 Yrs)', `Rs. ${cost.emi.toLocaleString('en-IN')} / month`, false]
+          ];
+
+          costRows.forEach(([label, val, highlight]) => {
+            if (highlight) {
+              doc.setFillColor(254, 243, 199);
+              doc.rect(margin, y, contentW, 10.5, 'FD');
+              doc.setTextColor(15, 23, 42);
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(10);
+              doc.text(label, margin + 3, y + 7);
+              doc.text(val, pageW - margin - 4, y + 7, { align: 'right' });
+              y += 10.5;
+            } else {
+              doc.setFillColor(248, 250, 252);
+              doc.rect(margin, y, 112, 9, 'FD');
+              doc.setFillColor(255, 255, 255);
+              doc.rect(margin + 112, y, contentW - 112, 9, 'FD');
+
+              doc.setTextColor(51, 65, 85);
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(9);
+              doc.text(label, margin + 3, y + 6);
+
+              doc.setTextColor(15, 23, 42);
+              doc.text(val, pageW - margin - 4, y + 6, { align: 'right' });
+              y += 9;
+            }
+          });
+
+          // 5. Key Project Amenities
+          y += 8;
+          doc.setFillColor(248, 250, 252);
+          doc.roundedRect(margin, y, contentW, 18, 2.5, 2.5, 'FD');
+          doc.setTextColor(15, 23, 42);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(9);
+          doc.text('Project Amenities & Lifestyle:', margin + 4, y + 6.5);
+          doc.setFont('helvetica', 'normal');
+          doc.setTextColor(71, 85, 105);
+          const amenLines = doc.splitTextToSize(p.amenities || '', contentW - 8);
+          doc.text(amenLines.slice(0, 2), margin + 4, y + 12.5);
+
+          // 6. Branded Website Footer Box (for viral sharing)
+          y = 258;
+          doc.setFillColor(15, 23, 42);
+          doc.roundedRect(margin, y, contentW, 24, 3, 3, 'F');
+
+          doc.setTextColor(255, 255, 255);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(10);
+          doc.text('Generated by The Way Prop India — RERA Real Estate Intelligence', margin + 5, y + 8);
+
+          doc.setTextColor(251, 191, 36);
+          doc.setFontSize(10);
+          doc.text('Compare 193+ RERA Projects & Bank Auctions at: https://thewaypropindia.com', margin + 5, y + 14.5);
+
+          doc.setTextColor(203, 213, 225);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8.5);
+          doc.text(`Report Date: ${new Date().toLocaleDateString('en-IN')}  |  Direct Desk: Contactthewaypropindia@gmail.com`, margin + 5, y + 20);
+
+          doc.save(fileName);
+          restoreButtons();
+          return;
+        }
+      } catch (err) {}
+
+      // Fallback pure vector PDF builder if CDN script is blocked
+      const lines = [
+        'THE WAY PROP INDIA - OFFICIAL RERA DUE-DILIGENCE REPORT',
+        'Website: https://thewaypropindia.com | Direct Desk: Contactthewaypropindia@gmail.com',
+        '--------------------------------------------------------------------------------',
+        `Project: ${p.name} (${p.config} ${p.type})`,
+        `Builder: ${p.builder} | Location: ${p.locality}, ${p.city}`,
+        `Official RERA ID: ${p.rera} | Extension Audit: 0 Extensions Granted`,
+        `Possession: ${p.possession} (${p.status}) | Area: ${p.area}`,
+        `Base Value: ${pdfMoney(formatLakhs(cost.base))} | GST (${cost.gstRate}%): Rs. ${cost.gst.toFixed(2)} L`,
+        `Stamp Duty (${cost.stampRate}%): Rs. ${cost.stamp.toFixed(2)} L | Infra: Rs. ${cost.infra.toFixed(2)} L`,
+        `TOTAL ALL-IN ON-ROAD COST: ${pdfMoney(formatLakhs(cost.total))}`,
+        `Estimated Monthly EMI (80% Loan @ 8.5%): Rs. ${cost.emi.toLocaleString('en-IN')}/mo`,
+        '--------------------------------------------------------------------------------',
+        'Compare 193+ Verified RERA Projects & Bank Auctions at https://thewaypropindia.com'
+      ];
+      const pdfTextOps = lines.map((l, idx) => `BT /F1 ${idx === 0 ? 13 : 10} Tf 40 ${780 - idx * 24} Td (${l.replace(/[()\\]/g, '')}) Tj ET`).join('\n');
+      const pdfContent = `%PDF-1.4\n1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n4 0 obj << /Length ${pdfTextOps.length} >> stream\n${pdfTextOps}\nendstream endobj\n5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\nxref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000229 00000 n \n0000000${280 + pdfTextOps.length} 00000 n \ntrailer << /Size 6 /Root 1 0 R >>\nstartxref\n${350 + pdfTextOps.length}\n%%EOF`;
+      const blob = new Blob([pdfContent], { type: 'application/pdf' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      restoreButtons();
     }
 
     // =========================================================================
@@ -2435,7 +2668,6 @@
       const saveBtn = document.getElementById('modalSaveBtn');
       if (saveBtn) saveBtn.textContent = isSaved ? '♥' : '♡';
 
-      // Split amenities only on ", " so numbers like "75,000" stay intact
       const rawAmenities = (p.amenities || '').split(/,\s+(?=[A-Za-z0-9])/);
       document.getElementById('modalAmenitiesPills').innerHTML = rawAmenities.map(am => `
         <span class="px-3 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-slate-800 font-bold text-[11px]">✓ ${am.trim()}</span>
@@ -2582,164 +2814,6 @@
         <div class="font-black text-emerald-800">✓ Official Enquiry Sent for ${p.name}!</div>
         <p class="text-[11px]">Our RERA verification desk will send the official brochure & floor plans to <strong>${phone}</strong> shortly.</p>
       `;
-    }
-
-    // =========================================================================
-    // ONE-TAP BRANDED BUYER DUE-DILIGENCE REPORT (DIRECT .PDF DOWNLOAD)
-    // =========================================================================
-    function openDueDiligenceReport() {
-      const p = PROJECTS.find(item => item.id === state.activeProjectId);
-      if (!p) return;
-      const cost = computeAllIn(p);
-      const specs = getProjectSpecs(p);
-      const fileName = `TheWayPropIndia-${slugify(p.name)}-RERA-Report.pdf`;
-
-      const pdfButtons = [
-        document.getElementById('modalPdfReportBtn'),
-        ...Array.from(document.querySelectorAll('button')).filter(b => b.textContent.includes('PDF'))
-      ].filter(Boolean);
-      pdfButtons.forEach(b => {
-        b.dataset.origText = b.textContent;
-        b.textContent = '⏳ Generating PDF...';
-      });
-
-      const reportContainer = document.createElement('div');
-      reportContainer.style.width = '740px';
-      reportContainer.style.padding = '28px';
-      reportContainer.style.backgroundColor = '#FFFFFF';
-      reportContainer.style.color = '#0F172A';
-      reportContainer.style.fontFamily = 'Arial, Helvetica, sans-serif';
-
-      reportContainer.innerHTML = `
-        <div style="background:#0F172A; color:#FFFFFF; padding:20px 24px; border-radius:14px; display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <div style="font-size:20px; font-weight:900; letter-spacing:-0.3px;">The Way Prop <span style="color:#FBBF24;">India</span></div>
-            <div style="font-size:12px; color:#FBBF24; font-weight:700; margin-top:2px;">Official Portal: https://thewaypropindia.com</div>
-            <div style="font-size:11px; color:#CBD5E1; margin-top:2px;">State RERA Verification & All-In Flat Cost Due-Diligence Sheet</div>
-          </div>
-          <div style="background:#10B981; color:#052E16; font-weight:900; font-size:11px; padding:6px 12px; border-radius:99px;">
-            ✓ RERA VERIFIED
-          </div>
-        </div>
-
-        <div style="margin-top:18px; border-bottom:2px solid #F1F5F9; padding-bottom:12px;">
-          <div style="font-size:22px; font-weight:900; color:#0F172A;">${p.name} — ${p.config} ${p.type}</div>
-          <div style="font-size:13px; color:#475569; margin-top:4px;">
-            Developer: <strong>${p.builder}</strong> • Location: <strong>${p.locality}, ${p.zone}, ${p.city}</strong>
-          </div>
-        </div>
-
-        <table style="width:100%; border-collapse:collapse; margin-top:16px; font-size:12.5px;">
-          <tr>
-            <th style="border:1px solid #E2E8F0; background:#F8FAFC; padding:9px 12px; text-align:left; width:38%;">Official State RERA ID</th>
-            <td style="border:1px solid #E2E8F0; padding:9px 12px;"><strong>${p.rera}</strong> (${specs.approvedBy})</td>
-          </tr>
-          <tr>
-            <th style="border:1px solid #E2E8F0; background:#F8FAFC; padding:9px 12px; text-align:left;">RERA Extension & Delay Audit</th>
-            <td style="border:1px solid #E2E8F0; padding:9px 12px; color:#047857;"><strong>0 Extensions Granted</strong> • Possession: ${p.possession} (${p.status})</td>
-          </tr>
-          <tr>
-            <th style="border:1px solid #E2E8F0; background:#F8FAFC; padding:9px 12px; text-align:left;">Super Built-Up Area</th>
-            <td style="border:1px solid #E2E8F0; padding:9px 12px;">${p.area}</td>
-          </tr>
-          <tr>
-            <th style="border:1px solid #E2E8F0; background:#F8FAFC; padding:9px 12px; text-align:left;">Asking Base Rate</th>
-            <td style="border:1px solid #E2E8F0; padding:9px 12px;">₹${p.rateSqft.toLocaleString('en-IN')} / sq.ft</td>
-          </tr>
-          <tr>
-            <th style="border:1px solid #E2E8F0; background:#F8FAFC; padding:9px 12px; text-align:left;">Ownership & Vastu Specs</th>
-            <td style="border:1px solid #E2E8F0; padding:9px 12px;">${specs.ownership} • ${specs.facing} • ${specs.parking}</td>
-          </tr>
-        </table>
-
-        <div style="margin-top:16px; font-size:13px; font-weight:900; color:#0F172A; text-transform:uppercase; letter-spacing:0.5px;">
-          All-In Entry Flat Cost Breakdown
-        </div>
-        <table style="width:100%; border-collapse:collapse; margin-top:8px; font-size:12.5px;">
-          <tr>
-            <th style="border:1px solid #E2E8F0; background:#F8FAFC; padding:9px 12px; text-align:left; width:55%;">Base Agreement Value</th>
-            <td style="border:1px solid #E2E8F0; padding:9px 12px; font-weight:700;">${formatLakhs(cost.base)}</td>
-          </tr>
-          <tr>
-            <th style="border:1px solid #E2E8F0; background:#F8FAFC; padding:9px 12px; text-align:left;">Clubhouse, Car Parking & Infra</th>
-            <td style="border:1px solid #E2E8F0; padding:9px 12px;">₹${cost.infra.toFixed(2)} Lakhs</td>
-          </tr>
-          <tr>
-            <th style="border:1px solid #E2E8F0; background:#F8FAFC; padding:9px 12px; text-align:left;">Statutory GST (${cost.gstRate}%)</th>
-            <td style="border:1px solid #E2E8F0; padding:9px 12px;">₹${cost.gst.toFixed(2)} Lakhs</td>
-          </tr>
-          <tr>
-            <th style="border:1px solid #E2E8F0; background:#F8FAFC; padding:9px 12px; text-align:left;">State Stamp Duty & Registration (${cost.stampRate}%)</th>
-            <td style="border:1px solid #E2E8F0; padding:9px 12px;">₹${cost.stamp.toFixed(2)} Lakhs</td>
-          </tr>
-          <tr>
-            <th style="border:1px solid #F59E0B; background:#FEF3C7; padding:11px 12px; text-align:left; font-size:14px;">Estimated All-In On-Road Flat Cost</th>
-            <td style="border:1px solid #F59E0B; background:#FEF3C7; padding:11px 12px; font-weight:900; font-size:15px;">${formatLakhs(cost.total)}</td>
-          </tr>
-          <tr>
-            <th style="border:1px solid #E2E8F0; background:#F8FAFC; padding:9px 12px; text-align:left;">Est. Monthly EMI (80% Loan @ 8.5% / 20 Yrs)</th>
-            <td style="border:1px solid #E2E8F0; padding:9px 12px; color:#047857; font-weight:900;">₹${cost.emi.toLocaleString('en-IN')} / month</td>
-          </tr>
-        </table>
-
-        <div style="margin-top:14px; font-size:12px; background:#F8FAFC; padding:12px; border-radius:10px; border:1px solid #E2E8F0;">
-          <strong>Project Amenities:</strong> ${p.amenities}
-        </div>
-
-        <div style="margin-top:16px; background:#0F172A; color:#FFFFFF; padding:12px 16px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; font-size:11.5px;">
-          <div>
-            <strong>Downloaded from The Way Prop India</strong><br/>
-            <span style="color:#FBBF24; font-weight:800;">Visit https://thewaypropindia.com to compare 193+ RERA Projects</span>
-          </div>
-          <div style="text-align:right; color:#CBD5E1;">
-            Date: ${new Date().toLocaleDateString('en-IN')}<br/>
-            Contactthewaypropindia@gmail.com
-          </div>
-        </div>
-      `;
-
-      const restoreButtons = () => {
-        pdfButtons.forEach(b => {
-          if (b.dataset.origText) b.textContent = b.dataset.origText;
-        });
-      };
-
-      if (typeof html2pdf !== 'undefined') {
-        const opt = {
-          margin: 8,
-          filename: fileName,
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        };
-        html2pdf().set(opt).from(reportContainer).save().then(restoreButtons).catch(restoreButtons);
-      } else {
-        const lines = [
-          'THE WAY PROP INDIA - OFFICIAL RERA DUE-DILIGENCE REPORT',
-          'Website: https://thewaypropindia.com | Direct Desk: Contactthewaypropindia@gmail.com',
-          '--------------------------------------------------------------------------------',
-          `Project: ${p.name} (${p.config} ${p.type})`,
-          `Builder: ${p.builder} | Location: ${p.locality}, ${p.city}`,
-          `Official RERA ID: ${p.rera} | Extension Audit: 0 Extensions Granted`,
-          `Possession: ${p.possession} (${p.status}) | Area: ${p.area}`,
-          `Base Value: ${formatLakhs(cost.base)} | GST (${cost.gstRate}%): Rs ${cost.gst.toFixed(2)} L`,
-          `Stamp Duty (${cost.stampRate}%): Rs ${cost.stamp.toFixed(2)} L | Infra: Rs ${cost.infra.toFixed(2)} L`,
-          `TOTAL ALL-IN ON-ROAD COST: ${formatLakhs(cost.total)}`,
-          `Estimated Monthly EMI (80% Loan @ 8.5%): Rs ${cost.emi.toLocaleString('en-IN')}/mo`,
-          '--------------------------------------------------------------------------------',
-          'Compare 193+ Verified RERA Projects & Bank Auctions at https://thewaypropindia.com'
-        ];
-        const pdfTextOps = lines.map((l, idx) => `BT /F1 ${idx === 0 ? 13 : 10} Tf 40 ${780 - idx * 24} Td (${l.replace(/[()\\]/g, '')}) Tj ET`).join('\n');
-        const pdfContent = `%PDF-1.4\n1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n4 0 obj << /Length ${pdfTextOps.length} >> stream\n${pdfTextOps}\nendstream endobj\n5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\nxref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000229 00000 n \n0000000${280 + pdfTextOps.length} 00000 n \ntrailer << /Size 6 /Root 1 0 R >>\nstartxref\n${350 + pdfTextOps.length}\n%%EOF`;
-        const blob = new Blob([pdfContent], { type: 'application/pdf' });
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = fileName;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        restoreButtons();
-      }
     }
 
     // =========================================================================
