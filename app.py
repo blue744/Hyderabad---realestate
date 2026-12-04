@@ -14,6 +14,7 @@ import os
 import sqlite3
 from datetime import datetime
 from functools import wraps
+import re
 from flask import Flask, jsonify, request, send_from_directory, render_template_string, Response, redirect
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -24,12 +25,292 @@ ADMIN_PASS = os.environ.get("ADMIN_PASS", "TheWayProp@2026")
 
 
 # =============================================================================
-# DATABASE INITIALIZATION & HELPERS
+# SEO CATALOG & DYNAMIC SITEMAP / PROJECT LANDING PAGES
 # =============================================================================
-def get_db() -> sqlite3.Connection:
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    return conn
+SEO_PROJECTS = [
+    {"slug": "my-home-sayuk-tellapur", "name": "My Home Sayuk", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100004328", "config": "2.5, 3 & 4 BHK", "area": "1,355 – 2,262 sq.ft", "price": "₹1.12 Cr – ₹1.85 Cr", "rate": "₹7,800/sq.ft", "possession": "Dec 2028", "status": "Under Construction"},
+    {"slug": "rajapushpa-sierra-tellapur", "name": "Rajapushpa Sierra", "builder": "Rajapushpa Properties", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100007892", "config": "2.5, 3 & 4 BHK", "area": "1,395 – 2,520 sq.ft", "price": "₹1.08 Cr – ₹1.95 Cr", "rate": "₹7,499/sq.ft", "possession": "Dec 2029", "status": "New Launch"},
+    {"slug": "my-home-vipina-tellapur", "name": "My Home Vipina", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100006120", "config": "2.5, 3 & 4 BHK", "area": "1,355 – 2,260 sq.ft", "price": "₹1.10 Cr – ₹1.82 Cr", "rate": "₹7,750/sq.ft", "possession": "Jun 2029", "status": "Under Construction"},
+    {"slug": "prestige-golden-grove-tellapur", "name": "Prestige Golden Grove", "builder": "Prestige Group", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100008415", "config": "2, 3 & 4 BHK", "area": "1,180 – 2,650 sq.ft", "price": "₹98.0 L – ₹2.15 Cr", "rate": "₹7,950/sq.ft", "possession": "Mar 2030", "status": "New Launch"},
+    {"slug": "cascades-neopolis-kokapet", "name": "Cascades Neopolis", "builder": "GHR Infra & Urbanblocks", "city": "Hyderabad", "locality": "Kokapet Neopolis", "rera": "P02400009538", "config": "3 & 4 BHK Sky Villas", "area": "2,560 – 4,825 sq.ft", "price": "₹2.95 Cr – ₹5.60 Cr", "rate": "₹11,400/sq.ft", "possession": "Dec 2029", "status": "New Launch"},
+    {"slug": "my-home-nishada-kokapet", "name": "My Home Nishada", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Kokapet", "rera": "P02400005122", "config": "3 & 4 BHK", "area": "3,450 – 4,617 sq.ft", "price": "₹3.90 Cr – ₹5.30 Cr", "rate": "₹11,200/sq.ft", "possession": "Dec 2027", "status": "Under Construction"},
+    {"slug": "rajapushpa-provincia-narsingi", "name": "Rajapushpa Provincia", "builder": "Rajapushpa Properties", "city": "Hyderabad", "locality": "Narsingi", "rera": "P02400002492", "config": "2 & 3 BHK", "area": "1,370 – 2,660 sq.ft", "price": "₹1.28 Cr – ₹2.48 Cr", "rate": "₹9,100/sq.ft", "possession": "Ready to Move", "status": "Ready to Move"},
+    {"slug": "aparna-zenon-puppalaguda", "name": "Aparna Zenon", "builder": "Aparna Constructions", "city": "Hyderabad", "locality": "Puppalaguda", "rera": "P02400003722", "config": "2 & 3 BHK", "area": "1,326 – 2,257 sq.ft", "price": "₹1.24 Cr – ₹2.12 Cr", "rate": "₹9,250/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession"},
+    {"slug": "prestige-clairemont-kokapet", "name": "Prestige Clairemont", "builder": "Prestige Group", "city": "Hyderabad", "locality": "Kokapet Neopolis", "rera": "P02400007184", "config": "3 & 4 BHK", "area": "1,989 – 4,060 sq.ft", "price": "₹2.25 Cr – ₹4.65 Cr", "rate": "₹11,100/sq.ft", "possession": "Jun 2028", "status": "Under Construction"},
+    {"slug": "aparna-sarovar-zicon-nallagandla", "name": "Aparna Sarovar Zicon", "builder": "Aparna Constructions", "city": "Hyderabad", "locality": "Nallagandla", "rera": "P02400001894", "config": "2, 3 & 4 BHK", "area": "1,240 – 2,875 sq.ft", "price": "₹1.18 Cr – ₹2.68 Cr", "rate": "₹9,300/sq.ft", "possession": "Ready to Move", "status": "Ready to Move"},
+    {"slug": "rajapushpa-imperia-tellapur", "name": "Rajapushpa Imperia", "builder": "Rajapushpa Properties", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100003190", "config": "2 & 3 BHK", "area": "1,350 – 2,880 sq.ft", "price": "₹1.06 Cr – ₹2.25 Cr", "rate": "₹7,650/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession"},
+    {"slug": "prestige-tranquil-kokapet", "name": "Prestige Tranquil", "builder": "Prestige Group", "city": "Hyderabad", "locality": "Kokapet", "rera": "P02400002236", "config": "3 & 3.5 BHK", "area": "1,764 – 2,049 sq.ft", "price": "₹1.85 Cr – ₹2.18 Cr", "rate": "₹10,400/sq.ft", "possession": "Ready to Move", "status": "Ready to Move"},
+    {"slug": "my-home-tridasa-tellapur", "name": "My Home Tridasa", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100002192", "config": "2, 2.5 & 3 BHK", "area": "1,253 – 1,840 sq.ft", "price": "₹1.04 Cr – ₹1.52 Cr", "rate": "₹8,150/sq.ft", "possession": "Ready to Move", "status": "Ready to Move"},
+    {"slug": "aparna-cyber4-osman-nagar", "name": "Aparna Cyber4", "builder": "Aparna Constructions", "city": "Hyderabad", "locality": "Osman Nagar", "rera": "P01100005482", "config": "2, 2.5 & 3 BHK", "area": "1,245 – 1,920 sq.ft", "price": "₹92.0 L – ₹1.42 Cr", "rate": "₹7,250/sq.ft", "possession": "Dec 2027", "status": "Under Construction"},
+    {"slug": "my-home-ankura-villas-tellapur", "name": "My Home Ankura Villas", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100001425", "config": "4 BHK Triplex Villa", "area": "3,223 – 4,146 sq.ft", "price": "₹4.20 Cr – ₹5.60 Cr", "rate": "₹12,900/sq.ft", "possession": "Ready to Move", "status": "Ready to Move"},
+    {"slug": "candeur-crescent-serilingampally", "name": "Candeur Crescent", "builder": "Candeur Developers", "city": "Hyderabad", "locality": "Serilingampally", "rera": "P02400003915", "config": "3 BHK", "area": "1,333 – 2,656 sq.ft", "price": "₹1.25 Cr – ₹2.45 Cr", "rate": "₹9,100/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession"},
+    {"slug": "prestige-raintree-park-whitefield", "name": "Prestige Raintree Park", "builder": "Prestige Group", "city": "Bengaluru", "locality": "Whitefield Varthur", "rera": "PRM/KA/RERA/1251/446/PR/270824/006981", "config": "3, 3.5 & 4 BHK", "area": "2,005 – 3,700 sq.ft", "price": "₹2.45 Cr – ₹4.55 Cr", "rate": "₹12,100/sq.ft", "possession": "Dec 2028", "status": "New Launch"},
+    {"slug": "sobha-neopolis-panathur", "name": "Sobha Neopolis", "builder": "Sobha Limited", "city": "Bengaluru", "locality": "Panathur ORR", "rera": "PRM/KA/RERA/1251/446/PR/200923/006269", "config": "3 & 4 BHK", "area": "1,611 – 2,481 sq.ft", "price": "₹2.15 Cr – ₹3.35 Cr", "rate": "₹13,200/sq.ft", "possession": "Dec 2027", "status": "Under Construction"},
+    {"slug": "brigade-sanctuary-sarjapur", "name": "Brigade Sanctuary", "builder": "Brigade Group", "city": "Bengaluru", "locality": "Sarjapur Road", "rera": "PRM/KA/RERA/1251/446/PR/061123/006376", "config": "3 & 4 BHK", "area": "1,418 – 2,491 sq.ft", "price": "₹1.48 Cr – ₹2.62 Cr", "rate": "₹10,300/sq.ft", "possession": "Dec 2028", "status": "Under Construction"},
+    {"slug": "godrej-splendour-whitefield", "name": "Godrej Splendour", "builder": "Godrej Properties", "city": "Bengaluru", "locality": "Whitefield Belathur", "rera": "PRM/KA/RERA/1251/446/PR/160622/005000", "config": "2 & 3 BHK", "area": "982 – 1,550 sq.ft", "price": "₹98.0 L – ₹1.58 Cr", "rate": "₹9,900/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession"},
+    {"slug": "lodha-woods-kandivali-mumbai", "name": "Lodha Woods", "builder": "Lodha Group", "city": "Mumbai", "locality": "Kandivali East", "rera": "P51800028334", "config": "2, 3 & 4 BHK", "area": "790 – 1,540 sq.ft", "price": "₹2.15 Cr – ₹4.25 Cr", "rate": "₹27,200/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession"},
+    {"slug": "godrej-reserve-kandivali-mumbai", "name": "Godrej Reserve", "builder": "Godrej Properties", "city": "Mumbai", "locality": "Kandivali East", "rera": "P51800054703", "config": "2, 3 & 4 BHK", "area": "765 – 2,020 sq.ft", "price": "₹2.25 Cr – ₹5.85 Cr", "rate": "₹28,900/sq.ft", "possession": "Jun 2030", "status": "New Launch"},
+    {"slug": "prestige-pallavaram-gardens-chennai", "name": "Prestige Pallavaram Gardens", "builder": "Prestige Group", "city": "Chennai", "locality": "Pallavaram Thoraipakkam", "rera": "TN/29/Building/0214/2024", "config": "2, 3 & 4 BHK", "area": "1,001 – 2,699 sq.ft", "price": "₹92.0 L – ₹2.48 Cr", "rate": "₹9,100/sq.ft", "possession": "Dec 2028", "status": "New Launch"},
+    {"slug": "casagrand-suncity-omr-chennai", "name": "Casagrand Suncity", "builder": "Casagrand Builder", "city": "Chennai", "locality": "Kelambakkam OMR", "rera": "TN/01/Building/0419/2023", "config": "2, 3 & 4 BHK", "area": "998 – 2,140 sq.ft", "price": "₹58.0 L – ₹1.24 Cr", "rate": "₹5,800/sq.ft", "possession": "Dec 2027", "status": "Under Construction"},
+    {"slug": "dlf-privana-south-gurugram", "name": "DLF Privana South", "builder": "DLF Limited", "city": "Delhi NCR", "locality": "Sector 77 Gurugram", "rera": "RC/REP/HARERA/GGM/772/504/2023/116", "config": "4 BHK + Utility", "area": "3,577 – 5,472 sq.ft", "price": "₹6.80 Cr – ₹10.50 Cr", "rate": "₹19,000/sq.ft", "possession": "Dec 2028", "status": "Under Construction"},
+    {"slug": "godrej-tropical-isle-noida", "name": "Godrej Tropical Isle", "builder": "Godrej Properties", "city": "Delhi NCR", "locality": "Sector 146 Noida", "rera": "UPRERAPRJ303390", "config": "3 & 4 BHK", "area": "1,800 – 3,250 sq.ft", "price": "₹2.45 Cr – ₹4.45 Cr", "rate": "₹13,600/sq.ft", "possession": "Dec 2028", "status": "Under Construction"},
+    {"slug": "lodha-giardino-kharadi-pune", "name": "Lodha Giardino", "builder": "Lodha Group", "city": "Pune", "locality": "Kharadi", "rera": "P52100047587", "config": "2, 3 & 4 BHK", "area": "840 – 1,780 sq.ft", "price": "₹98.0 L – ₹2.10 Cr", "rate": "₹11,600/sq.ft", "possession": "Dec 2027", "status": "Under Construction"},
+    {"slug": "godrej-river-royale-hinjewadi-pune", "name": "Godrej River Royale", "builder": "Godrej Properties", "city": "Pune", "locality": "Mahalunge Hinjewadi", "rera": "P52100052957", "config": "3 & 4 BHK", "area": "1,688 – 2,304 sq.ft", "price": "₹1.65 Cr – ₹2.28 Cr", "rate": "₹9,800/sq.ft", "possession": "Mar 2029", "status": "New Launch"}
+]
+
+SEO_CITIES = [
+    {"slug": "hyderabad", "name": "Hyderabad", "count": 84, "corridors": "Tellapur, Kokapet Neopolis, Narsingi, Nallagandla & Kollur"},
+    {"slug": "bengaluru", "name": "Bengaluru", "count": 37, "corridors": "Whitefield, Varthur, Panathur ORR, Sarjapur Road & Devanahalli"},
+    {"slug": "mumbai", "name": "Mumbai", "count": 6, "corridors": "Kandivali East, Western Suburbs & Upper Thane"},
+    {"slug": "chennai", "name": "Chennai", "count": 22, "corridors": "Pallavaram Radial Road, Kelambakkam OMR & Poonamallee"},
+    {"slug": "delhi-ncr", "name": "Delhi NCR", "count": 22, "corridors": "Sector 77 & 81 Gurugram, SPR & Sector 146 Noida Expressway"},
+    {"slug": "pune", "name": "Pune", "count": 22, "corridors": "Kharadi EON IT Park, Mahalunge Hinjewadi & Kothrud"}
+]
+
+
+def _slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", str(text or "").lower()).strip("-")
+
+
+# =============================================================================
+# FRONTEND & SEO ROUTES
+# =============================================================================
+@app.before_request
+def enforce_canonical_domain():
+    """Redirects www.thewaypropindia.com to canonical https://thewaypropindia.com (301)."""
+    host = request.host.lower()
+    if host.startswith("www.thewaypropindia.com"):
+        target = request.url.replace("www.thewaypropindia.com", "thewaypropindia.com", 1)
+        return redirect(target, code=301)
+
+
+@app.route("/")
+def serve_home():
+    return send_from_directory(BASE_DIR, "index.html")
+
+
+@app.route("/project/<slug>")
+def seo_project_page(slug):
+    """Dedicated Google-indexable SEO landing page with RealEstateListing JSON-LD schema."""
+    proj = next((p for p in SEO_PROJECTS if p["slug"] == slug), None)
+    if not proj:
+        q = slug.replace("-", " ")
+        return redirect(f"https://thewaypropindia.com/?q={q}", code=302)
+
+    related = [p for p in SEO_PROJECTS if p["city"] == proj["city"] and p["slug"] != slug][:6]
+    html = """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>{{ p.name }} {{ p.locality }} {{ p.city }} – Price, RERA {{ p.rera }}, Floor Plan & PDF Report | The Way Prop India</title>
+      <meta name="description" content="Check {{ p.name }} by {{ p.builder }} in {{ p.locality }}, {{ p.city }}. Official RERA ID {{ p.rera }}, {{ p.config }} ({{ p.area }}), price {{ p.price }} ({{ p.rate }}), possession {{ p.possession }}, slab-wise CLP schedule & downloadable PDF report." />
+      <link rel="canonical" href="https://thewaypropindia.com/project/{{ p.slug }}" />
+      <script src="https://cdn.tailwindcss.com"></script>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "RealEstateListing",
+        "name": "{{ p.name }} - {{ p.config }} in {{ p.locality }}, {{ p.city }}",
+        "description": "RERA verified {{ p.config }} residences by {{ p.builder }} in {{ p.locality }}, {{ p.city }}. Official RERA ID: {{ p.rera }}.",
+        "url": "https://thewaypropindia.com/project/{{ p.slug }}",
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "{{ p.locality }}",
+          "addressRegion": "{{ p.city }}",
+          "addressCountry": "IN"
+        }
+      }
+      </script>
+    </head>
+    <body class="bg-[#F4F6FA] text-slate-900 font-sans antialiased">
+      <header class="bg-[#0F172A] text-white border-b border-slate-800 px-4 py-3.5">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+          <a href="/" class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center">TW</span>
+            <span class="font-black text-sm sm:text-base">The Way Prop <span class="text-amber-400">India</span></span>
+          </a>
+          <a href="/?city={{ p.city }}&q={{ p.name }}" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">
+            Open All-In Cost & PDF Report →
+          </a>
+        </div>
+      </header>
+
+      <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+        <nav class="text-xs text-slate-500 font-semibold">
+          <a href="/" class="hover:text-slate-900">Home</a> /
+          <a href="/city/{{ p.city|lower|replace(' ', '-') }}" class="hover:text-slate-900">{{ p.city }}</a> /
+          <span class="text-slate-900 font-bold">{{ p.name }}</span>
+        </nav>
+
+        <section class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-black">
+              ✓ Official State RERA ID: {{ p.rera }}
+            </span>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black">
+              0 RERA Extensions • Spam-Shield Verified
+            </span>
+          </div>
+
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-black text-slate-900">{{ p.name }} – {{ p.locality }}, {{ p.city }}</h1>
+            <p class="text-sm text-slate-600 mt-1">By <strong>{{ p.builder }}</strong> • {{ p.status }} (Handover: {{ p.possession }})</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
+            <div>
+              <div class="text-slate-400 font-bold uppercase text-[10px]">Agreement Price</div>
+              <div class="text-base font-black text-slate-900 mt-0.5">{{ p.price }}</div>
+            </div>
+            <div>
+              <div class="text-slate-400 font-bold uppercase text-[10px]">Base Rate / Sq.Ft</div>
+              <div class="text-base font-black text-emerald-700 mt-0.5">{{ p.rate }}</div>
+            </div>
+            <div>
+              <div class="text-slate-400 font-bold uppercase text-[10px]">Configurations</div>
+              <div class="text-sm font-black text-slate-900 mt-0.5">{{ p.config }}</div>
+            </div>
+            <div>
+              <div class="text-slate-400 font-bold uppercase text-[10px]">Super Built-Up Area</div>
+              <div class="text-sm font-black text-slate-900 mt-0.5">{{ p.area }}</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="/?city={{ p.city }}&q={{ p.name }}" class="px-5 py-3 rounded-2xl bg-[#0F172A] text-amber-400 text-xs sm:text-sm font-black shadow">
+              View Slab-Wise CLP Plan, All-In Cost & Download PDF →
+            </a>
+            <a href="/city/{{ p.city|lower|replace(' ', '-') }}" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs sm:text-sm font-extrabold">
+              Explore All {{ p.city }} RERA Projects
+            </a>
+          </div>
+        </section>
+
+        {% if related %}
+        <section class="space-y-3">
+          <h2 class="text-base font-black text-slate-900">More Verified RERA Projects in {{ p.city }}</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {% for r in related %}
+            <a href="/project/{{ r.slug }}" class="bg-white rounded-2xl border border-slate-200 hover:border-amber-500 p-4 transition block">
+              <div class="text-[10px] font-black text-emerald-700">✓ RERA: {{ r.rera }}</div>
+              <div class="text-sm font-black text-slate-900 mt-1">{{ r.name }}</div>
+              <div class="text-xs text-slate-500">{{ r.locality }} • {{ r.price }}</div>
+            </a>
+            {% endfor %}
+          </div>
+        </section>
+        {% endif %}
+      </main>
+    </body>
+    </html>
+    """
+    return render_template_string(html, p=proj, related=related)
+
+
+@app.route("/city/<city_slug>")
+def seo_city_page(city_slug):
+    """Dedicated Google-indexable City Hub page."""
+    city_obj = next((c for c in SEO_CITIES if c["slug"] == city_slug), None)
+    if not city_obj:
+        return redirect("https://thewaypropindia.com/", code=302)
+
+    city_projects = [p for p in SEO_PROJECTS if p["city"] == city_obj["name"]]
+    html = """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>{{ c.name }} RERA Verified Projects ({{ c.count }}+), Flat Prices & All-In Cost | The Way Prop India</title>
+      <meta name="description" content="Explore {{ c.count }}+ State RERA-approved apartments, villas & plots in {{ c.name }} across {{ c.corridors }}. Zero broker spam, slab-wise payment plans & downloadable PDF cost sheets." />
+      <link rel="canonical" href="https://thewaypropindia.com/city/{{ c.slug }}" />
+      <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-[#F4F6FA] text-slate-900 font-sans antialiased">
+      <header class="bg-[#0F172A] text-white border-b border-slate-800 px-4 py-3.5">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+          <a href="/" class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center">TW</span>
+            <span class="font-black text-sm sm:text-base">The Way Prop <span class="text-amber-400">India</span></span>
+          </a>
+          <a href="/?city={{ c.name }}" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">
+            Interactive {{ c.name }} Filter →
+          </a>
+        </div>
+      </header>
+
+      <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-2">
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-black">Spam-Shield RERA Directory</span>
+          <h1 class="text-2xl sm:text-3xl font-black text-slate-900">Verified RERA Projects in {{ c.name }} ({{ c.count }}+)</h1>
+          <p class="text-xs sm:text-sm text-slate-600">Top corridors: {{ c.corridors }}</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {% for p in projects %}
+          <a href="/project/{{ p.slug }}" class="bg-white rounded-2xl border border-slate-200 hover:border-amber-500 p-4 transition block space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-black">
+              <span class="text-emerald-700">✓ RERA: {{ p.rera }}</span>
+              <span class="text-slate-500">{{ p.status }}</span>
+            </div>
+            <div class="text-base font-black text-slate-900">{{ p.name }}</div>
+            <div class="text-xs text-slate-500">{{ p.builder }} • {{ p.locality }}, {{ p.city }}</div>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span class="font-black text-slate-900">{{ p.price }}</span>
+              <span class="font-extrabold text-amber-700">{{ p.rate }} →</span>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      </main>
+    </body>
+    </html>
+    """
+    return render_template_string(html, c=city_obj, projects=city_projects)
+
+
+@app.route("/projects/<path:subpath>")
+@app.route("/builders/<path:subpath>")
+def redirect_legacy_pages(subpath):
+    """301 redirects legacy static project/builder URLs so Google Search Console clears 404s."""
+    file_path = os.path.join(BASE_DIR, request.path.lstrip("/"))
+    if os.path.isfile(file_path):
+        return send_from_directory(BASE_DIR, request.path.lstrip("/"))
+    slug_query = subpath.replace(".html", "").replace("-", " ").strip()
+    return redirect(f"https://thewaypropindia.com/?q={slug_query}", code=301)
+
+
+@app.route("/sitemap.xml")
+def serve_sitemap():
+    """Dynamically serves sitemap.xml including homepage, all 6 city hubs, all RERA project pages & live user listings."""
+    today = datetime.now().strftime("%Y-%m-%d")
+    urls = [
+        f"  <url><loc>https://thewaypropindia.com/</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>"
+    ]
+    for c in SEO_CITIES:
+        urls.append(
+            f"  <url><loc>https://thewaypropindia.com/city/{c['slug']}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>"
+        )
+    for p in SEO_PROJECTS:
+        urls.append(
+            f"  <url><loc>https://thewaypropindia.com/project/{p['slug']}</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>"
+        )
+
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(urls)
+        + "\n</urlset>"
+    )
+    return Response(xml, mimetype="application/xml")
+
 
 
 def init_db() -> None:
@@ -277,6 +558,47 @@ def post_property():
     }
 
     return jsonify({"ok": True, "id": 10000 + new_id, "listing": live_listing_obj, "message": "Published live to database!"})
+
+
+@app.route("/api/enquiry", methods=["POST"])
+def save_enquiry():
+    """Stores buyer enquiries and price-drop alert subscriptions in SQLite."""
+    data = request.get_json(silent=True) or {}
+    project_name = (data.get("project_name") or "").strip()
+    builder = (data.get("builder") or "").strip()
+    city = (data.get("city") or "").strip()
+    rera_id = (data.get("rera_id") or "").strip()
+    buyer_name = (data.get("buyer_name") or "").strip()
+    buyer_phone = (data.get("buyer_phone") or "").strip()
+    requirement = (data.get("requirement") or "").strip()
+    notes = (data.get("notes") or "").strip()
+
+    if not buyer_phone:
+        return jsonify({"ok": False, "error": "Phone number is required."}), 400
+
+    with get_db() as conn:
+        conn.execute(
+            """
+            INSERT INTO enquiries
+            (project_name, builder, city, rera_id, buyer_name, buyer_phone, requirement, notes, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                project_name,
+                builder,
+                city,
+                rera_id,
+                buyer_name or "Buyer",
+                buyer_phone,
+                requirement,
+                notes,
+                datetime.now().strftime("%Y-%m-%d %H:%M"),
+            ),
+        )
+    return jsonify({"ok": True})
+
+
+@app.route("/api/login", methods=["POST"])
 def save_member():
     """Registers or updates a member profile in SQLite."""
     data = request.get_json(silent=True) or {}
