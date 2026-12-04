@@ -1,5 +1,5 @@
 {
-  "updatedAt": "Dec 3, 2026",
+  "updatedAt": "Dec 4, 2026",
   "projects": [
     {
       "id": "my-home-apas",
@@ -7457,9 +7457,148 @@
         "24/7 Security"
       ],
       "sourceUrl": "https://jingorealty.com/prateek-canary-sector-150-noida/"
+    },
+    {
+      "id": "oberoi-three-sixty-north-sector-58-gurugram",
+      "city": "Delhi-NCR",
+      "name": "Oberoi Three Sixty North",
+      "propertyType": "Apartment",
+      "locality": "Sector 58, Golf Course Extension Road",
+      "zone": "Gurugram",
+      "builder": "Oberoi Realty",
+      "rera": "GGM/1069/801/2026/41",
+      "reraPortalUrl": "https://haryanarera.gov.in/",
+      "status": "New Launch",
+      "startDate": "Jun 2026",
+      "endDate": "Dec 2033",
+      "endYear": 2033,
+      "endSort": 203312,
+      "bhks": [
+        "4",
+        "5"
+      ],
+      "bhkLabel": "4 & 5 BHK",
+      "areaLabel": "5,600 - 8,500 sq.ft",
+      "defaultSqft": 5600,
+      "rateSqft": 35000,
+      "minCr": 19.6,
+      "maxCr": 29.75,
+      "photo": "https://newprojects.99acres.com/projects/oberoi_realty/oberoi_three_sixty_north/jykyuxg_1787512736_824988381_med.jpg",
+      "photos": [
+        "https://newprojects.99acres.com/projects/oberoi_realty/oberoi_three_sixty_north/jykyuxg_1787512736_824988381_med.jpg"
+      ],
+      "note": "Oberoi Realty's flagship NCR entry in Sector 58, Gurugram across 14.82 acres (6 towers registered under GGM/1069/801/2026/41 to 46) with 67% open area and HARERA completion by Dec 31, 2033.",
+      "clubhouse": {
+        "size": "Luxury Clubhouse & 67% Open Landscaped Area",
+        "details": "Private residents' clubhouse, swimming pool, basketball court, children's play zone, and landscaped central greens."
+      },
+      "amenities": [
+        "Luxury Clubhouse",
+        "67% Open Green Area",
+        "Swimming Pool",
+        "Basketball Court",
+        "Children's Play Area",
+        "24/7 Security"
+      ],
+      "sourceUrl": "https://www.99acres.com/oberoi-three-sixty-north-sector-58-gurgaon-npxid-r469007"
+    },
+    {
+      "id": "signature-global-sarvam-sector-37d-gurugram",
+      "city": "Delhi-NCR",
+      "name": "Signature Global Sarvam",
+      "propertyType": "Apartment",
+      "locality": "Sector 37D, Dwarka Expressway",
+      "zone": "Gurugram",
+      "builder": "Signatureglobal Homes Ltd",
+      "rera": "RC/REP/HARERA/GGM/1008/740/2025/111",
+      "reraPortalUrl": "https://haryanarera.gov.in/",
+      "status": "New Launch",
+      "startDate": "Jan 2026",
+      "endDate": "Dec 2032",
+      "endYear": 2032,
+      "endSort": 203212,
+      "bhks": [
+        "3",
+        "4"
+      ],
+      "bhkLabel": "3 & 4 BHK",
+      "areaLabel": "1,815 - 2,495 sq.ft",
+      "defaultSqft": 1828,
+      "rateSqft": 16000,
+      "minCr": 2.9,
+      "maxCr": 4.0,
+      "photo": "https://assets.nobroker.in/media/building/8aa9c1229ac41fbf019ac4678c481fbf/images/8aa9c1229ac41fbf019ac4678c481fbf_project_image_KoDOF6nJpP1790692657745_95629_iris_medium.jpg",
+      "photos": [
+        "https://assets.nobroker.in/media/building/8aa9c1229ac41fbf019ac4678c481fbf/images/8aa9c1229ac41fbf019ac4678c481fbf_project_image_KoDOF6nJpP1790692657745_95629_iris_medium.jpg"
+      ],
+      "note": "Part of DXP Estate in Sector 37D on Dwarka Expressway; 11 G+40 towers with 1,798 apartments across 13.57 acres (~80% open greens) and HARERA completion by Dec 31, 2032.",
+      "clubhouse": {
+        "size": "1.50 Lakh sq.ft Wellness Clubhouse (Ileseum Clubs)",
+        "details": "Wellness-led 1.5 lakh sq.ft clubhouse managed by Ileseum Clubs, featuring Michael Phelps Swimming Academy, Tattva Spa, mini theatre, co-working lounges, and Miyawaki greens."
+      },
+      "amenities": [
+        "1.50 Lakh sq.ft Clubhouse",
+        "80% Open Green Space",
+        "Indoor & Outdoor Swimming Pools",
+        "Mini Theatre & Co-Working Lounge",
+        "Tattva Spa & Sauna",
+        "Tennis & Sports Courts",
+        "24/7 Security"
+      ],
+      "sourceUrl": "https://www.nobroker.in/signature-global-sarvam-sector-37d_gurgaon-prjt-8aa9c1229ac41fbf019ac4678c481fbf"
     }
   ],
   "news": [
+    {
+      "id": "news-thc-jubilee-hills-plot7a-dec2026",
+      "date": "Dec 4, 2026",
+      "city": "Hyderabad",
+      "category": "Policy & RERA",
+      "title": "Telangana HC Revives State Claim on 2.38-Acre Jubilee Hills Plot 7A",
+      "summary": "A Telangana High Court division bench set aside a 2023 single-judge order and revived the state government's claim over 2.38-acre Plot 7A in Jubilee Hills, Shaikpet, sending title determination to civil court.",
+      "sourceName": "Synergy Infracon",
+      "url": "https://synergyinfracon.com/news/telangana-court-revives-state-claim-on-238-acre-jubilee-hills-plot-title-now-goes-to-civil-court"
+    },
+    {
+      "id": "news-tgrera-qpr-module-launched-dec2026",
+      "date": "Dec 3, 2026",
+      "city": "Hyderabad",
+      "category": "Policy & RERA",
+      "title": "TG-RERA Officially Launches New Quarterly Progress Report (QPR) Module",
+      "summary": "TG-RERA launched its new QPR module on Dec 3 to simplify promoter compliance filings, enhance project disclosure transparency, and tighten progress monitoring.",
+      "sourceName": "The Hindu",
+      "url": "https://www.thehindu.com/news/national/telangana/tg-rera-launches-quarterly-progress-report-module/article71773176.ece"
+    },
+    {
+      "id": "news-tgrera-buildox-3cr-fine-dec2026",
+      "date": "Dec 3, 2026",
+      "city": "Hyderabad",
+      "category": "Policy & RERA",
+      "title": "TG-RERA Fines Buildox ₹3 Cr for Pre-Launch Booking, Orders ₹90.3L Refund",
+      "summary": "TG-RERA fined Buildox Pvt Ltd ₹3 crore for booking an unregistered flat in The Continent (Hafeezpet) and ordered a ₹90.3 lakh refund with 10.8% annual interest within 60 days.",
+      "sourceName": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/city/hyderabad/rera-fines-buildox-3-cr-for-pre-launch-flat-booking-orders-90l-refund/amp_articleshow/136388627.cms"
+    },
+    {
+      "id": "news-tgrera-sai-surya-fine-dec2026",
+      "date": "Dec 3, 2026",
+      "city": "Hyderabad",
+      "category": "Policy & RERA",
+      "title": "TG-RERA Fines Sai Surya Developers ₹3.6L Over Unregistered Bhanur Plots",
+      "summary": "TG-RERA fined Sai Surya Developers ₹3.6 lakh for selling plots in Green Meadows (Bhanur, Sangareddy) pre-RERA, ordered 6-month completion, and asked HMDA to examine mortgaged plots.",
+      "sourceName": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/city/hyderabad/rera-fines-developer-for-selling-plots-beforeregistration-gives-6-months-to-finish-layout/amp_articleshow/136388637.cms"
+    },
+    {
+      "id": "news-dlf-westpark-phase2-maharera-dec2026",
+      "date": "Dec 3, 2026",
+      "city": "Mumbai",
+      "category": "New Launches",
+      "title": "DLF Receives MahaRERA Approval for Phase 2 of The Westpark in Andheri West",
+      "summary": "DLF secured MahaRERA registration for Phase 2 of The Westpark in Andheri West, Mumbai, with launch expected this month from ₹7 Cr+ following Phase 1's ₹2,300 Cr+ sellout.",
+      "sourceName": "Fortune India",
+      "url": "https://www.fortuneindia.com/real-estate/dlf-gets-rera-approval-for-second-phase-of-mumbais-the-westpark-launch-likely-this-month/173645"
+    },
     {
       "id": "news-tgrera-incor-lake-city-interest-dec2026",
       "date": "Dec 3, 2026",
