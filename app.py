@@ -15,7 +15,17 @@ from flask import Flask, jsonify, request, send_from_directory, render_template_
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__, static_folder=BASE_DIR)
-DB_PATH = os.environ.get("DB_PATH", os.path.join(BASE_DIR, "thewaypropindia.db"))
+
+def _resolve_db_path() -> str:
+    """Resolves a writable SQLite path across Render / local environments."""
+    env_db = os.environ.get("DB_PATH", "").strip()
+    if env_db:
+        return env_db
+    if os.path.isdir("/tmp") and os.access("/tmp", os.W_OK):
+        return os.path.join("/tmp", "thewaypropindia.db")
+    return os.path.join(BASE_DIR, "thewaypropindia.db")
+
+DB_PATH = _resolve_db_path()
 ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
 ADMIN_PASS = os.environ.get("ADMIN_PASS", "TheWayProp@2026")
 
@@ -24,6 +34,9 @@ ADMIN_PASS = os.environ.get("ADMIN_PASS", "TheWayProp@2026")
 # DATABASE HELPER & SCHEMA INITIALIZATION
 # =============================================================================
 def get_db() -> sqlite3.Connection:
+    db_parent = os.path.dirname(DB_PATH)
+    if db_parent:
+        os.makedirs(db_parent, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
@@ -31,53 +44,56 @@ def get_db() -> sqlite3.Connection:
 
 def init_db() -> None:
     """Creates SQLite tables automatically if they do not exist yet."""
-    with get_db() as conn:
-        conn.executescript(
-            """
-            CREATE TABLE IF NOT EXISTS live_listings (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                role TEXT NOT NULL,
-                city TEXT NOT NULL,
-                locality TEXT NOT NULL,
-                title TEXT NOT NULL,
-                price_lakhs REAL NOT NULL,
-                price_display TEXT NOT NULL,
-                rate_sqft INTEGER DEFAULT 7500,
-                prop_type TEXT DEFAULT 'Apartment',
-                config TEXT DEFAULT '3 BHK',
-                area TEXT DEFAULT '1,550 sq.ft',
-                rera_id TEXT DEFAULT 'Applied / Owner Direct',
-                contact_name TEXT NOT NULL,
-                contact_phone TEXT NOT NULL,
-                status TEXT DEFAULT 'Approved',
-                created_at TEXT NOT NULL
-            );
+    try:
+        with get_db() as conn:
+            conn.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS live_listings (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    role TEXT NOT NULL,
+                    city TEXT NOT NULL,
+                    locality TEXT NOT NULL,
+                    title TEXT NOT NULL,
+                    price_lakhs REAL NOT NULL,
+                    price_display TEXT NOT NULL,
+                    rate_sqft INTEGER DEFAULT 7500,
+                    prop_type TEXT DEFAULT 'Apartment',
+                    config TEXT DEFAULT '3 BHK',
+                    area TEXT DEFAULT '1,550 sq.ft',
+                    rera_id TEXT DEFAULT 'Applied / Owner Direct',
+                    contact_name TEXT NOT NULL,
+                    contact_phone TEXT NOT NULL,
+                    status TEXT DEFAULT 'Approved',
+                    created_at TEXT NOT NULL
+                );
 
-            CREATE TABLE IF NOT EXISTS enquiries (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                project_name TEXT NOT NULL,
-                builder TEXT,
-                city TEXT,
-                rera_id TEXT,
-                buyer_name TEXT NOT NULL,
-                buyer_phone TEXT NOT NULL,
-                requirement TEXT,
-                notes TEXT,
-                created_at TEXT NOT NULL
-            );
+                CREATE TABLE IF NOT EXISTS enquiries (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    project_name TEXT NOT NULL,
+                    builder TEXT,
+                    city TEXT,
+                    rera_id TEXT,
+                    buyer_name TEXT NOT NULL,
+                    buyer_phone TEXT NOT NULL,
+                    requirement TEXT,
+                    notes TEXT,
+                    created_at TEXT NOT NULL
+                );
 
-            CREATE TABLE IF NOT EXISTS members (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT NOT NULL,
-                phone TEXT UNIQUE NOT NULL,
-                email TEXT,
-                created_at TEXT NOT NULL
-            );
-            """
-        )
+                CREATE TABLE IF NOT EXISTS members (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    phone TEXT UNIQUE NOT NULL,
+                    email TEXT,
+                    created_at TEXT NOT NULL
+                );
+                """
+            )
+    except Exception as exc:
+        app.logger.warning(f"SQLite init_db fallback notice: {exc}")
 
 
-# Initialize SQLite tables immediately on module import (required for Gunicorn on Render)
+# Initialize SQLite tables safely on module import (required for Gunicorn on Render)
 init_db()
 
 
