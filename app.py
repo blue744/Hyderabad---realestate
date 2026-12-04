@@ -2,19 +2,15 @@
 The Way Prop India — Live Python (Flask + SQLite) Real Estate Backend
 --------------------------------------------------------------------
 Powers https://thewaypropindia.com with a real database, live user property
-listings, RERA project search APIs, lead capture, and an Admin Dashboard.
-
-Quick Start:
-  1. pip install -r requirements.txt
-  2. python app.py
-  3. Open http://127.0.0.1:5000 in your browser (Admin Panel: /admin)
+listings, RERA project search APIs, Google-indexable SEO pages, lead capture,
+and an Admin Dashboard (/admin).
 """
 
 import os
+import re
 import sqlite3
 from datetime import datetime
 from functools import wraps
-import re
 from flask import Flask, jsonify, request, send_from_directory, render_template_string, Response, redirect
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -22,6 +18,89 @@ app = Flask(__name__, static_folder=BASE_DIR)
 DB_PATH = os.environ.get("DB_PATH", os.path.join(BASE_DIR, "thewaypropindia.db"))
 ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
 ADMIN_PASS = os.environ.get("ADMIN_PASS", "TheWayProp@2026")
+
+
+# =============================================================================
+# DATABASE HELPER & SCHEMA INITIALIZATION
+# =============================================================================
+def get_db() -> sqlite3.Connection:
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def init_db() -> None:
+    """Creates SQLite tables automatically if they do not exist yet."""
+    with get_db() as conn:
+        conn.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS live_listings (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                role TEXT NOT NULL,
+                city TEXT NOT NULL,
+                locality TEXT NOT NULL,
+                title TEXT NOT NULL,
+                price_lakhs REAL NOT NULL,
+                price_display TEXT NOT NULL,
+                rate_sqft INTEGER DEFAULT 7500,
+                prop_type TEXT DEFAULT 'Apartment',
+                config TEXT DEFAULT '3 BHK',
+                area TEXT DEFAULT '1,550 sq.ft',
+                rera_id TEXT DEFAULT 'Applied / Owner Direct',
+                contact_name TEXT NOT NULL,
+                contact_phone TEXT NOT NULL,
+                status TEXT DEFAULT 'Approved',
+                created_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS enquiries (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_name TEXT NOT NULL,
+                builder TEXT,
+                city TEXT,
+                rera_id TEXT,
+                buyer_name TEXT NOT NULL,
+                buyer_phone TEXT NOT NULL,
+                requirement TEXT,
+                notes TEXT,
+                created_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS members (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                phone TEXT UNIQUE NOT NULL,
+                email TEXT,
+                created_at TEXT NOT NULL
+            );
+            """
+        )
+
+
+# Initialize SQLite tables immediately on module import (required for Gunicorn on Render)
+init_db()
+
+
+# =============================================================================
+# BASIC AUTH FOR ADMIN DASHBOARD (/admin)
+# =============================================================================
+def check_auth(username: str, password: str) -> bool:
+    return username == ADMIN_USER and password == ADMIN_PASS
+
+
+def requires_auth(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        auth = request.authorization
+        if not auth or not check_auth(auth.username, auth.password):
+            return Response(
+                "Admin login required for The Way Prop India Dashboard.",
+                401,
+                {"WWW-Authenticate": 'Basic realm="TheWayPropIndia Admin"'},
+            )
+        return f(*args, **kwargs)
+
+    return decorated
 
 
 # =============================================================================
@@ -289,7 +368,7 @@ def redirect_legacy_pages(subpath):
 
 @app.route("/sitemap.xml")
 def serve_sitemap():
-    """Dynamically serves sitemap.xml including homepage, all 6 city hubs, all RERA project pages & live user listings."""
+    """Dynamically serves sitemap.xml including homepage, all 6 city hubs & all RERA project pages."""
     today = datetime.now().strftime("%Y-%m-%d")
     urls = [
         f"  <url><loc>https://thewaypropindia.com/</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>"
@@ -312,117 +391,11 @@ def serve_sitemap():
     return Response(xml, mimetype="application/xml")
 
 
-
-def init_db() -> None:
-    """Creates SQLite tables automatically if they do not exist yet."""
-    with get_db() as conn:
-        conn.executescript(
-            """
-            CREATE TABLE IF NOT EXISTS live_listings (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                role TEXT NOT NULL,
-                city TEXT NOT NULL,
-                locality TEXT NOT NULL,
-                title TEXT NOT NULL,
-                price_lakhs REAL NOT NULL,
-                price_display TEXT NOT NULL,
-                rate_sqft INTEGER DEFAULT 7500,
-                prop_type TEXT DEFAULT 'Apartment',
-                config TEXT DEFAULT '3 BHK',
-                area TEXT DEFAULT '1,550 sq.ft',
-                rera_id TEXT DEFAULT 'Applied / Owner Direct',
-                contact_name TEXT NOT NULL,
-                contact_phone TEXT NOT NULL,
-                status TEXT DEFAULT 'Approved',
-                created_at TEXT NOT NULL
-            );
-
-            CREATE TABLE IF NOT EXISTS enquiries (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                project_name TEXT NOT NULL,
-                builder TEXT,
-                city TEXT,
-                rera_id TEXT,
-                buyer_name TEXT NOT NULL,
-                buyer_phone TEXT NOT NULL,
-                requirement TEXT,
-                notes TEXT,
-                created_at TEXT NOT NULL
-            );
-
-            CREATE TABLE IF NOT EXISTS members (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT NOT NULL,
-                phone TEXT UNIQUE NOT NULL,
-                email TEXT,
-                created_at TEXT NOT NULL
-            );
-            """
-        )
-
-
-# Initialize SQLite tables immediately on module import (required for Gunicorn on Render)
-init_db()
-
-
-# =============================================================================
-# BASIC AUTH FOR ADMIN DASHBOARD (/admin)
-# =============================================================================
-def check_auth(username: str, password: str) -> bool:
-    return username == ADMIN_USER and password == ADMIN_PASS
-
-
-def requires_auth(f):
-    @wraps(f)
-    def decorated(*args, **kwargs):
-        auth = request.authorization
-        if not auth or not check_auth(auth.username, auth.password):
-            return Response(
-                "Admin login required for The Way Prop India Dashboard.",
-                401,
-                {"WWW-Authenticate": 'Basic realm="TheWayPropIndia Admin"'},
-            )
-        return f(*args, **kwargs)
-
-    return decorated
-
-
-# =============================================================================
-# FRONTEND & SEO ROUTES
-# =============================================================================
-@app.before_request
-def enforce_canonical_domain():
-    """Redirects www.thewaypropindia.com to canonical https://thewaypropindia.com (301)."""
-    host = request.host.lower()
-    if host.startswith("www.thewaypropindia.com"):
-        target = request.url.replace("www.thewaypropindia.com", "thewaypropindia.com", 1)
-        return redirect(target, code=301)
-
-
-@app.route("/")
-def serve_home():
-    return send_from_directory(BASE_DIR, "index.html")
-
-
-@app.route("/projects/<path:subpath>")
-@app.route("/builders/<path:subpath>")
-def redirect_legacy_pages(subpath):
-    """301 redirects legacy static project/builder URLs so Google Search Console clears 404s."""
-    file_path = os.path.join(BASE_DIR, request.path.lstrip("/"))
-    if os.path.isfile(file_path):
-        return send_from_directory(BASE_DIR, request.path.lstrip("/"))
-    slug_query = subpath.replace(".html", "").replace("-", " ").strip()
-    return redirect(f"https://thewaypropindia.com/?q={slug_query}", code=301)
-
-
-@app.route("/sitemap.xml")
-def serve_sitemap():
-    return send_from_directory(BASE_DIR, "sitemap.xml")
-
-
 @app.route("/robots.txt")
 def serve_robots():
-    return send_from_directory(BASE_DIR, "robots.txt")
+    if os.path.exists(os.path.join(BASE_DIR, "robots.txt")):
+        return send_from_directory(BASE_DIR, "robots.txt")
+    return Response("User-agent: *\nAllow: /\nSitemap: https://thewaypropindia.com/sitemap.xml\n", mimetype="text/plain")
 
 
 @app.errorhandler(404)
@@ -495,7 +468,6 @@ def post_property():
     if not title or not name or not phone:
         return jsonify({"ok": False, "error": "Title, name, and phone are required."}), 400
 
-    # Parse numeric lakhs from strings like "1.45 Cr" or "85 L"
     num_match = "".join(ch for ch in price_str if ch.isdigit() or ch == ".")
     try:
         numeric_val = float(num_match) if num_match else 95.0
@@ -666,7 +638,7 @@ def admin_dashboard():
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-5 overflow-x-auto">
-          <h2 class="text-base font-black mb-3">📩 Recent Buyer Enquiries</h2>
+          <h2 class="text-base font-black mb-3">Recent Buyer Enquiries & Price-Drop Alerts</h2>
           <table class="w-full text-left text-xs border-collapse">
             <thead>
               <tr class="border-b border-slate-200 text-slate-500 uppercase text-[10px]">
@@ -692,7 +664,7 @@ def admin_dashboard():
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-5 overflow-x-auto">
-          <h2 class="text-base font-black mb-3">🏠 Live Posted Properties</h2>
+          <h2 class="text-base font-black mb-3">Live Posted Properties</h2>
           <table class="w-full text-left text-xs border-collapse">
             <thead>
               <tr class="border-b border-slate-200 text-slate-500 uppercase text-[10px]">
