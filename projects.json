@@ -1,5 +1,5 @@
 {
-  "updatedAt": "Dec 4, 2026",
+  "updatedAt": "Dec 5, 2026",
   "projects": [
     {
       "id": "my-home-apas",
@@ -6269,17 +6269,17 @@
         "4"
       ],
       "bhkLabel": "3 & 4 BHK",
-      "areaLabel": "2,000 - 2,730 sq.ft",
-      "defaultSqft": 2000,
+      "areaLabel": "1,981 - 2,773 sq.ft",
+      "defaultSqft": 1981,
       "rateSqft": 15000,
-      "minCr": 3.01,
+      "minCr": 2.8,
       "maxCr": 4.05,
       "photo": "https://purvahorizon.co/wp-content/uploads/2026/04/Purva-Horizon-Main-Elevation-Image-1024x474.webp",
       "photos": [
         "https://purvahorizon.co/wp-content/uploads/2026/04/Purva-Horizon-Main-Elevation-Image-1024x474.webp",
         "https://www.purvashorizon.com/images/puravankara-limited/purva-horizon-photos_hero.webp"
       ],
-      "note": "K-RERA registered Nov 25, 2026; Puravankara announced official launch on Dec 5, 2026 (formerly Purva Codename Hennur). 192 low-density homes across 2.98 acres in 1 tower (2 wings, 3B+G+24 floors), ~1 km from Hennur ORR junction.",
+      "note": "Formally launched Dec 5, 2026 (K-RERA PRM/KA/RERA/1251/309/PR/251126/009131; ₹650 Cr GDV); 192 low-density 3 & 4 BHK homes across 3 acres (82% open spaces) in 1 tower (2 wings, 3B+G+24 floors) on Hennur Main Road.",
       "clubhouse": {
         "size": "~20,000 sq.ft Clubhouse",
         "details": "Multi-level clubhouse with gymnasium, swimming pool, indoor games, multipurpose hall, and ~80% open landscaped greens."
@@ -7546,9 +7546,150 @@
         "24/7 Security"
       ],
       "sourceUrl": "https://www.nobroker.in/signature-global-sarvam-sector-37d_gurgaon-prjt-8aa9c1229ac41fbf019ac4678c481fbf"
+    },
+    {
+      "id": "sattva-amora-narsingi-hyderabad",
+      "city": "Hyderabad",
+      "name": "Sattva Amora",
+      "propertyType": "Villa",
+      "locality": "Manchirevula / Narsingi",
+      "zone": "West",
+      "builder": "Sattva Group",
+      "rera": "P02500010774",
+      "reraPortalUrl": "https://rerait.telangana.gov.in/",
+      "status": "New Launch",
+      "startDate": "Dec 2026",
+      "endDate": "Dec 2028",
+      "endYear": 2028,
+      "endSort": 202812,
+      "bhks": [
+        "4"
+      ],
+      "bhkLabel": "4 BHK Villa",
+      "areaLabel": "5,500 - 7,400 sq.ft",
+      "defaultSqft": 5500,
+      "rateSqft": 21000,
+      "minCr": 11.55,
+      "maxCr": 15.54,
+      "photo": "https://www.constructionweekonline.in/cloud/2026/12/04/edit9.jpg",
+      "photos": [
+        "https://www.constructionweekonline.in/cloud/2026/12/04/edit9.jpg",
+        "https://realtypromoo.com/images/projects/sattva-amora.webp"
+      ],
+      "note": "Launched Dec 4, 2026 (₹900 Cr GDV); gated enclave of 42 three-level luxury villas across 6.62 acres beside a 1,500-acre green zone in Manchirevula, Narsingi (IGBC pre-certified).",
+      "clubhouse": {
+        "size": "Signature Wellness Clubhouse",
+        "details": "Temperature-controlled indoor heated pool, spa with steam & sauna, gym, pickleball & tennis/basketball courts, BBQ & floating lounge, jogging trails, and pet park."
+      },
+      "amenities": [
+        "Signature Clubhouse",
+        "Indoor Heated Pool",
+        "Spa, Steam & Sauna",
+        "Pickleball & Tennis Courts",
+        "Jogging & Meditation Trails",
+        "Pet Park & Pavilion",
+        "24/7 AI-Enabled Security"
+      ],
+      "sourceUrl": "https://www.constructionweekonline.in/projects-tenders/sattva-to-launch-42-luxury-villas-in-hyderabads-narsingi"
+    },
+    {
+      "id": "dlf-the-westpark-phase-2-andheri-west",
+      "city": "Mumbai",
+      "name": "DLF The Westpark (Phase 2)",
+      "propertyType": "Apartment",
+      "locality": "Oshiwara, Andheri West",
+      "zone": "Western Suburbs",
+      "builder": "DLF Home Developers",
+      "rera": "PR1181012602591",
+      "reraPortalUrl": "https://maharera.maharashtra.gov.in/",
+      "status": "New Launch",
+      "startDate": "Dec 2026",
+      "endDate": "Jun 2034",
+      "endYear": 2034,
+      "endSort": 203406,
+      "bhks": [
+        "3",
+        "4"
+      ],
+      "bhkLabel": "3 & 4 BHK",
+      "areaLabel": "1,365 - 2,685 sq.ft (Carpet)",
+      "defaultSqft": 1365,
+      "rateSqft": 50549,
+      "minCr": 6.9,
+      "maxCr": 13.57,
+      "photo": "https://newprojects.99acres.com/projects/pegeen_builders_and_developers_pvt_ltd/the_westpark_phase_1/kqq7agw_1787511085_824963677_med.jpg",
+      "photos": [
+        "https://newprojects.99acres.com/projects/pegeen_builders_and_developers_pvt_ltd/the_westpark_phase_1/kqq7agw_1787511085_824963677_med.jpg",
+        "https://synergyinfracon.com/images/news/dlf-adds-137-luxury-homes-in-andheri-west-with-westpark-phase-2.webp"
+      ],
+      "note": "MahaRERA confirmed Dec 3, 2026; 137 luxury residences across Towers 6 (35 floors) & 7A (37 floors) with 2 homes per floor on ~5.2 acres within an 18-acre Oshiwara township.",
+      "clubhouse": {
+        "size": "Township Luxury Clubhouse & Amenity Deck",
+        "details": "Multi-zone clubhouse with swimming pool, equipped gymnasium, landscaped parks, children's play area, and dedicated resident parking."
+      },
+      "amenities": [
+        "Luxury Clubhouse",
+        "Swimming Pool",
+        "Gymnasium",
+        "Landscaped Parks",
+        "Children's Play Area",
+        "Dedicated Car Parking",
+        "24/7 Security"
+      ],
+      "sourceUrl": "https://synergyinfracon.com/news/dlf-adds-137-luxury-homes-in-andheri-west-with-westpark-phase-2"
     }
   ],
   "news": [
+    {
+      "id": "news-rbi-50bps-repo-hike-6pct-dec2026",
+      "date": "Dec 4, 2026",
+      "city": "National",
+      "category": "Finance & Rates",
+      "title": "RBI Delivers 50 bps Repo Rate Hike to 6.00%, Putting Home Loan EMIs in Focus",
+      "summary": "RBI MPC raised the policy repo rate by 50 bps to 6.00% (75 bps cumulative since October) and retained calibrated tightening after CPI inflation crossed 6%, lifting borrowing costs for homebuyers.",
+      "sourceName": "The Hindu",
+      "url": "https://www.thehindu.com/business/Economy/rbi-mpc-monetary-policy-updates-december-4-2026/article71775878.ece"
+    },
+    {
+      "id": "news-sattva-amora-narsingi-launch-dec2026",
+      "date": "Dec 4, 2026",
+      "city": "Hyderabad",
+      "category": "New Launches",
+      "title": "Sattva Group Launches 42 Luxury Villas 'Sattva Amora' (₹900 Cr GDV) in Narsingi",
+      "summary": "Sattva Group launched Sattva Amora across 6.62 acres in Manchirevula, Narsingi beside a 1,500-acre green zone, offering 42 three-level 4 BHK villas registered under TG-RERA P02500010774.",
+      "sourceName": "Construction Week India",
+      "url": "https://www.constructionweekonline.in/projects-tenders/sattva-to-launch-42-luxury-villas-in-hyderabads-narsingi"
+    },
+    {
+      "id": "news-purva-horizon-hennur-launch-dec2026",
+      "date": "Dec 5, 2026",
+      "city": "Bengaluru",
+      "category": "New Launches",
+      "title": "Puravankara Formally Launches Purva Horizon (₹650 Cr GDV) on Hennur Main Road",
+      "summary": "Puravankara unveiled Purva Horizon on Dec 5 in North Bengaluru with 192 3 & 4 BHK residences across 3 acres (82% open space), starting from ₹2.80 Cr.",
+      "sourceName": "Construction Week India",
+      "url": "https://www.constructionweekonline.in/projects-tenders/puravankara-to-unveil-luxe-residential-project-in-bengalurus-hennur"
+    },
+    {
+      "id": "news-dlf-westpark-ph2-maharera-dec2026",
+      "date": "Dec 5, 2026",
+      "city": "Mumbai",
+      "category": "New Launches",
+      "title": "DLF Westpark Phase 2 Confirmed on MahaRERA With 137 Homes in Andheri West",
+      "summary": "DLF's Westpark Phase 2 (PR1181012602591) adds 137 3 & 4 BHK luxury homes across Towers 6 & 7A in Oshiwara from ₹6.90 Cr, targeting Jun 2034 possession.",
+      "sourceName": "Synergy Infracon",
+      "url": "https://synergyinfracon.com/news/dlf-adds-137-luxury-homes-in-andheri-west-with-westpark-phase-2"
+    },
+    {
+      "id": "news-noida-buyers-rera-deadlines-dec2026",
+      "date": "Dec 5, 2026",
+      "city": "Delhi-NCR",
+      "category": "Policy & RERA",
+      "title": "Noida Flat Owners Urge Housing Ministry for Fixed RERA Complaint Deadlines",
+      "summary": "Noida & Greater Noida flat owner groups petitioned the Ministry of Housing and Urban Affairs for binding time limits on RERA complaint resolution and public developer delivery ratings.",
+      "sourceName": "RealtyPromoo",
+      "url": "https://realtypromoo.com/news/noida-flat-owners-want-firm-time-limits-on-rera-complaints"
+    },
     {
       "id": "news-thc-jubilee-hills-plot7a-dec2026",
       "date": "Dec 4, 2026",
