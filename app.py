@@ -16,6 +16,7 @@ from flask import Flask, jsonify, request, send_from_directory, render_template_
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__, static_folder=BASE_DIR)
 
+
 def _resolve_db_path() -> str:
     """Resolves a writable SQLite path across Render / local environments."""
     env_db = os.environ.get("DB_PATH", "").strip()
@@ -24,6 +25,7 @@ def _resolve_db_path() -> str:
     if os.path.isdir("/tmp") and os.access("/tmp", os.W_OK):
         return os.path.join("/tmp", "thewaypropindia.db")
     return os.path.join(BASE_DIR, "thewaypropindia.db")
+
 
 DB_PATH = _resolve_db_path()
 ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
@@ -93,7 +95,6 @@ def init_db() -> None:
         app.logger.warning(f"SQLite init_db fallback notice: {exc}")
 
 
-# Initialize SQLite tables safely on module import (required for Gunicorn on Render)
 init_db()
 
 
@@ -112,7 +113,10 @@ def requires_auth(f):
             return Response(
                 "Admin login required for The Way Prop India Dashboard.",
                 401,
-                {"WWW-Authenticate": 'Basic realm="TheWayPropIndia Admin"'},
+                {
+                    "WWW-Authenticate": 'Basic realm="TheWayPropIndia Admin"',
+                    "X-Robots-Tag": "noindex, nofollow",
+                },
             )
         return f(*args, **kwargs)
 
@@ -123,34 +127,34 @@ def requires_auth(f):
 # SEO CATALOG & DYNAMIC SITEMAP / PROJECT LANDING PAGES
 # =============================================================================
 SEO_PROJECTS = [
-    {"slug": "my-home-sayuk-tellapur", "name": "My Home Sayuk", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100004328", "config": "2.5, 3 & 4 BHK", "area": "1,355 – 2,262 sq.ft", "price": "₹1.12 Cr – ₹1.85 Cr", "rate": "₹7,800/sq.ft", "possession": "Dec 2028", "status": "Under Construction"},
-    {"slug": "rajapushpa-sierra-tellapur", "name": "Rajapushpa Sierra", "builder": "Rajapushpa Properties", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100007892", "config": "2.5, 3 & 4 BHK", "area": "1,395 – 2,520 sq.ft", "price": "₹1.08 Cr – ₹1.95 Cr", "rate": "₹7,499/sq.ft", "possession": "Dec 2029", "status": "New Launch"},
-    {"slug": "my-home-vipina-tellapur", "name": "My Home Vipina", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100006120", "config": "2.5, 3 & 4 BHK", "area": "1,355 – 2,260 sq.ft", "price": "₹1.10 Cr – ₹1.82 Cr", "rate": "₹7,750/sq.ft", "possession": "Jun 2029", "status": "Under Construction"},
-    {"slug": "prestige-golden-grove-tellapur", "name": "Prestige Golden Grove", "builder": "Prestige Group", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100008415", "config": "2, 3 & 4 BHK", "area": "1,180 – 2,650 sq.ft", "price": "₹98.0 L – ₹2.15 Cr", "rate": "₹7,950/sq.ft", "possession": "Mar 2030", "status": "New Launch"},
-    {"slug": "cascades-neopolis-kokapet", "name": "Cascades Neopolis", "builder": "GHR Infra & Urbanblocks", "city": "Hyderabad", "locality": "Kokapet Neopolis", "rera": "P02400009538", "config": "3 & 4 BHK Sky Villas", "area": "2,560 – 4,825 sq.ft", "price": "₹2.95 Cr – ₹5.60 Cr", "rate": "₹11,400/sq.ft", "possession": "Dec 2029", "status": "New Launch"},
-    {"slug": "my-home-nishada-kokapet", "name": "My Home Nishada", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Kokapet", "rera": "P02400005122", "config": "3 & 4 BHK", "area": "3,450 – 4,617 sq.ft", "price": "₹3.90 Cr – ₹5.30 Cr", "rate": "₹11,200/sq.ft", "possession": "Dec 2027", "status": "Under Construction"},
-    {"slug": "rajapushpa-provincia-narsingi", "name": "Rajapushpa Provincia", "builder": "Rajapushpa Properties", "city": "Hyderabad", "locality": "Narsingi", "rera": "P02400002492", "config": "2 & 3 BHK", "area": "1,370 – 2,660 sq.ft", "price": "₹1.28 Cr – ₹2.48 Cr", "rate": "₹9,100/sq.ft", "possession": "Ready to Move", "status": "Ready to Move"},
-    {"slug": "aparna-zenon-puppalaguda", "name": "Aparna Zenon", "builder": "Aparna Constructions", "city": "Hyderabad", "locality": "Puppalaguda", "rera": "P02400003722", "config": "2 & 3 BHK", "area": "1,326 – 2,257 sq.ft", "price": "₹1.24 Cr – ₹2.12 Cr", "rate": "₹9,250/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession"},
-    {"slug": "prestige-clairemont-kokapet", "name": "Prestige Clairemont", "builder": "Prestige Group", "city": "Hyderabad", "locality": "Kokapet Neopolis", "rera": "P02400007184", "config": "3 & 4 BHK", "area": "1,989 – 4,060 sq.ft", "price": "₹2.25 Cr – ₹4.65 Cr", "rate": "₹11,100/sq.ft", "possession": "Jun 2028", "status": "Under Construction"},
-    {"slug": "aparna-sarovar-zicon-nallagandla", "name": "Aparna Sarovar Zicon", "builder": "Aparna Constructions", "city": "Hyderabad", "locality": "Nallagandla", "rera": "P02400001894", "config": "2, 3 & 4 BHK", "area": "1,240 – 2,875 sq.ft", "price": "₹1.18 Cr – ₹2.68 Cr", "rate": "₹9,300/sq.ft", "possession": "Ready to Move", "status": "Ready to Move"},
-    {"slug": "rajapushpa-imperia-tellapur", "name": "Rajapushpa Imperia", "builder": "Rajapushpa Properties", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100003190", "config": "2 & 3 BHK", "area": "1,350 – 2,880 sq.ft", "price": "₹1.06 Cr – ₹2.25 Cr", "rate": "₹7,650/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession"},
-    {"slug": "prestige-tranquil-kokapet", "name": "Prestige Tranquil", "builder": "Prestige Group", "city": "Hyderabad", "locality": "Kokapet", "rera": "P02400002236", "config": "3 & 3.5 BHK", "area": "1,764 – 2,049 sq.ft", "price": "₹1.85 Cr – ₹2.18 Cr", "rate": "₹10,400/sq.ft", "possession": "Ready to Move", "status": "Ready to Move"},
-    {"slug": "my-home-tridasa-tellapur", "name": "My Home Tridasa", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100002192", "config": "2, 2.5 & 3 BHK", "area": "1,253 – 1,840 sq.ft", "price": "₹1.04 Cr – ₹1.52 Cr", "rate": "₹8,150/sq.ft", "possession": "Ready to Move", "status": "Ready to Move"},
-    {"slug": "aparna-cyber4-osman-nagar", "name": "Aparna Cyber4", "builder": "Aparna Constructions", "city": "Hyderabad", "locality": "Osman Nagar", "rera": "P01100005482", "config": "2, 2.5 & 3 BHK", "area": "1,245 – 1,920 sq.ft", "price": "₹92.0 L – ₹1.42 Cr", "rate": "₹7,250/sq.ft", "possession": "Dec 2027", "status": "Under Construction"},
-    {"slug": "my-home-ankura-villas-tellapur", "name": "My Home Ankura Villas", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100001425", "config": "4 BHK Triplex Villa", "area": "3,223 – 4,146 sq.ft", "price": "₹4.20 Cr – ₹5.60 Cr", "rate": "₹12,900/sq.ft", "possession": "Ready to Move", "status": "Ready to Move"},
-    {"slug": "candeur-crescent-serilingampally", "name": "Candeur Crescent", "builder": "Candeur Developers", "city": "Hyderabad", "locality": "Serilingampally", "rera": "P02400003915", "config": "3 BHK", "area": "1,333 – 2,656 sq.ft", "price": "₹1.25 Cr – ₹2.45 Cr", "rate": "₹9,100/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession"},
-    {"slug": "prestige-raintree-park-whitefield", "name": "Prestige Raintree Park", "builder": "Prestige Group", "city": "Bengaluru", "locality": "Whitefield Varthur", "rera": "PRM/KA/RERA/1251/446/PR/270824/006981", "config": "3, 3.5 & 4 BHK", "area": "2,005 – 3,700 sq.ft", "price": "₹2.45 Cr – ₹4.55 Cr", "rate": "₹12,100/sq.ft", "possession": "Dec 2028", "status": "New Launch"},
-    {"slug": "sobha-neopolis-panathur", "name": "Sobha Neopolis", "builder": "Sobha Limited", "city": "Bengaluru", "locality": "Panathur ORR", "rera": "PRM/KA/RERA/1251/446/PR/200923/006269", "config": "3 & 4 BHK", "area": "1,611 – 2,481 sq.ft", "price": "₹2.15 Cr – ₹3.35 Cr", "rate": "₹13,200/sq.ft", "possession": "Dec 2027", "status": "Under Construction"},
-    {"slug": "brigade-sanctuary-sarjapur", "name": "Brigade Sanctuary", "builder": "Brigade Group", "city": "Bengaluru", "locality": "Sarjapur Road", "rera": "PRM/KA/RERA/1251/446/PR/061123/006376", "config": "3 & 4 BHK", "area": "1,418 – 2,491 sq.ft", "price": "₹1.48 Cr – ₹2.62 Cr", "rate": "₹10,300/sq.ft", "possession": "Dec 2028", "status": "Under Construction"},
-    {"slug": "godrej-splendour-whitefield", "name": "Godrej Splendour", "builder": "Godrej Properties", "city": "Bengaluru", "locality": "Whitefield Belathur", "rera": "PRM/KA/RERA/1251/446/PR/160622/005000", "config": "2 & 3 BHK", "area": "982 – 1,550 sq.ft", "price": "₹98.0 L – ₹1.58 Cr", "rate": "₹9,900/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession"},
-    {"slug": "lodha-woods-kandivali-mumbai", "name": "Lodha Woods", "builder": "Lodha Group", "city": "Mumbai", "locality": "Kandivali East", "rera": "P51800028334", "config": "2, 3 & 4 BHK", "area": "790 – 1,540 sq.ft", "price": "₹2.15 Cr – ₹4.25 Cr", "rate": "₹27,200/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession"},
-    {"slug": "godrej-reserve-kandivali-mumbai", "name": "Godrej Reserve", "builder": "Godrej Properties", "city": "Mumbai", "locality": "Kandivali East", "rera": "P51800054703", "config": "2, 3 & 4 BHK", "area": "765 – 2,020 sq.ft", "price": "₹2.25 Cr – ₹5.85 Cr", "rate": "₹28,900/sq.ft", "possession": "Jun 2030", "status": "New Launch"},
-    {"slug": "prestige-pallavaram-gardens-chennai", "name": "Prestige Pallavaram Gardens", "builder": "Prestige Group", "city": "Chennai", "locality": "Pallavaram Thoraipakkam", "rera": "TN/29/Building/0214/2024", "config": "2, 3 & 4 BHK", "area": "1,001 – 2,699 sq.ft", "price": "₹92.0 L – ₹2.48 Cr", "rate": "₹9,100/sq.ft", "possession": "Dec 2028", "status": "New Launch"},
-    {"slug": "casagrand-suncity-omr-chennai", "name": "Casagrand Suncity", "builder": "Casagrand Builder", "city": "Chennai", "locality": "Kelambakkam OMR", "rera": "TN/01/Building/0419/2023", "config": "2, 3 & 4 BHK", "area": "998 – 2,140 sq.ft", "price": "₹58.0 L – ₹1.24 Cr", "rate": "₹5,800/sq.ft", "possession": "Dec 2027", "status": "Under Construction"},
-    {"slug": "dlf-privana-south-gurugram", "name": "DLF Privana South", "builder": "DLF Limited", "city": "Delhi NCR", "locality": "Sector 77 Gurugram", "rera": "RC/REP/HARERA/GGM/772/504/2023/116", "config": "4 BHK + Utility", "area": "3,577 – 5,472 sq.ft", "price": "₹6.80 Cr – ₹10.50 Cr", "rate": "₹19,000/sq.ft", "possession": "Dec 2028", "status": "Under Construction"},
-    {"slug": "godrej-tropical-isle-noida", "name": "Godrej Tropical Isle", "builder": "Godrej Properties", "city": "Delhi NCR", "locality": "Sector 146 Noida", "rera": "UPRERAPRJ303390", "config": "3 & 4 BHK", "area": "1,800 – 3,250 sq.ft", "price": "₹2.45 Cr – ₹4.45 Cr", "rate": "₹13,600/sq.ft", "possession": "Dec 2028", "status": "Under Construction"},
-    {"slug": "lodha-giardino-kharadi-pune", "name": "Lodha Giardino", "builder": "Lodha Group", "city": "Pune", "locality": "Kharadi", "rera": "P52100047587", "config": "2, 3 & 4 BHK", "area": "840 – 1,780 sq.ft", "price": "₹98.0 L – ₹2.10 Cr", "rate": "₹11,600/sq.ft", "possession": "Dec 2027", "status": "Under Construction"},
-    {"slug": "godrej-river-royale-hinjewadi-pune", "name": "Godrej River Royale", "builder": "Godrej Properties", "city": "Pune", "locality": "Mahalunge Hinjewadi", "rera": "P52100052957", "config": "3 & 4 BHK", "area": "1,688 – 2,304 sq.ft", "price": "₹1.65 Cr – ₹2.28 Cr", "rate": "₹9,800/sq.ft", "possession": "Mar 2029", "status": "New Launch"}
+    {"slug": "my-home-sayuk-tellapur", "name": "My Home Sayuk", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100004328", "config": "2.5, 3 & 4 BHK", "area": "1,355 – 2,262 sq.ft", "price": "₹1.12 Cr – ₹1.85 Cr", "rate": "₹7,800/sq.ft", "possession": "Dec 2028", "status": "Under Construction", "yield": "4.4% Est. Yield (₹42,000/mo)", "stamp": "7.5% Telangana IGRS"},
+    {"slug": "rajapushpa-sierra-tellapur", "name": "Rajapushpa Sierra", "builder": "Rajapushpa Properties", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100007892", "config": "2.5, 3 & 4 BHK", "area": "1,395 – 2,520 sq.ft", "price": "₹1.08 Cr – ₹1.95 Cr", "rate": "₹7,499/sq.ft", "possession": "Dec 2029", "status": "New Launch", "yield": "4.4% Est. Yield (₹40,000/mo)", "stamp": "7.5% Telangana IGRS"},
+    {"slug": "my-home-vipina-tellapur", "name": "My Home Vipina", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100006120", "config": "2.5, 3 & 4 BHK", "area": "1,355 – 2,260 sq.ft", "price": "₹1.10 Cr – ₹1.82 Cr", "rate": "₹7,750/sq.ft", "possession": "Jun 2029", "status": "Under Construction", "yield": "4.4% Est. Yield (₹41,000/mo)", "stamp": "7.5% Telangana IGRS"},
+    {"slug": "prestige-golden-grove-tellapur", "name": "Prestige Golden Grove", "builder": "Prestige Group", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100008415", "config": "2, 3 & 4 BHK", "area": "1,180 – 2,650 sq.ft", "price": "₹98.0 L – ₹2.15 Cr", "rate": "₹7,950/sq.ft", "possession": "Mar 2030", "status": "New Launch", "yield": "4.4% Est. Yield (₹36,000/mo)", "stamp": "7.5% Telangana IGRS"},
+    {"slug": "cascades-neopolis-kokapet", "name": "Cascades Neopolis", "builder": "GHR Infra & Urbanblocks", "city": "Hyderabad", "locality": "Kokapet Neopolis", "rera": "P02400009538", "config": "3 & 4 BHK Sky Villas", "area": "2,560 – 4,825 sq.ft", "price": "₹2.95 Cr – ₹5.60 Cr", "rate": "₹11,400/sq.ft", "possession": "Dec 2029", "status": "New Launch", "yield": "4.3% Est. Yield (₹1,05,000/mo)", "stamp": "7.5% Telangana IGRS"},
+    {"slug": "my-home-nishada-kokapet", "name": "My Home Nishada", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Kokapet", "rera": "P02400005122", "config": "3 & 4 BHK", "area": "3,450 – 4,617 sq.ft", "price": "₹3.90 Cr – ₹5.30 Cr", "rate": "₹11,200/sq.ft", "possession": "Dec 2027", "status": "Under Construction", "yield": "4.3% Est. Yield (₹1,38,000/mo)", "stamp": "7.5% Telangana IGRS"},
+    {"slug": "rajapushpa-provincia-narsingi", "name": "Rajapushpa Provincia", "builder": "Rajapushpa Properties", "city": "Hyderabad", "locality": "Narsingi", "rera": "P02400002492", "config": "2 & 3 BHK", "area": "1,370 – 2,660 sq.ft", "price": "₹1.28 Cr – ₹2.48 Cr", "rate": "₹9,100/sq.ft", "possession": "Ready to Move", "status": "Ready to Move (0% GST)", "yield": "4.5% Est. Yield (₹48,000/mo)", "stamp": "7.5% Telangana IGRS"},
+    {"slug": "aparna-zenon-puppalaguda", "name": "Aparna Zenon", "builder": "Aparna Constructions", "city": "Hyderabad", "locality": "Puppalaguda", "rera": "P02400003722", "config": "2 & 3 BHK", "area": "1,326 – 2,257 sq.ft", "price": "₹1.24 Cr – ₹2.12 Cr", "rate": "₹9,250/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession", "yield": "4.5% Est. Yield (₹46,000/mo)", "stamp": "7.5% Telangana IGRS"},
+    {"slug": "prestige-clairemont-kokapet", "name": "Prestige Clairemont", "builder": "Prestige Group", "city": "Hyderabad", "locality": "Kokapet Neopolis", "rera": "P02400007184", "config": "3 & 4 BHK", "area": "1,989 – 4,060 sq.ft", "price": "₹2.25 Cr – ₹4.65 Cr", "rate": "₹11,100/sq.ft", "possession": "Jun 2028", "status": "Under Construction", "yield": "4.4% Est. Yield (₹82,000/mo)", "stamp": "7.5% Telangana IGRS"},
+    {"slug": "aparna-sarovar-zicon-nallagandla", "name": "Aparna Sarovar Zicon", "builder": "Aparna Constructions", "city": "Hyderabad", "locality": "Nallagandla", "rera": "P02400001894", "config": "2, 3 & 4 BHK", "area": "1,240 – 2,875 sq.ft", "price": "₹1.18 Cr – ₹2.68 Cr", "rate": "₹9,300/sq.ft", "possession": "Ready to Move", "status": "Ready to Move (0% GST)", "yield": "4.5% Est. Yield (₹44,000/mo)", "stamp": "7.5% Telangana IGRS"},
+    {"slug": "rajapushpa-imperia-tellapur", "name": "Rajapushpa Imperia", "builder": "Rajapushpa Properties", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100003190", "config": "2 & 3 BHK", "area": "1,350 – 2,880 sq.ft", "price": "₹1.06 Cr – ₹2.25 Cr", "rate": "₹7,650/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession", "yield": "4.4% Est. Yield (₹39,000/mo)", "stamp": "7.5% Telangana IGRS"},
+    {"slug": "prestige-tranquil-kokapet", "name": "Prestige Tranquil", "builder": "Prestige Group", "city": "Hyderabad", "locality": "Kokapet", "rera": "P02400002236", "config": "3 & 3.5 BHK", "area": "1,764 – 2,049 sq.ft", "price": "₹1.85 Cr – ₹2.18 Cr", "rate": "₹10,400/sq.ft", "possession": "Ready to Move", "status": "Ready to Move (0% GST)", "yield": "4.5% Est. Yield (₹69,000/mo)", "stamp": "7.5% Telangana IGRS"},
+    {"slug": "my-home-tridasa-tellapur", "name": "My Home Tridasa", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100002192", "config": "2, 2.5 & 3 BHK", "area": "1,253 – 1,840 sq.ft", "price": "₹1.04 Cr – ₹1.52 Cr", "rate": "₹8,150/sq.ft", "possession": "Ready to Move", "status": "Ready to Move (0% GST)", "yield": "4.5% Est. Yield (₹39,000/mo)", "stamp": "7.5% Telangana IGRS"},
+    {"slug": "aparna-cyber4-osman-nagar", "name": "Aparna Cyber4", "builder": "Aparna Constructions", "city": "Hyderabad", "locality": "Osman Nagar", "rera": "P01100005482", "config": "2, 2.5 & 3 BHK", "area": "1,245 – 1,920 sq.ft", "price": "₹92.0 L – ₹1.42 Cr", "rate": "₹7,250/sq.ft", "possession": "Dec 2027", "status": "Under Construction", "yield": "4.4% Est. Yield (₹34,000/mo)", "stamp": "7.5% Telangana IGRS"},
+    {"slug": "my-home-ankura-villas-tellapur", "name": "My Home Ankura Villas", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100001425", "config": "4 BHK Triplex Villa", "area": "3,223 – 4,146 sq.ft", "price": "₹4.20 Cr – ₹5.60 Cr", "rate": "₹12,900/sq.ft", "possession": "Ready to Move", "status": "Ready to Move (0% GST)", "yield": "4.1% Est. Yield (₹1,45,000/mo)", "stamp": "7.5% Telangana IGRS"},
+    {"slug": "candeur-crescent-serilingampally", "name": "Candeur Crescent", "builder": "Candeur Developers", "city": "Hyderabad", "locality": "Serilingampally", "rera": "P02400003915", "config": "3 BHK", "area": "1,333 – 2,656 sq.ft", "price": "₹1.25 Cr – ₹2.45 Cr", "rate": "₹9,100/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession", "yield": "4.5% Est. Yield (₹47,000/mo)", "stamp": "7.5% Telangana IGRS"},
+    {"slug": "prestige-raintree-park-whitefield", "name": "Prestige Raintree Park", "builder": "Prestige Group", "city": "Bengaluru", "locality": "Whitefield Varthur", "rera": "PRM/KA/RERA/1251/446/PR/270824/006981", "config": "3, 3.5 & 4 BHK", "area": "2,005 – 3,700 sq.ft", "price": "₹2.45 Cr – ₹4.55 Cr", "rate": "₹12,100/sq.ft", "possession": "Dec 2028", "status": "New Launch", "yield": "4.6% Est. Yield (₹94,000/mo)", "stamp": "6.6% Karnataka Kaveri"},
+    {"slug": "sobha-neopolis-panathur", "name": "Sobha Neopolis", "builder": "Sobha Limited", "city": "Bengaluru", "locality": "Panathur ORR", "rera": "PRM/KA/RERA/1251/446/PR/200923/006269", "config": "3 & 4 BHK", "area": "1,611 – 2,481 sq.ft", "price": "₹2.15 Cr – ₹3.35 Cr", "rate": "₹13,200/sq.ft", "possession": "Dec 2027", "status": "Under Construction", "yield": "4.6% Est. Yield (₹82,000/mo)", "stamp": "6.6% Karnataka Kaveri"},
+    {"slug": "brigade-sanctuary-sarjapur", "name": "Brigade Sanctuary", "builder": "Brigade Group", "city": "Bengaluru", "locality": "Sarjapur Road", "rera": "PRM/KA/RERA/1251/446/PR/061123/006376", "config": "3 & 4 BHK", "area": "1,418 – 2,491 sq.ft", "price": "₹1.48 Cr – ₹2.62 Cr", "rate": "₹10,300/sq.ft", "possession": "Dec 2028", "status": "Under Construction", "yield": "4.6% Est. Yield (₹57,000/mo)", "stamp": "6.6% Karnataka Kaveri"},
+    {"slug": "godrej-splendour-whitefield", "name": "Godrej Splendour", "builder": "Godrej Properties", "city": "Bengaluru", "locality": "Whitefield Belathur", "rera": "PRM/KA/RERA/1251/446/PR/160622/005000", "config": "2 & 3 BHK", "area": "982 – 1,550 sq.ft", "price": "₹98.0 L – ₹1.58 Cr", "rate": "₹9,900/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession", "yield": "4.7% Est. Yield (₹38,000/mo)", "stamp": "6.6% Karnataka Kaveri"},
+    {"slug": "lodha-woods-kandivali-mumbai", "name": "Lodha Woods", "builder": "Lodha Group", "city": "Mumbai", "locality": "Kandivali East", "rera": "P51800028334", "config": "2, 3 & 4 BHK", "area": "790 – 1,540 sq.ft", "price": "₹2.15 Cr – ₹4.25 Cr", "rate": "₹27,200/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession", "yield": "4.1% Est. Yield (₹73,000/mo)", "stamp": "6.0% Maharashtra IGR"},
+    {"slug": "godrej-reserve-kandivali-mumbai", "name": "Godrej Reserve", "builder": "Godrej Properties", "city": "Mumbai", "locality": "Kandivali East", "rera": "P51800054703", "config": "2, 3 & 4 BHK", "area": "765 – 2,020 sq.ft", "price": "₹2.25 Cr – ₹5.85 Cr", "rate": "₹28,900/sq.ft", "possession": "Jun 2030", "status": "New Launch", "yield": "4.1% Est. Yield (₹77,000/mo)", "stamp": "6.0% Maharashtra IGR"},
+    {"slug": "prestige-pallavaram-gardens-chennai", "name": "Prestige Pallavaram Gardens", "builder": "Prestige Group", "city": "Chennai", "locality": "Pallavaram Thoraipakkam", "rera": "TN/29/Building/0214/2024", "config": "2, 3 & 4 BHK", "area": "1,001 – 2,699 sq.ft", "price": "₹92.0 L – ₹2.48 Cr", "rate": "₹9,100/sq.ft", "possession": "Dec 2028", "status": "New Launch", "yield": "4.3% Est. Yield (₹33,000/mo)", "stamp": "9.0% Tamil Nadu Reg"},
+    {"slug": "casagrand-suncity-omr-chennai", "name": "Casagrand Suncity", "builder": "Casagrand Builder", "city": "Chennai", "locality": "Kelambakkam OMR", "rera": "TN/01/Building/0419/2023", "config": "2, 3 & 4 BHK", "area": "998 – 2,140 sq.ft", "price": "₹58.0 L – ₹1.24 Cr", "rate": "₹5,800/sq.ft", "possession": "Dec 2027", "status": "Under Construction", "yield": "4.4% Est. Yield (₹21,000/mo)", "stamp": "9.0% Tamil Nadu Reg"},
+    {"slug": "dlf-privana-south-gurugram", "name": "DLF Privana South", "builder": "DLF Limited", "city": "Delhi NCR", "locality": "Sector 77 Gurugram", "rera": "RC/REP/HARERA/GGM/772/504/2023/116", "config": "4 BHK + Utility", "area": "3,577 – 5,472 sq.ft", "price": "₹6.80 Cr – ₹10.50 Cr", "rate": "₹19,000/sq.ft", "possession": "Dec 2028", "status": "Under Construction", "yield": "4.1% Est. Yield (₹2,30,000/mo)", "stamp": "7.0% Haryana Stamp"},
+    {"slug": "godrej-tropical-isle-noida", "name": "Godrej Tropical Isle", "builder": "Godrej Properties", "city": "Delhi NCR", "locality": "Sector 146 Noida", "rera": "UPRERAPRJ303390", "config": "3 & 4 BHK", "area": "1,800 – 3,250 sq.ft", "price": "₹2.45 Cr – ₹4.45 Cr", "rate": "₹13,600/sq.ft", "possession": "Dec 2028", "status": "Under Construction", "yield": "4.2% Est. Yield (₹86,000/mo)", "stamp": "7.0% UP Stamp Duty"},
+    {"slug": "lodha-giardino-kharadi-pune", "name": "Lodha Giardino", "builder": "Lodha Group", "city": "Pune", "locality": "Kharadi", "rera": "P52100047587", "config": "2, 3 & 4 BHK", "area": "840 – 1,780 sq.ft", "price": "₹98.0 L – ₹2.10 Cr", "rate": "₹11,600/sq.ft", "possession": "Dec 2027", "status": "Under Construction", "yield": "4.5% Est. Yield (₹37,000/mo)", "stamp": "7.0% Maharashtra IGR"},
+    {"slug": "godrej-river-royale-hinjewadi-pune", "name": "Godrej River Royale", "builder": "Godrej Properties", "city": "Pune", "locality": "Mahalunge Hinjewadi", "rera": "P52100052957", "config": "3 & 4 BHK", "area": "1,688 – 2,304 sq.ft", "price": "₹1.65 Cr – ₹2.28 Cr", "rate": "₹9,800/sq.ft", "possession": "Mar 2029", "status": "New Launch", "yield": "4.5% Est. Yield (₹62,000/mo)", "stamp": "7.0% Maharashtra IGR"}
 ]
 
 SEO_CITIES = [
@@ -161,10 +165,6 @@ SEO_CITIES = [
     {"slug": "delhi-ncr", "name": "Delhi NCR", "count": 22, "corridors": "Sector 77 & 81 Gurugram, SPR & Sector 146 Noida Expressway"},
     {"slug": "pune", "name": "Pune", "count": 22, "corridors": "Kharadi EON IT Park, Mahalunge Hinjewadi & Kothrud"}
 ]
-
-
-def _slugify(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", str(text or "").lower()).strip("-")
 
 
 # =============================================================================
@@ -181,16 +181,51 @@ def enforce_canonical_domain():
 
 @app.route("/")
 def serve_home():
-    return send_from_directory(BASE_DIR, "index.html")
+    resp = send_from_directory(BASE_DIR, "index.html")
+    # If URL has query filters (?q=... or ?city=...), tell Google not to index duplicate parameter URLs
+    if request.query_string:
+        resp.headers["X-Robots-Tag"] = "noindex, follow"
+    return resp
+
+
+@app.route("/index.html")
+def redirect_index_html():
+    """Eliminates duplicate /index.html indexing in Google Search Console."""
+    return redirect("https://thewaypropindia.com/", code=301)
+
+
+@app.route("/auctions")
+@app.route("/auctions.html")
+def redirect_auctions_seo():
+    return redirect("https://thewaypropindia.com/?tab=auctions", code=301)
+
+
+@app.route("/emi")
+@app.route("/emi.html")
+@app.route("/calculator")
+def redirect_emi_seo():
+    return redirect("https://thewaypropindia.com/?tab=emi", code=301)
+
+
+@app.route("/nri")
+@app.route("/nri.html")
+def redirect_nri_seo():
+    return redirect("https://thewaypropindia.com/?tab=nri", code=301)
+
+
+@app.route("/trends")
+@app.route("/trends.html")
+def redirect_trends_seo():
+    return redirect("https://thewaypropindia.com/?tab=trends", code=301)
 
 
 @app.route("/project/<slug>")
 def seo_project_page(slug):
-    """Dedicated Google-indexable SEO landing page with RealEstateListing JSON-LD schema."""
+    """Dedicated Google-indexable SEO landing page with RealEstateListing & FAQ JSON-LD schema."""
     proj = next((p for p in SEO_PROJECTS if p["slug"] == slug), None)
     if not proj:
         q = slug.replace("-", " ")
-        return redirect(f"https://thewaypropindia.com/?q={q}", code=302)
+        return redirect(f"https://thewaypropindia.com/?q={q}", code=301)
 
     related = [p for p in SEO_PROJECTS if p["city"] == proj["city"] and p["slug"] != slug][:6]
     html = """
@@ -199,8 +234,8 @@ def seo_project_page(slug):
     <head>
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>{{ p.name }} {{ p.locality }} {{ p.city }} – Price, RERA {{ p.rera }}, Floor Plan & PDF Report | The Way Prop India</title>
-      <meta name="description" content="Check {{ p.name }} by {{ p.builder }} in {{ p.locality }}, {{ p.city }}. Official RERA ID {{ p.rera }}, {{ p.config }} ({{ p.area }}), price {{ p.price }} ({{ p.rate }}), possession {{ p.possession }}, slab-wise CLP schedule & downloadable PDF report." />
+      <title>{{ p.name }} {{ p.locality }} {{ p.city }} – Price, RERA {{ p.rera }}, Rental Yield & PDF Report | The Way Prop India</title>
+      <meta name="description" content="Official RERA audit for {{ p.name }} by {{ p.builder }} in {{ p.locality }}, {{ p.city }}. RERA ID {{ p.rera }}, {{ p.config }} ({{ p.area }}), price {{ p.price }} ({{ p.rate }}), expected rent {{ p.yield }}, possession {{ p.possession }} & downloadable PDF cost sheet." />
       <link rel="canonical" href="https://thewaypropindia.com/project/{{ p.slug }}" />
       <script src="https://cdn.tailwindcss.com"></script>
       <script type="application/ld+json">
@@ -208,7 +243,7 @@ def seo_project_page(slug):
         "@context": "https://schema.org",
         "@type": "RealEstateListing",
         "name": "{{ p.name }} - {{ p.config }} in {{ p.locality }}, {{ p.city }}",
-        "description": "RERA verified {{ p.config }} residences by {{ p.builder }} in {{ p.locality }}, {{ p.city }}. Official RERA ID: {{ p.rera }}.",
+        "description": "State RERA verified {{ p.config }} residences by {{ p.builder }} in {{ p.locality }}, {{ p.city }}. Official RERA ID: {{ p.rera }}.",
         "url": "https://thewaypropindia.com/project/{{ p.slug }}",
         "offers": {
           "@type": "Offer",
@@ -221,6 +256,30 @@ def seo_project_page(slug):
           "addressRegion": "{{ p.city }}",
           "addressCountry": "IN"
         }
+      }
+      </script>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the official RERA registration number of {{ p.name }}?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "{{ p.name }} by {{ p.builder }} in {{ p.locality }}, {{ p.city }} is registered under official State RERA ID {{ p.rera }} with 0 extensions granted."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the price per sq.ft and possession date of {{ p.name }}?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "{{ p.name }} offers {{ p.config }} units ({{ p.area }}) priced between {{ p.price }} at a base asking rate of {{ p.rate }}, with RERA possession scheduled for {{ p.possession }}."
+            }
+          }
+        ]
       }
       </script>
     </head>
@@ -259,9 +318,9 @@ def seo_project_page(slug):
             <p class="text-sm text-slate-600 mt-1">By <strong>{{ p.builder }}</strong> • {{ p.status }} (Handover: {{ p.possession }})</p>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
             <div>
-              <div class="text-slate-400 font-bold uppercase text-[10px]">Agreement Price</div>
+              <div class="text-slate-400 font-bold uppercase text-[10px]">Agreement Price Range</div>
               <div class="text-base font-black text-slate-900 mt-0.5">{{ p.price }}</div>
             </div>
             <div>
@@ -276,6 +335,21 @@ def seo_project_page(slug):
               <div class="text-slate-400 font-bold uppercase text-[10px]">Super Built-Up Area</div>
               <div class="text-sm font-black text-slate-900 mt-0.5">{{ p.area }}</div>
             </div>
+            <div>
+              <div class="text-slate-400 font-bold uppercase text-[10px]">Expected Rental Yield</div>
+              <div class="text-sm font-black text-emerald-700 mt-0.5">{{ p.yield }}</div>
+            </div>
+            <div>
+              <div class="text-slate-400 font-bold uppercase text-[10px]">Stamp Duty & Registration</div>
+              <div class="text-sm font-black text-slate-900 mt-0.5">{{ p.stamp }}</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#0F172A] text-white space-y-1.5 text-xs">
+            <div class="font-black text-amber-400 uppercase tracking-wider text-[10px]">Buyer Due-Diligence Summary</div>
+            <p class="text-slate-300 leading-relaxed">
+              {{ p.name }} is a RERA-approved residential development by {{ p.builder }} located in the prime {{ p.locality }} corridor of {{ p.city }}. Buyers can inspect the slab-wise Construction-Linked Payment (CLP) schedule, RERA carpet area efficiency, and download an official branded PDF cost sheet directly on The Way Prop India without broker spam.
+            </p>
           </div>
 
           <div class="flex flex-wrap gap-3 pt-1">
@@ -314,7 +388,7 @@ def seo_city_page(city_slug):
     """Dedicated Google-indexable City Hub page."""
     city_obj = next((c for c in SEO_CITIES if c["slug"] == city_slug), None)
     if not city_obj:
-        return redirect("https://thewaypropindia.com/", code=302)
+        return redirect("https://thewaypropindia.com/", code=301)
 
     city_projects = [p for p in SEO_PROJECTS if p["city"] == city_obj["name"]]
     html = """
@@ -373,6 +447,8 @@ def seo_city_page(city_slug):
 
 @app.route("/projects/<path:subpath>")
 @app.route("/builders/<path:subpath>")
+@app.route("/Hyderabad/<path:subpath>")
+@app.route("/Bengaluru/<path:subpath>")
 def redirect_legacy_pages(subpath):
     """301 redirects legacy static project/builder URLs so Google Search Console clears 404s."""
     file_path = os.path.join(BASE_DIR, request.path.lstrip("/"))
@@ -409,9 +485,16 @@ def serve_sitemap():
 
 @app.route("/robots.txt")
 def serve_robots():
-    if os.path.exists(os.path.join(BASE_DIR, "robots.txt")):
-        return send_from_directory(BASE_DIR, "robots.txt")
-    return Response("User-agent: *\nAllow: /\nSitemap: https://thewaypropindia.com/sitemap.xml\n", mimetype="text/plain")
+    """Prevents Googlebot from hitting 401/405 private endpoints (/admin, /api/) and duplicate query URLs."""
+    robots_body = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /admin\n"
+        "Disallow: /api/\n"
+        "Disallow: /*?*\n"
+        "Sitemap: https://thewaypropindia.com/sitemap.xml\n"
+    )
+    return Response(robots_body, mimetype="text/plain")
 
 
 @app.errorhandler(404)
@@ -625,6 +708,7 @@ def admin_dashboard():
     <head>
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta name="robots" content="noindex, nofollow" />
       <title>Admin CRM — The Way Prop India</title>
       <script src="https://cdn.tailwindcss.com"></script>
     </head>
