@@ -2,8 +2,8 @@
 The Way Prop India — Live Python (Flask + SQLite) Real Estate Backend
 --------------------------------------------------------------------
 Powers https://thewaypropindia.com with a real database, live user property
-listings, RERA project search APIs, Google-indexable SEO pages, lead capture,
-and an Admin Dashboard (/admin).
+listings, RERA project search APIs, 400+ Google-indexable SEO pages & sitemap,
+lead capture, and an Admin Dashboard (/admin).
 """
 
 import os
@@ -30,6 +30,10 @@ def _resolve_db_path() -> str:
 DB_PATH = _resolve_db_path()
 ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
 ADMIN_PASS = os.environ.get("ADMIN_PASS", "TheWayProp@2026")
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", str(text or "").lower()).strip("-")
 
 
 # =============================================================================
@@ -124,51 +128,336 @@ def requires_auth(f):
 
 
 # =============================================================================
-# SEO CATALOG & DYNAMIC SITEMAP / PROJECT LANDING PAGES
+# COMPREHENSIVE 193+ RERA PROJECTS & 60+ CORRIDORS SEO CATALOG (420+ URLs)
 # =============================================================================
-SEO_PROJECTS = [
-    {"slug": "my-home-sayuk-tellapur", "name": "My Home Sayuk", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100004328", "config": "2.5, 3 & 4 BHK", "area": "1,355 – 2,262 sq.ft", "price": "₹1.12 Cr – ₹1.85 Cr", "rate": "₹7,800/sq.ft", "possession": "Dec 2028", "status": "Under Construction", "yield": "4.4% Est. Yield (₹42,000/mo)", "stamp": "7.5% Telangana IGRS"},
-    {"slug": "rajapushpa-sierra-tellapur", "name": "Rajapushpa Sierra", "builder": "Rajapushpa Properties", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100007892", "config": "2.5, 3 & 4 BHK", "area": "1,395 – 2,520 sq.ft", "price": "₹1.08 Cr – ₹1.95 Cr", "rate": "₹7,499/sq.ft", "possession": "Dec 2029", "status": "New Launch", "yield": "4.4% Est. Yield (₹40,000/mo)", "stamp": "7.5% Telangana IGRS"},
-    {"slug": "my-home-vipina-tellapur", "name": "My Home Vipina", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100006120", "config": "2.5, 3 & 4 BHK", "area": "1,355 – 2,260 sq.ft", "price": "₹1.10 Cr – ₹1.82 Cr", "rate": "₹7,750/sq.ft", "possession": "Jun 2029", "status": "Under Construction", "yield": "4.4% Est. Yield (₹41,000/mo)", "stamp": "7.5% Telangana IGRS"},
-    {"slug": "prestige-golden-grove-tellapur", "name": "Prestige Golden Grove", "builder": "Prestige Group", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100008415", "config": "2, 3 & 4 BHK", "area": "1,180 – 2,650 sq.ft", "price": "₹98.0 L – ₹2.15 Cr", "rate": "₹7,950/sq.ft", "possession": "Mar 2030", "status": "New Launch", "yield": "4.4% Est. Yield (₹36,000/mo)", "stamp": "7.5% Telangana IGRS"},
-    {"slug": "cascades-neopolis-kokapet", "name": "Cascades Neopolis", "builder": "GHR Infra & Urbanblocks", "city": "Hyderabad", "locality": "Kokapet Neopolis", "rera": "P02400009538", "config": "3 & 4 BHK Sky Villas", "area": "2,560 – 4,825 sq.ft", "price": "₹2.95 Cr – ₹5.60 Cr", "rate": "₹11,400/sq.ft", "possession": "Dec 2029", "status": "New Launch", "yield": "4.3% Est. Yield (₹1,05,000/mo)", "stamp": "7.5% Telangana IGRS"},
-    {"slug": "my-home-nishada-kokapet", "name": "My Home Nishada", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Kokapet", "rera": "P02400005122", "config": "3 & 4 BHK", "area": "3,450 – 4,617 sq.ft", "price": "₹3.90 Cr – ₹5.30 Cr", "rate": "₹11,200/sq.ft", "possession": "Dec 2027", "status": "Under Construction", "yield": "4.3% Est. Yield (₹1,38,000/mo)", "stamp": "7.5% Telangana IGRS"},
-    {"slug": "rajapushpa-provincia-narsingi", "name": "Rajapushpa Provincia", "builder": "Rajapushpa Properties", "city": "Hyderabad", "locality": "Narsingi", "rera": "P02400002492", "config": "2 & 3 BHK", "area": "1,370 – 2,660 sq.ft", "price": "₹1.28 Cr – ₹2.48 Cr", "rate": "₹9,100/sq.ft", "possession": "Ready to Move", "status": "Ready to Move (0% GST)", "yield": "4.5% Est. Yield (₹48,000/mo)", "stamp": "7.5% Telangana IGRS"},
-    {"slug": "aparna-zenon-puppalaguda", "name": "Aparna Zenon", "builder": "Aparna Constructions", "city": "Hyderabad", "locality": "Puppalaguda", "rera": "P02400003722", "config": "2 & 3 BHK", "area": "1,326 – 2,257 sq.ft", "price": "₹1.24 Cr – ₹2.12 Cr", "rate": "₹9,250/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession", "yield": "4.5% Est. Yield (₹46,000/mo)", "stamp": "7.5% Telangana IGRS"},
-    {"slug": "prestige-clairemont-kokapet", "name": "Prestige Clairemont", "builder": "Prestige Group", "city": "Hyderabad", "locality": "Kokapet Neopolis", "rera": "P02400007184", "config": "3 & 4 BHK", "area": "1,989 – 4,060 sq.ft", "price": "₹2.25 Cr – ₹4.65 Cr", "rate": "₹11,100/sq.ft", "possession": "Jun 2028", "status": "Under Construction", "yield": "4.4% Est. Yield (₹82,000/mo)", "stamp": "7.5% Telangana IGRS"},
-    {"slug": "aparna-sarovar-zicon-nallagandla", "name": "Aparna Sarovar Zicon", "builder": "Aparna Constructions", "city": "Hyderabad", "locality": "Nallagandla", "rera": "P02400001894", "config": "2, 3 & 4 BHK", "area": "1,240 – 2,875 sq.ft", "price": "₹1.18 Cr – ₹2.68 Cr", "rate": "₹9,300/sq.ft", "possession": "Ready to Move", "status": "Ready to Move (0% GST)", "yield": "4.5% Est. Yield (₹44,000/mo)", "stamp": "7.5% Telangana IGRS"},
-    {"slug": "rajapushpa-imperia-tellapur", "name": "Rajapushpa Imperia", "builder": "Rajapushpa Properties", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100003190", "config": "2 & 3 BHK", "area": "1,350 – 2,880 sq.ft", "price": "₹1.06 Cr – ₹2.25 Cr", "rate": "₹7,650/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession", "yield": "4.4% Est. Yield (₹39,000/mo)", "stamp": "7.5% Telangana IGRS"},
-    {"slug": "prestige-tranquil-kokapet", "name": "Prestige Tranquil", "builder": "Prestige Group", "city": "Hyderabad", "locality": "Kokapet", "rera": "P02400002236", "config": "3 & 3.5 BHK", "area": "1,764 – 2,049 sq.ft", "price": "₹1.85 Cr – ₹2.18 Cr", "rate": "₹10,400/sq.ft", "possession": "Ready to Move", "status": "Ready to Move (0% GST)", "yield": "4.5% Est. Yield (₹69,000/mo)", "stamp": "7.5% Telangana IGRS"},
-    {"slug": "my-home-tridasa-tellapur", "name": "My Home Tridasa", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100002192", "config": "2, 2.5 & 3 BHK", "area": "1,253 – 1,840 sq.ft", "price": "₹1.04 Cr – ₹1.52 Cr", "rate": "₹8,150/sq.ft", "possession": "Ready to Move", "status": "Ready to Move (0% GST)", "yield": "4.5% Est. Yield (₹39,000/mo)", "stamp": "7.5% Telangana IGRS"},
-    {"slug": "aparna-cyber4-osman-nagar", "name": "Aparna Cyber4", "builder": "Aparna Constructions", "city": "Hyderabad", "locality": "Osman Nagar", "rera": "P01100005482", "config": "2, 2.5 & 3 BHK", "area": "1,245 – 1,920 sq.ft", "price": "₹92.0 L – ₹1.42 Cr", "rate": "₹7,250/sq.ft", "possession": "Dec 2027", "status": "Under Construction", "yield": "4.4% Est. Yield (₹34,000/mo)", "stamp": "7.5% Telangana IGRS"},
-    {"slug": "my-home-ankura-villas-tellapur", "name": "My Home Ankura Villas", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera": "P01100001425", "config": "4 BHK Triplex Villa", "area": "3,223 – 4,146 sq.ft", "price": "₹4.20 Cr – ₹5.60 Cr", "rate": "₹12,900/sq.ft", "possession": "Ready to Move", "status": "Ready to Move (0% GST)", "yield": "4.1% Est. Yield (₹1,45,000/mo)", "stamp": "7.5% Telangana IGRS"},
-    {"slug": "candeur-crescent-serilingampally", "name": "Candeur Crescent", "builder": "Candeur Developers", "city": "Hyderabad", "locality": "Serilingampally", "rera": "P02400003915", "config": "3 BHK", "area": "1,333 – 2,656 sq.ft", "price": "₹1.25 Cr – ₹2.45 Cr", "rate": "₹9,100/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession", "yield": "4.5% Est. Yield (₹47,000/mo)", "stamp": "7.5% Telangana IGRS"},
-    {"slug": "prestige-raintree-park-whitefield", "name": "Prestige Raintree Park", "builder": "Prestige Group", "city": "Bengaluru", "locality": "Whitefield Varthur", "rera": "PRM/KA/RERA/1251/446/PR/270824/006981", "config": "3, 3.5 & 4 BHK", "area": "2,005 – 3,700 sq.ft", "price": "₹2.45 Cr – ₹4.55 Cr", "rate": "₹12,100/sq.ft", "possession": "Dec 2028", "status": "New Launch", "yield": "4.6% Est. Yield (₹94,000/mo)", "stamp": "6.6% Karnataka Kaveri"},
-    {"slug": "sobha-neopolis-panathur", "name": "Sobha Neopolis", "builder": "Sobha Limited", "city": "Bengaluru", "locality": "Panathur ORR", "rera": "PRM/KA/RERA/1251/446/PR/200923/006269", "config": "3 & 4 BHK", "area": "1,611 – 2,481 sq.ft", "price": "₹2.15 Cr – ₹3.35 Cr", "rate": "₹13,200/sq.ft", "possession": "Dec 2027", "status": "Under Construction", "yield": "4.6% Est. Yield (₹82,000/mo)", "stamp": "6.6% Karnataka Kaveri"},
-    {"slug": "brigade-sanctuary-sarjapur", "name": "Brigade Sanctuary", "builder": "Brigade Group", "city": "Bengaluru", "locality": "Sarjapur Road", "rera": "PRM/KA/RERA/1251/446/PR/061123/006376", "config": "3 & 4 BHK", "area": "1,418 – 2,491 sq.ft", "price": "₹1.48 Cr – ₹2.62 Cr", "rate": "₹10,300/sq.ft", "possession": "Dec 2028", "status": "Under Construction", "yield": "4.6% Est. Yield (₹57,000/mo)", "stamp": "6.6% Karnataka Kaveri"},
-    {"slug": "godrej-splendour-whitefield", "name": "Godrej Splendour", "builder": "Godrej Properties", "city": "Bengaluru", "locality": "Whitefield Belathur", "rera": "PRM/KA/RERA/1251/446/PR/160622/005000", "config": "2 & 3 BHK", "area": "982 – 1,550 sq.ft", "price": "₹98.0 L – ₹1.58 Cr", "rate": "₹9,900/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession", "yield": "4.7% Est. Yield (₹38,000/mo)", "stamp": "6.6% Karnataka Kaveri"},
-    {"slug": "lodha-woods-kandivali-mumbai", "name": "Lodha Woods", "builder": "Lodha Group", "city": "Mumbai", "locality": "Kandivali East", "rera": "P51800028334", "config": "2, 3 & 4 BHK", "area": "790 – 1,540 sq.ft", "price": "₹2.15 Cr – ₹4.25 Cr", "rate": "₹27,200/sq.ft", "possession": "Dec 2026", "status": "Nearing Possession", "yield": "4.1% Est. Yield (₹73,000/mo)", "stamp": "6.0% Maharashtra IGR"},
-    {"slug": "godrej-reserve-kandivali-mumbai", "name": "Godrej Reserve", "builder": "Godrej Properties", "city": "Mumbai", "locality": "Kandivali East", "rera": "P51800054703", "config": "2, 3 & 4 BHK", "area": "765 – 2,020 sq.ft", "price": "₹2.25 Cr – ₹5.85 Cr", "rate": "₹28,900/sq.ft", "possession": "Jun 2030", "status": "New Launch", "yield": "4.1% Est. Yield (₹77,000/mo)", "stamp": "6.0% Maharashtra IGR"},
-    {"slug": "prestige-pallavaram-gardens-chennai", "name": "Prestige Pallavaram Gardens", "builder": "Prestige Group", "city": "Chennai", "locality": "Pallavaram Thoraipakkam", "rera": "TN/29/Building/0214/2024", "config": "2, 3 & 4 BHK", "area": "1,001 – 2,699 sq.ft", "price": "₹92.0 L – ₹2.48 Cr", "rate": "₹9,100/sq.ft", "possession": "Dec 2028", "status": "New Launch", "yield": "4.3% Est. Yield (₹33,000/mo)", "stamp": "9.0% Tamil Nadu Reg"},
-    {"slug": "casagrand-suncity-omr-chennai", "name": "Casagrand Suncity", "builder": "Casagrand Builder", "city": "Chennai", "locality": "Kelambakkam OMR", "rera": "TN/01/Building/0419/2023", "config": "2, 3 & 4 BHK", "area": "998 – 2,140 sq.ft", "price": "₹58.0 L – ₹1.24 Cr", "rate": "₹5,800/sq.ft", "possession": "Dec 2027", "status": "Under Construction", "yield": "4.4% Est. Yield (₹21,000/mo)", "stamp": "9.0% Tamil Nadu Reg"},
-    {"slug": "dlf-privana-south-gurugram", "name": "DLF Privana South", "builder": "DLF Limited", "city": "Delhi NCR", "locality": "Sector 77 Gurugram", "rera": "RC/REP/HARERA/GGM/772/504/2023/116", "config": "4 BHK + Utility", "area": "3,577 – 5,472 sq.ft", "price": "₹6.80 Cr – ₹10.50 Cr", "rate": "₹19,000/sq.ft", "possession": "Dec 2028", "status": "Under Construction", "yield": "4.1% Est. Yield (₹2,30,000/mo)", "stamp": "7.0% Haryana Stamp"},
-    {"slug": "godrej-tropical-isle-noida", "name": "Godrej Tropical Isle", "builder": "Godrej Properties", "city": "Delhi NCR", "locality": "Sector 146 Noida", "rera": "UPRERAPRJ303390", "config": "3 & 4 BHK", "area": "1,800 – 3,250 sq.ft", "price": "₹2.45 Cr – ₹4.45 Cr", "rate": "₹13,600/sq.ft", "possession": "Dec 2028", "status": "Under Construction", "yield": "4.2% Est. Yield (₹86,000/mo)", "stamp": "7.0% UP Stamp Duty"},
-    {"slug": "lodha-giardino-kharadi-pune", "name": "Lodha Giardino", "builder": "Lodha Group", "city": "Pune", "locality": "Kharadi", "rera": "P52100047587", "config": "2, 3 & 4 BHK", "area": "840 – 1,780 sq.ft", "price": "₹98.0 L – ₹2.10 Cr", "rate": "₹11,600/sq.ft", "possession": "Dec 2027", "status": "Under Construction", "yield": "4.5% Est. Yield (₹37,000/mo)", "stamp": "7.0% Maharashtra IGR"},
-    {"slug": "godrej-river-royale-hinjewadi-pune", "name": "Godrej River Royale", "builder": "Godrej Properties", "city": "Pune", "locality": "Mahalunge Hinjewadi", "rera": "P52100052957", "config": "3 & 4 BHK", "area": "1,688 – 2,304 sq.ft", "price": "₹1.65 Cr – ₹2.28 Cr", "rate": "₹9,800/sq.ft", "possession": "Mar 2029", "status": "New Launch", "yield": "4.5% Est. Yield (₹62,000/mo)", "stamp": "7.0% Maharashtra IGR"}
-]
-
 SEO_CITIES = [
-    {"slug": "hyderabad", "name": "Hyderabad", "count": 84, "corridors": "Tellapur, Kokapet Neopolis, Narsingi, Nallagandla & Kollur"},
-    {"slug": "bengaluru", "name": "Bengaluru", "count": 37, "corridors": "Whitefield, Varthur, Panathur ORR, Sarjapur Road & Devanahalli"},
-    {"slug": "mumbai", "name": "Mumbai", "count": 6, "corridors": "Kandivali East, Western Suburbs & Upper Thane"},
-    {"slug": "chennai", "name": "Chennai", "count": 22, "corridors": "Pallavaram Radial Road, Kelambakkam OMR & Poonamallee"},
-    {"slug": "delhi-ncr", "name": "Delhi NCR", "count": 22, "corridors": "Sector 77 & 81 Gurugram, SPR & Sector 146 Noida Expressway"},
-    {"slug": "pune", "name": "Pune", "count": 22, "corridors": "Kharadi EON IT Park, Mahalunge Hinjewadi & Kothrud"}
+    {"slug": "hyderabad", "name": "Hyderabad", "count": 84, "corridors": "Tellapur, Kokapet Neopolis, Narsingi, Nallagandla, Kollur, Financial District, Puppalaguda, Mokila & Kompally"},
+    {"slug": "bengaluru", "name": "Bengaluru", "count": 37, "corridors": "Whitefield, Varthur, Panathur ORR, Sarjapur Road, Hebbal, Yelahanka & Devanahalli"},
+    {"slug": "mumbai", "name": "Mumbai", "count": 6, "corridors": "Kandivali East, Worli, Powai, Mulund, Thane & Navi Mumbai"},
+    {"slug": "chennai", "name": "Chennai", "count": 22, "corridors": "Pallavaram Radial Road, Kelambakkam OMR, Sholinganallur, Porur & Poonamallee"},
+    {"slug": "delhi-ncr", "name": "Delhi NCR", "count": 22, "corridors": "Sector 77 & 81 Gurugram, Dwarka Expressway, Golf Course Ext Rd & Sector 146 Noida"},
+    {"slug": "pune", "name": "Pune", "count": 22, "corridors": "Kharadi EON IT Park, Mahalunge Hinjewadi, Baner, Wakad & Kothrud"},
 ]
+
+SEO_CORRIDORS = [
+    # Hyderabad Corridors (24)
+    ("Tellapur", "Hyderabad", "₹6,900 – ₹8,400/sq.ft", "+15.8% YoY"),
+    ("Kokapet", "Hyderabad", "₹9,800 – ₹12,500/sq.ft", "+18.4% YoY"),
+    ("Neopolis Kokapet", "Hyderabad", "₹11,000 – ₹13,200/sq.ft", "+19.1% YoY"),
+    ("Narsingi", "Hyderabad", "₹8,600 – ₹10,800/sq.ft", "+15.2% YoY"),
+    ("Puppalaguda", "Hyderabad", "₹8,800 – ₹10,600/sq.ft", "+14.9% YoY"),
+    ("Nallagandla", "Hyderabad", "₹8,400 – ₹9,800/sq.ft", "+14.1% YoY"),
+    ("Financial District", "Hyderabad", "₹9,500 – ₹12,200/sq.ft", "+16.5% YoY"),
+    ("Gachibowli", "Hyderabad", "₹9,200 – ₹11,800/sq.ft", "+14.8% YoY"),
+    ("Kondapur", "Hyderabad", "₹8,500 – ₹10,400/sq.ft", "+13.6% YoY"),
+    ("Kollur ORR", "Hyderabad", "₹5,800 – ₹7,200/sq.ft", "+13.5% YoY"),
+    ("Osman Nagar", "Hyderabad", "₹6,800 – ₹7,900/sq.ft", "+14.4% YoY"),
+    ("Velimela", "Hyderabad", "₹5,600 – ₹6,900/sq.ft", "+13.2% YoY"),
+    ("Mokila", "Hyderabad", "₹5,400 – ₹7,800/sq.ft", "+12.8% YoY"),
+    ("Shankarpally", "Hyderabad", "₹4,800 – ₹6,400/sq.ft", "+12.1% YoY"),
+    ("Bachupally", "Hyderabad", "₹5,900 – ₹7,400/sq.ft", "+13.4% YoY"),
+    ("Miyapur", "Hyderabad", "₹6,400 – ₹8,100/sq.ft", "+12.9% YoY"),
+    ("Kukatpally", "Hyderabad", "₹7,600 – ₹9,800/sq.ft", "+12.5% YoY"),
+    ("Kompally", "Hyderabad", "₹5,600 – ₹7,100/sq.ft", "+13.1% YoY"),
+    ("Gundlapochampally", "Hyderabad", "₹5,200 – ₹6,600/sq.ft", "+12.7% YoY"),
+    ("Shamshabad", "Hyderabad", "₹5,500 – ₹7,200/sq.ft", "+13.9% YoY"),
+    ("Adibatla", "Hyderabad", "₹4,600 – ₹6,100/sq.ft", "+13.0% YoY"),
+    ("Tukkuguda", "Hyderabad", "₹4,900 – ₹6,500/sq.ft", "+13.8% YoY"),
+    ("Manikonda", "Hyderabad", "₹7,800 – ₹9,400/sq.ft", "+13.3% YoY"),
+    ("Serilingampally", "Hyderabad", "₹8,200 – ₹9,900/sq.ft", "+14.0% YoY"),
+    # Bengaluru Corridors (12)
+    ("Whitefield", "Bengaluru", "₹9,200 – ₹13,200/sq.ft", "+16.2% YoY"),
+    ("Varthur", "Bengaluru", "₹8,900 – ₹12,400/sq.ft", "+15.8% YoY"),
+    ("Panathur ORR", "Bengaluru", "₹10,500 – ₹13,800/sq.ft", "+16.4% YoY"),
+    ("Sarjapur Road", "Bengaluru", "₹8,800 – ₹12,100/sq.ft", "+15.5% YoY"),
+    ("Bellandur", "Bengaluru", "₹10,800 – ₹14,200/sq.ft", "+15.1% YoY"),
+    ("Hebbal", "Bengaluru", "₹11,500 – ₹15,800/sq.ft", "+16.0% YoY"),
+    ("Yelahanka", "Bengaluru", "₹8,200 – ₹11,200/sq.ft", "+14.4% YoY"),
+    ("Devanahalli", "Bengaluru", "₹5,600 – ₹8,400/sq.ft", "+15.9% YoY"),
+    ("Electronic City", "Bengaluru", "₹6,800 – ₹9,100/sq.ft", "+13.2% YoY"),
+    ("Kanakapura Road", "Bengaluru", "₹7,900 – ₹10,800/sq.ft", "+13.8% YoY"),
+    ("Thanisandra", "Bengaluru", "₹8,600 – ₹11,400/sq.ft", "+14.7% YoY"),
+    ("Budigere Cross", "Bengaluru", "₹7,400 – ₹9,600/sq.ft", "+15.0% YoY"),
+    # Pune Corridors (8)
+    ("Kharadi", "Pune", "₹8,800 – ₹12,200/sq.ft", "+14.6% YoY"),
+    ("Hinjewadi", "Pune", "₹7,400 – ₹10,100/sq.ft", "+13.9% YoY"),
+    ("Mahalunge", "Pune", "₹7,900 – ₹10,400/sq.ft", "+14.2% YoY"),
+    ("Baner", "Pune", "₹9,600 – ₹13,200/sq.ft", "+14.1% YoY"),
+    ("Balewadi", "Pune", "₹9,400 – ₹12,800/sq.ft", "+14.3% YoY"),
+    ("Wakad", "Pune", "₹7,800 – ₹10,200/sq.ft", "+13.5% YoY"),
+    ("Wagholi", "Pune", "₹6,100 – ₹7,900/sq.ft", "+12.8% YoY"),
+    ("Kothrud", "Pune", "₹11,800 – ₹15,400/sq.ft", "+13.1% YoY"),
+    # Chennai Corridors (8)
+    ("OMR Sholinganallur", "Chennai", "₹6,800 – ₹9,200/sq.ft", "+12.9% YoY"),
+    ("Kelambakkam OMR", "Chennai", "₹5,400 – ₹7,100/sq.ft", "+13.4% YoY"),
+    ("Pallavaram", "Chennai", "₹7,400 – ₹9,600/sq.ft", "+13.1% YoY"),
+    ("Thoraipakkam", "Chennai", "₹7,800 – ₹10,200/sq.ft", "+13.6% YoY"),
+    ("Porur", "Chennai", "₹7,200 – ₹9,400/sq.ft", "+12.5% YoY"),
+    ("Poonamallee", "Chennai", "₹5,800 – ₹7,800/sq.ft", "+12.7% YoY"),
+    ("Perumbakkam", "Chennai", "₹6,100 – ₹7,900/sq.ft", "+12.4% YoY"),
+    ("Navalur OMR", "Chennai", "₹5,900 – ₹7,600/sq.ft", "+13.2% YoY"),
+    # Delhi NCR Corridors (8)
+    ("Sector 77 Gurugram", "Delhi NCR", "₹14,500 – ₹19,500/sq.ft", "+17.2% YoY"),
+    ("Dwarka Expressway", "Delhi NCR", "₹13,200 – ₹18,400/sq.ft", "+18.1% YoY"),
+    ("Golf Course Ext Rd", "Delhi NCR", "₹15,800 – ₹22,000/sq.ft", "+16.8% YoY"),
+    ("Sector 81 Gurugram", "Delhi NCR", "₹11,800 – ₹15,200/sq.ft", "+15.4% YoY"),
+    ("Sector 146 Noida", "Delhi NCR", "₹12,400 – ₹15,800/sq.ft", "+16.9% YoY"),
+    ("Sector 150 Noida", "Delhi NCR", "₹11,200 – ₹14,600/sq.ft", "+15.7% YoY"),
+    ("Noida Extension", "Delhi NCR", "₹6,800 – ₹8,900/sq.ft", "+14.5% YoY"),
+    ("Sohna Road Gurugram", "Delhi NCR", "₹9,400 – ₹12,800/sq.ft", "+14.9% YoY"),
+    # Mumbai Corridors (6)
+    ("Kandivali East", "Mumbai", "₹24,500 – ₹31,000/sq.ft", "+12.4% YoY"),
+    ("Mulund West", "Mumbai", "₹22,000 – ₹28,500/sq.ft", "+12.1% YoY"),
+    ("Powai", "Mumbai", "₹29,000 – ₹38,000/sq.ft", "+13.2% YoY"),
+    ("Thane Ghodbunder", "Mumbai", "₹13,500 – ₹18,200/sq.ft", "+13.5% YoY"),
+    ("Upper Thane", "Mumbai", "₹11,800 – ₹14,500/sq.ft", "+12.8% YoY"),
+    ("Panvel Navi Mumbai", "Mumbai", "₹9,200 – ₹12,600/sq.ft", "+14.7% YoY"),
+]
+
+# Full 193 RERA Projects Tuple List: (Name, Builder, City, Locality, RERA, Config, Area, Price, Rate, Possession, Status)
+RAW_193_PROJECTS = [
+    # HYDERABAD (84 Projects)
+    ("My Home Sayuk", "My Home Constructions", "Hyderabad", "Tellapur", "P01100004328", "2.5, 3 & 4 BHK", "1,355 – 2,262 sq.ft", "₹1.12 Cr – ₹1.85 Cr", "₹7,800/sq.ft", "Dec 2028", "Under Construction"),
+    ("Rajapushpa Sierra", "Rajapushpa Properties", "Hyderabad", "Tellapur", "P01100007892", "2.5, 3 & 4 BHK", "1,395 – 2,520 sq.ft", "₹1.08 Cr – ₹1.95 Cr", "₹7,499/sq.ft", "Dec 2029", "New Launch"),
+    ("My Home Vipina", "My Home Constructions", "Hyderabad", "Tellapur", "P01100006120", "2.5, 3 & 4 BHK", "1,355 – 2,260 sq.ft", "₹1.10 Cr – ₹1.82 Cr", "₹7,750/sq.ft", "Jun 2029", "Under Construction"),
+    ("Prestige Golden Grove", "Prestige Group", "Hyderabad", "Tellapur", "P01100008415", "2, 3 & 4 BHK", "1,180 – 2,650 sq.ft", "₹98.0 L – ₹2.15 Cr", "₹7,950/sq.ft", "Mar 2030", "New Launch"),
+    ("Cascades Neopolis", "GHR Infra & Urbanblocks", "Hyderabad", "Kokapet Neopolis", "P02400009538", "3 & 4 BHK Sky Villas", "2,560 – 4,825 sq.ft", "₹2.95 Cr – ₹5.60 Cr", "₹11,400/sq.ft", "Dec 2029", "New Launch"),
+    ("My Home Nishada", "My Home Constructions", "Hyderabad", "Kokapet", "P02400005122", "3 & 4 BHK", "3,450 – 4,617 sq.ft", "₹3.90 Cr – ₹5.30 Cr", "₹11,200/sq.ft", "Dec 2027", "Under Construction"),
+    ("Rajapushpa Provincia", "Rajapushpa Properties", "Hyderabad", "Narsingi", "P02400002492", "2 & 3 BHK", "1,370 – 2,660 sq.ft", "₹1.28 Cr – ₹2.48 Cr", "₹9,100/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Aparna Zenon", "Aparna Constructions", "Hyderabad", "Puppalaguda", "P02400003722", "2 & 3 BHK", "1,326 – 2,257 sq.ft", "₹1.24 Cr – ₹2.12 Cr", "₹9,250/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Prestige Clairemont", "Prestige Group", "Hyderabad", "Kokapet Neopolis", "P02400007184", "3 & 4 BHK", "1,989 – 4,060 sq.ft", "₹2.25 Cr – ₹4.65 Cr", "₹11,100/sq.ft", "Jun 2028", "Under Construction"),
+    ("Aparna Sarovar Zicon", "Aparna Constructions", "Hyderabad", "Nallagandla", "P02400001894", "2, 3 & 4 BHK", "1,240 – 2,875 sq.ft", "₹1.18 Cr – ₹2.68 Cr", "₹9,300/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Rajapushpa Imperia", "Rajapushpa Properties", "Hyderabad", "Tellapur", "P01100003190", "2 & 3 BHK", "1,350 – 2,880 sq.ft", "₹1.06 Cr – ₹2.25 Cr", "₹7,650/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Prestige Tranquil", "Prestige Group", "Hyderabad", "Kokapet", "P02400002236", "3 & 3.5 BHK", "1,764 – 2,049 sq.ft", "₹1.85 Cr – ₹2.18 Cr", "₹10,400/sq.ft", "Ready to Move", "Ready to Move"),
+    ("My Home Tridasa", "My Home Constructions", "Hyderabad", "Tellapur", "P01100002192", "2, 2.5 & 3 BHK", "1,253 – 1,840 sq.ft", "₹1.04 Cr – ₹1.52 Cr", "₹8,150/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Aparna Cyber4", "Aparna Constructions", "Hyderabad", "Osman Nagar", "P01100005482", "2, 2.5 & 3 BHK", "1,245 – 1,920 sq.ft", "₹92.0 L – ₹1.42 Cr", "₹7,250/sq.ft", "Dec 2027", "Under Construction"),
+    ("My Home Ankura Villas", "My Home Constructions", "Hyderabad", "Tellapur", "P01100001425", "4 BHK Triplex Villa", "3,223 – 4,146 sq.ft", "₹4.20 Cr – ₹5.60 Cr", "₹12,900/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Rajapushpa Green Dale Villas", "Rajapushpa Properties", "Hyderabad", "Tellapur", "P01100001108", "4 & 5 BHK Villa", "4,020 – 5,480 sq.ft", "₹5.40 Cr – ₹7.40 Cr", "₹13,200/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Ananda Silicon Valley Plots", "Ananda Homes", "Hyderabad", "Kollur ORR", "P01100006810", "HMDA & RERA Plots", "1,800 – 4,500 sq.ft", "₹72.0 L – ₹1.80 Cr", "₹4,000/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Candeur Crescent", "Candeur Developers", "Hyderabad", "Serilingampally", "P02400003915", "3 BHK", "1,333 – 2,656 sq.ft", "₹1.25 Cr – ₹2.45 Cr", "₹9,100/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("My Home Apas", "My Home Constructions", "Hyderabad", "Kokapet", "P02400006741", "3 & 4 BHK", "2,765 – 3,860 sq.ft", "₹3.10 Cr – ₹4.40 Cr", "₹11,150/sq.ft", "Dec 2028", "Under Construction"),
+    ("My Home Grava Residences", "My Home Constructions", "Hyderabad", "Kokapet Neopolis", "P02400008112", "4 BHK Sky Mansions", "4,200 – 6,500 sq.ft", "₹4.95 Cr – ₹7.80 Cr", "₹11,800/sq.ft", "Dec 2029", "New Launch"),
+    ("Rajapushpa Aurelia", "Rajapushpa Properties", "Hyderabad", "Tellapur", "P01100007201", "3 & 4 BHK", "2,420 – 3,950 sq.ft", "₹1.98 Cr – ₹3.25 Cr", "₹8,100/sq.ft", "Jun 2029", "Under Construction"),
+    ("Rajapushpa Skyra", "Rajapushpa Properties", "Hyderabad", "Kokapet Neopolis", "P02400008944", "3 & 4 BHK", "2,980 – 5,100 sq.ft", "₹3.40 Cr – ₹5.85 Cr", "₹11,350/sq.ft", "Dec 2029", "New Launch"),
+    ("Aparna Sunstone", "Aparna Constructions", "Hyderabad", "Gopanpally", "P02400007410", "3 BHK", "1,480 – 2,210 sq.ft", "₹1.38 Cr – ₹2.05 Cr", "₹9,200/sq.ft", "Dec 2028", "Under Construction"),
+    ("Aparna Moonstone", "Aparna Constructions", "Hyderabad", "Gopanpally", "P02400007411", "3 & 4 BHK", "2,166 – 3,240 sq.ft", "₹2.02 Cr – ₹3.05 Cr", "₹9,300/sq.ft", "Dec 2028", "Under Construction"),
+    ("Aparna Newlands", "Aparna Constructions", "Hyderabad", "Tellapur", "P01100006980", "2.5 & 3 BHK", "1,475 – 1,990 sq.ft", "₹1.18 Cr – ₹1.62 Cr", "₹7,950/sq.ft", "Jun 2028", "Under Construction"),
+    ("Prestige Beverly Hills", "Prestige Group", "Hyderabad", "Kokapet", "P02400003715", "3 & 4 BHK", "1,796 – 2,708 sq.ft", "₹1.95 Cr – ₹2.98 Cr", "₹10,800/sq.ft", "Dec 2027", "Under Construction"),
+    ("Prestige Vaishnaoi Rainbow Waters", "Prestige Group", "Hyderabad", "Raidurgam", "P02400006214", "4 & 5 BHK", "4,955 – 8,001 sq.ft", "₹5.95 Cr – ₹9.60 Cr", "₹12,000/sq.ft", "Dec 2028", "Under Construction"),
+    ("Lansum Elena", "Lansum Properties", "Hyderabad", "Kokapet", "P02400007319", "3 & 4 BHK", "2,460 – 3,755 sq.ft", "₹2.65 Cr – ₹4.05 Cr", "₹10,700/sq.ft", "Dec 2028", "Under Construction"),
+    ("Lansum Encanto", "Lansum Properties", "Hyderabad", "Puppalaguda", "P02400008490", "3 & 4 BHK", "3,250 – 5,040 sq.ft", "₹3.45 Cr – ₹5.40 Cr", "₹10,600/sq.ft", "Dec 2029", "New Launch"),
+    (" Poulomi Palazzo", "Poulomi Estates", "Hyderabad", "Kokapet", "P02400004921", "4 BHK", "6,225 – 8,100 sq.ft", "₹6.90 Cr – ₹9.10 Cr", "₹11,100/sq.ft", "Dec 2027", "Under Construction"),
+    ("SAS Crown", "SAS Infra", "Hyderabad", "Kokapet", "P02400003152", "4 & 5 BHK Sky Villas", "6,565 – 8,811 sq.ft", "₹7.50 Cr – ₹10.20 Cr", "₹11,500/sq.ft", "Dec 2027", "Under Construction"),
+    ("Jayabheri The Peak", "Jayabheri Group", "Hyderabad", "Puppalaguda", "P02400001618", "4 BHK", "4,185 – 7,750 sq.ft", "₹4.85 Cr – ₹8.90 Cr", "₹11,500/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Jayabheri The Nirvana", "Jayabheri Group", "Hyderabad", "Gachibowli", "P02400002941", "3 & 4 BHK", "2,225 – 4,150 sq.ft", "₹2.45 Cr – ₹4.60 Cr", "₹10,900/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Sumadhura Palais Royale", "Sumadhura Infracon", "Hyderabad", "Puppalaguda", "P02400008104", "4 BHK", "3,800 – 6,610 sq.ft", "₹4.15 Cr – ₹7.20 Cr", "₹10,850/sq.ft", "Dec 2029", "New Launch"),
+    ("Sumadhura Gardens by the Brook", "Sumadhura Infracon", "Hyderabad", "Shamshabad", "P02400004418", "2, 2.5 & 3 BHK", "1,115 – 1,720 sq.ft", "₹74.0 L – ₹1.15 Cr", "₹6,600/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Sumadhura Olympus", "Sumadhura Infracon", "Hyderabad", "Nanakramguda", "P02400003812", "2 & 3 BHK", "1,670 – 3,000 sq.ft", "₹1.85 Cr – ₹3.35 Cr", "₹11,000/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("ASBL Spire", "ASBL", "Hyderabad", "Kokapet", "P02400002845", "3 BHK", "1,905 – 2,475 sq.ft", "₹2.05 Cr – ₹2.68 Cr", "₹10,700/sq.ft", "Ready to Move", "Ready to Move"),
+    ("ASBL Spectra", "ASBL", "Hyderabad", "Gachibowli", "P02400004691", "3 BHK", "1,980 – 2,220 sq.ft", "₹2.18 Cr – ₹2.45 Cr", "₹10,950/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("ASBL Loft", "ASBL", "Hyderabad", "Financial District", "P02400006302", "3 BHK", "1,695 – 1,870 sq.ft", "₹1.82 Cr – ₹2.02 Cr", "₹10,700/sq.ft", "Dec 2027", "Under Construction"),
+    ("ASBL Landmark", "ASBL", "Hyderabad", "Kukatpally", "P02200007519", "3, 3.5 & 4 BHK", "1,645 – 2,860 sq.ft", "₹1.58 Cr – ₹2.75 Cr", "₹9,550/sq.ft", "Dec 2028", "Under Construction"),
+    ("DSR The Twins", "DSR Infrastructure", "Hyderabad", "Puppalaguda", "P02400002109", "4 BHK", "15,999 sq.ft", "₹17.50 Cr – ₹18.50 Cr", "₹11,200/sq.ft", "Ready to Move", "Ready to Move"),
+    ("DSR Valar", "DSR Infrastructure", "Hyderabad", "Kokapet", "P02400007814", "4 BHK", "3,240 – 4,090 sq.ft", "₹3.55 Cr – ₹4.50 Cr", "₹10,900/sq.ft", "Dec 2028", "Under Construction"),
+    ("Hallmark Skyrena", "Hallmark Builders", "Hyderabad", "Narsingi", "P02400002633", "2 & 3 BHK", "1,325 – 2,245 sq.ft", "₹1.18 Cr – ₹1.98 Cr", "₹8,800/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Hallmark Treasor", "Hallmark Builders", "Hyderabad", "Kokapet", "P02400003490", "3 & 4 BHK", "2,425 – 3,795 sq.ft", "₹2.55 Cr – ₹3.98 Cr", "₹10,450/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("NCC Urban One", "NCC Urban", "Hyderabad", "Narsingi", "P02400000812", "2, 3 & 4 BHK", "1,535 – 2,630 sq.ft", "₹1.42 Cr – ₹2.45 Cr", "₹9,200/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Vamsiram Manhattan", "Vamsiram Builders", "Hyderabad", "Khajaguda", "P02400004198", "3 & 4 BHK", "2,650 – 4,900 sq.ft", "₹2.85 Cr – ₹5.25 Cr", "₹10,700/sq.ft", "Dec 2027", "Under Construction"),
+    ("Vamsiram Newmark", "Vamsiram Builders", "Hyderabad", "Narsingi", "P02400006544", "3 & 4 BHK", "3,100 – 5,400 sq.ft", "₹3.15 Cr – ₹5.50 Cr", "₹10,100/sq.ft", "Dec 2028", "Under Construction"),
+    ("Honer Aquantis", "Honer Homes", "Hyderabad", "Gopanpally", "P02400001902", "2 & 3 BHK", "1,315 – 1,965 sq.ft", "₹1.22 Cr – ₹1.82 Cr", "₹9,200/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Honer Richmont Villas", "Honer Homes", "Hyderabad", "Gopanpally", "P02400004833", "5 BHK Villas", "4,400 – 6,350 sq.ft", "₹6.50 Cr – ₹9.40 Cr", "₹14,700/sq.ft", "Dec 2027", "Under Construction"),
+    ("Honer Signatis", "Honer Homes", "Hyderabad", "Kukatpally", "P02200006789", "3, 3.5 & 4 BHK", "1,695 – 3,815 sq.ft", "₹1.62 Cr – ₹3.65 Cr", "₹9,500/sq.ft", "Dec 2028", "Under Construction"),
+    ("Vasavi Atlantis", "Vasavi Group", "Hyderabad", "Narsingi", "P02400003381", "2, 3 & 4 BHK", "1,340 – 3,450 sq.ft", "₹1.24 Cr – ₹3.20 Cr", "₹9,200/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Vasavi Ananda Nilayam", "Vasavi Group", "Hyderabad", "LB Nagar", "P02400003674", "2, 3 & 4 BHK", "1,290 – 2,950 sq.ft", "₹98.0 L – ₹2.25 Cr", "₹7,550/sq.ft", "Dec 2027", "Under Construction"),
+    ("Vasavi Sarovar", "Vasavi Group", "Hyderabad", "Kukatpally", "P02200005190", "2, 3 & 4 BHK", "1,265 – 2,610 sq.ft", "₹1.15 Cr – ₹2.38 Cr", "₹9,050/sq.ft", "Dec 2027", "Under Construction"),
+    ("Ramky One Odyssey", "Ramky Estates", "Hyderabad", "Kokapet", "P02400004129", "3 & 4 BHK", "1,750 – 3,020 sq.ft", "₹1.82 Cr – ₹3.15 Cr", "₹10,350/sq.ft", "Dec 2027", "Under Construction"),
+    ("Ramky One Astra", "Ramky Estates", "Hyderabad", "Kokapet", "P02400006915", "3 & 4 BHK", "1,945 – 3,340 sq.ft", "₹2.04 Cr – ₹3.50 Cr", "₹10,450/sq.ft", "Dec 2028", "Under Construction"),
+    ("Ramky One Harmony", "Ramky Estates", "Hyderabad", "Pragathi Nagar", "P02200004512", "2 & 3 BHK", "1,185 – 1,790 sq.ft", "₹76.0 L – ₹1.16 Cr", "₹6,400/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Vertex Viraat", "Vertex Homes", "Hyderabad", "Miyapur", "P02200003198", "2 & 3 BHK", "1,150 – 1,680 sq.ft", "₹78.0 L – ₹1.14 Cr", "₹6,750/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Vertex 33 West", "Vertex Homes", "Hyderabad", "Nallagandla", "P02400005819", "2 & 3 BHK", "1,310 – 1,945 sq.ft", "₹1.16 Cr – ₹1.72 Cr", "₹8,800/sq.ft", "Dec 2027", "Under Construction"),
+    ("Candeur Skyline", "Candeur Developers", "Hyderabad", "Puppalaguda", "P02400007290", "4 BHK", "6,520 – 11,999 sq.ft", "₹7.15 Cr – ₹13.20 Cr", "₹10,950/sq.ft", "Dec 2028", "Under Construction"),
+    ("Candeur Lakescape", "Candeur Developers", "Hyderabad", "Kondapur", "P02400005742", "2, 2.5 & 3 BHK", "1,296 – 2,416 sq.ft", "₹1.19 Cr – ₹2.22 Cr", "₹9,150/sq.ft", "Dec 2027", "Under Construction"),
+    ("Cybercity Oriana", "Cybercity Builders", "Hyderabad", "Moosapet", "P02200003940", "2, 3 & 4 BHK", "1,245 – 2,610 sq.ft", "₹1.05 Cr – ₹2.20 Cr", "₹8,400/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Cybercity Westbrook", "Cybercity Builders", "Hyderabad", "Kokapet", "P02400005310", "2, 3 & 4 BHK", "1,075 – 2,400 sq.ft", "₹1.12 Cr – ₹2.50 Cr", "₹10,350/sq.ft", "Dec 2027", "Under Construction"),
+    ("GHR Callisto", "GHR Infra", "Hyderabad", "Kollur ORR", "P01100003819", "2, 3 & 4 BHK", "1,255 – 2,715 sq.ft", "₹82.0 L – ₹1.78 Cr", "₹6,500/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("GHR Titania", "GHR Infra", "Hyderabad", "Kondapur", "P02400004988", "2, 2.5 & 3 BHK", "1,240 – 2,265 sq.ft", "₹1.15 Cr – ₹2.10 Cr", "₹9,200/sq.ft", "Dec 2027", "Under Construction"),
+    ("Radhey Skye", "Radhey Constructions", "Hyderabad", "Velimela", "P01100005114", "2 & 3 BHK", "1,245 – 2,010 sq.ft", "₹79.0 L – ₹1.28 Cr", "₹6,300/sq.ft", "Dec 2027", "Under Construction"),
+    ("Radhey Sancia Villas", "Radhey Constructions", "Hyderabad", "Kollur ORR", "P01100003592", "4 BHK Villas", "3,450 – 4,600 sq.ft", "₹3.85 Cr – ₹5.15 Cr", "₹11,100/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Ira Aspiration", "IRA Realty", "Hyderabad", "Kollur ORR", "P01100004120", "2 & 3 BHK", "1,190 – 1,785 sq.ft", "₹74.0 L – ₹1.12 Cr", "₹6,200/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Ira Miracle", "IRA Realty", "Hyderabad", "Kollur ORR", "P01100005691", "2 & 3 BHK", "1,210 – 1,840 sq.ft", "₹76.0 L – ₹1.16 Cr", "₹6,250/sq.ft", "Dec 2027", "Under Construction"),
+    ("Provident Kenworth", "Provident Housing", "Hyderabad", "Rajendranagar", "P02400001290", "2 & 3 BHK", "930 – 1,320 sq.ft", "₹68.0 L – ₹96.0 L", "₹7,250/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Godrej Madison Avenue", "Godrej Properties", "Hyderabad", "Kokapet", "P02400008819", "3 & 4 BHK", "2,350 – 3,348 sq.ft", "₹2.65 Cr – ₹3.80 Cr", "₹11,250/sq.ft", "Dec 2029", "New Launch"),
+    ("Brigade Gateway Neopolis", "Brigade Group", "Hyderabad", "Kokapet Neopolis", "P02400009120", "3, 4 & 5 BHK", "3,065 – 5,800 sq.ft", "₹3.55 Cr – ₹6.75 Cr", "₹11,550/sq.ft", "Dec 2029", "New Launch"),
+    ("Sobha Waterfront", "Sobha Limited", "Hyderabad", "Somajiguda", "P02500005319", "3 & 4 BHK", "1,950 – 3,280 sq.ft", "₹2.65 Cr – ₹4.45 Cr", "₹13,500/sq.ft", "Dec 2027", "Under Construction"),
+    ("Phoenix Halcyon", "Phoenix Group", "Hyderabad", "Jubilee Hills", "P02500004218", "4 BHK", "4,400 – 6,200 sq.ft", "₹6.60 Cr – ₹9.30 Cr", "₹15,000/sq.ft", "Dec 2027", "Under Construction"),
+    ("Phoenix Golf Edge", "Phoenix Group", "Hyderabad", "Nanakramguda", "P02400001480", "2 & 3 BHK", "1,410 – 2,420 sq.ft", "₹1.48 Cr – ₹2.55 Cr", "₹10,450/sq.ft", "Ready to Move", "Ready to Move"),
+    ("TNR North City", "TNR Group", "Hyderabad", "Kompally", "P02200004810", "2 & 3 BHK", "1,160 – 1,720 sq.ft", "₹68.0 L – ₹1.02 Cr", "₹5,850/sq.ft", "Ready to Move", "Ready to Move"),
+    (" Modi Emerald Park", "Modi Builders", "Hyderabad", "Ghatkesar", "P02400003105", "2 & 3 BHK", "1,020 – 1,450 sq.ft", "₹48.0 L – ₹69.0 L", "₹4,700/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Urbanrise On Cloud 33", "Urbanrise", "Hyderabad", "Bachupally", "P02200005490", "2, 3 & 4 BHK", "1,039 – 1,865 sq.ft", "₹66.0 L – ₹1.18 Cr", "₹6,300/sq.ft", "Dec 2027", "Under Construction"),
+    ("Urbanrise Spring Is In The Air", "Urbanrise", "Hyderabad", "Ameenpur", "P01100004912", "2 & 3 BHK", "918 – 1,285 sq.ft", "₹56.0 L – ₹79.0 L", "₹6,100/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Gothams Hallmark", "Hallmark Builders", "Hyderabad", "Velimela", "P01100006340", "2 & 3 BHK", "1,195 – 1,790 sq.ft", "₹74.0 L – ₹1.12 Cr", "₹6,200/sq.ft", "Dec 2028", "Under Construction"),
+    ("Sark Green Meadows Villas", "Sark Projects", "Hyderabad", "Mokila", "P01100002914", "4 BHK Villas", "3,150 – 4,200 sq.ft", "₹2.65 Cr – ₹3.55 Cr", "₹8,400/sq.ft", "Ready to Move", "Ready to Move"),
+    ("EIPL Corner Stone", "EIPL Group", "Hyderabad", "Puppalaguda", "P02400001980", "3 BHK", "1,650 – 2,290 sq.ft", "₹1.52 Cr – ₹2.12 Cr", "₹9,200/sq.ft", "Ready to Move", "Ready to Move"),
+    ("EIPL Apila", "EIPL Group", "Hyderabad", "Gachibowli", "P02400003144", "2 & 3 BHK", "1,290 – 1,820 sq.ft", "₹1.24 Cr – ₹1.75 Cr", "₹9,550/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Incor Lake City", "Incor Infrastructure", "Hyderabad", "Patancheru", "P01100003711", "2 & 3 BHK", "1,045 – 1,560 sq.ft", "₹58.0 L – ₹86.0 L", "₹5,500/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Greenmark Mayfair Villas", "Greenmark Developers", "Hyderabad", "Tellapur", "P01100001780", "4 BHK Villas", "3,580 – 4,850 sq.ft", "₹4.65 Cr – ₹6.30 Cr", "₹12,950/sq.ft", "Ready to Move", "Ready to Move"),
+
+    # BENGALURU (37 Projects)
+    ("Prestige Raintree Park", "Prestige Group", "Bengaluru", "Whitefield Varthur", "PRM/KA/RERA/1251/446/PR/270824/006981", "3, 3.5 & 4 BHK", "2,005 – 3,700 sq.ft", "₹2.45 Cr – ₹4.55 Cr", "₹12,100/sq.ft", "Dec 2028", "New Launch"),
+    ("Sobha Neopolis", "Sobha Limited", "Bengaluru", "Panathur ORR", "PRM/KA/RERA/1251/446/PR/200923/006269", "3 & 4 BHK", "1,611 – 2,481 sq.ft", "₹2.15 Cr – ₹3.35 Cr", "₹13,200/sq.ft", "Dec 2027", "Under Construction"),
+    ("Brigade Sanctuary", "Brigade Group", "Bengaluru", "Sarjapur Road", "PRM/KA/RERA/1251/446/PR/061123/006376", "3 & 4 BHK", "1,418 – 2,491 sq.ft", "₹1.48 Cr – ₹2.62 Cr", "₹10,300/sq.ft", "Dec 2028", "Under Construction"),
+    ("Godrej Splendour", "Godrej Properties", "Bengaluru", "Whitefield Belathur", "PRM/KA/RERA/1251/446/PR/160622/005000", "2 & 3 BHK", "982 – 1,550 sq.ft", "₹98.0 L – ₹1.58 Cr", "₹9,900/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Sobha Crystal Meadows", "Sobha Limited", "Bengaluru", "Sarjapur Road", "PRM/KA/RERA/1251/446/PR/120324/006702", "4 BHK Row Villa", "4,237 – 4,815 sq.ft", "₹6.40 Cr – ₹7.35 Cr", "₹15,100/sq.ft", "Dec 2029", "New Launch"),
+    ("Brigade Oasis Plots", "Brigade Group", "Bengaluru", "Devanahalli", "PRM/KA/RERA/1250/303/PR/041122/005403", "BMRDA & K-RERA Plots", "1,200 – 2,400 sq.ft", "₹68.0 L – ₹1.36 Cr", "₹5,650/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Prestige Serenity Shores", "Prestige Group", "Bengaluru", "Whitefield Varthur", "PRM/KA/RERA/1251/446/PR/220823/006192", "2, 3 & 4 BHK", "1,260 – 2,712 sq.ft", "₹1.45 Cr – ₹3.15 Cr", "₹11,450/sq.ft", "Dec 2027", "Under Construction"),
+    ("Prestige Lavender Fields", "Prestige Group", "Bengaluru", "Whitefield Varthur", "PRM/KA/RERA/1251/446/PR/290423/005906", "2, 3 & 4 BHK", "1,018 – 2,717 sq.ft", "₹1.18 Cr – ₹3.15 Cr", "₹11,500/sq.ft", "Dec 2027", "Under Construction"),
+    ("Prestige Somerville", "Prestige Group", "Bengaluru", "Whitefield", "PRM/KA/RERA/1251/446/PR/290224/006660", "3 & 4 BHK", "1,773 – 2,616 sq.ft", "₹2.25 Cr – ₹3.35 Cr", "₹12,700/sq.ft", "Dec 2028", "Under Construction"),
+    ("Prestige Park Grove", "Prestige Group", "Bengaluru", "Whitefield Seegehalli", "PRM/KA/RERA/1251/446/PR/100823/006141", "2, 3 & 4 BHK", "1,067 – 3,850 sq.ft", "₹1.15 Cr – ₹4.15 Cr", "₹10,750/sq.ft", "Dec 2027", "Under Construction"),
+    ("Prestige Elm Park", "Prestige Group", "Bengaluru", "Whitefield Chansandra", "PRM/KA/RERA/1251/446/PR/250123/005667", "3 & 4 BHK", "1,790 – 2,575 sq.ft", "₹2.05 Cr – ₹2.95 Cr", "₹11,400/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Prestige Camden Gardens", "Prestige Group", "Bengaluru", "Thanisandra", "PRM/KA/RERA/1251/472/PR/140524/006872", "3 & 4 BHK", "1,578 – 2,732 sq.ft", "₹1.85 Cr – ₹3.20 Cr", "₹11,650/sq.ft", "Dec 2027", "Under Construction"),
+    ("Sobha Dream Acres", "Sobha Limited", "Bengaluru", "Panathur ORR", "PRM/KA/RERA/1251/446/PR/170915/000180", "2 BHK", "1,012 – 1,210 sq.ft", "₹1.18 Cr – ₹1.42 Cr", "₹11,600/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Sobha Royal Pavilion", "Sobha Limited", "Bengaluru", "Sarjapur Road", "PRM/KA/RERA/1251/446/PR/190328/002518", "3 & 4 BHK", "1,490 – 2,232 sq.ft", "₹1.82 Cr – ₹2.75 Cr", "₹12,200/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Sobha Sentosa", "Sobha Limited", "Bengaluru", "Panathur ORR", "PRM/KA/RERA/1251/446/PR/230522/004905", "3 BHK", "1,507 – 1,804 sq.ft", "₹1.95 Cr – ₹2.35 Cr", "₹12,900/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Sobha Galera Row Houses", "Sobha Limited", "Bengaluru", "Kannamangala Whitefield", "PRM/KA/RERA/1250/304/PR/060123/005601", "4 BHK Row House", "3,009 – 4,340 sq.ft", "₹4.45 Cr – ₹6.40 Cr", "₹14,750/sq.ft", "Dec 2027", "Under Construction"),
+    ("Brigade Cornerstone Utopia", "Brigade Group", "Bengaluru", "Whitefield Varthur", "PRM/KA/RERA/1251/446/PR/190129/002311", "2 & 3 BHK", "1,097 – 1,897 sq.ft", "₹1.25 Cr – ₹2.18 Cr", "₹11,400/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Brigade El Dorado", "Brigade Group", "Bengaluru", "Bagalur Aerospace Park", "PRM/KA/RERA/1251/472/PR/190913/002889", "2 & 3 BHK", "795 – 1,068 sq.ft", "₹64.0 L – ₹88.0 L", "₹8,100/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Brigade Insignia", "Brigade Group", "Bengaluru", "Yelahanka", "PRM/KA/RERA/1251/472/PR/180524/006894", "3, 4 & 5 BHK", "2,145 – 5,947 sq.ft", "₹2.85 Cr – ₹7.90 Cr", "₹13,250/sq.ft", "Dec 2028", "New Launch"),
+    ("Godrej Woodscapes", "Godrej Properties", "Bengaluru", "Budigere Cross", "PRM/KA/RERA/1250/304/PR/170524/006882", "2, 3 & 4 BHK", "1,285 – 2,900 sq.ft", "₹1.24 Cr – ₹2.80 Cr", "₹9,600/sq.ft", "Dec 2028", "New Launch"),
+    ("Godrej Ananda", "Godrej Properties", "Bengaluru", "Bagalur Aerospace Park", "PRM/KA/RERA/1251/472/PR/210331/004084", "2 & 3 BHK", "904 – 1,588 sq.ft", "₹74.0 L – ₹1.32 Cr", "₹8,200/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Godrej Park Retreat", "Godrej Properties", "Bengaluru", "Sarjapur Road", "PRM/KA/RERA/1251/446/PR/280222/004736", "2 & 3 BHK", "1,100 – 1,470 sq.ft", "₹1.08 Cr – ₹1.45 Cr", "₹9,800/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Embassy Edge", "Embassy Group", "Bengaluru", "Devanahalli", "PRM/KA/RERA/1250/303/PR/180217/001365", "2 & 3 BHK", "983 – 1,406 sq.ft", "₹78.0 L – ₹1.12 Cr", "₹7,900/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Embassy Lake Terraces", "Embassy Group", "Bengaluru", "Hebbal", "PRM/KA/RERA/1251/472/PR/171016/000602", "3, 4 & 5 BHK", "3,544 – 9,156 sq.ft", "₹5.45 Cr – ₹14.20 Cr", "₹15,400/sq.ft", "Ready to Move", "Ready to Move"),
+    ("L&T Raintree Boulevard", "L&T Realty", "Bengaluru", "Hebbal", "PRM/KA/RERA/1251/472/PR/171014/000338", "3 & 4 BHK", "1,655 – 2,765 sq.ft", "₹2.35 Cr – ₹3.95 Cr", "₹14,200/sq.ft", "Ready to Move", "Ready to Move"),
+    ("L&T Elara Celestia", "L&T Realty", "Bengaluru", "Hebbal", "PRM/KA/RERA/1251/472/PR/120924/007015", "3 & 4 BHK", "1,950 – 3,650 sq.ft", "₹2.85 Cr – ₹5.35 Cr", "₹14,600/sq.ft", "Dec 2029", "New Launch"),
+    ("Assetz Marq 3.0", "Assetz Property Group", "Bengaluru", "Whitefield Kannamangala", "PRM/KA/RERA/1250/304/PR/210928/004318", "3 & 4 BHK", "1,615 – 2,272 sq.ft", "₹1.68 Cr – ₹2.38 Cr", "₹10,400/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Assetz 63 Degree East", "Assetz Property Group", "Bengaluru", "Sarjapur Road", "PRM/KA/RERA/1251/446/PR/170915/000145", "2 & 3 BHK", "1,157 – 1,563 sq.ft", "₹1.12 Cr – ₹1.52 Cr", "₹9,650/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Total Environment Pursuit of a Radical Rhapsody", "Total Environment", "Bengaluru", "Whitefield ITPL", "PRM/KA/RERA/1251/446/PR/171014/000433", "3 & 4 BHK", "2,753 – 5,129 sq.ft", "₹4.35 Cr – ₹8.10 Cr", "₹15,800/sq.ft", "Dec 2027", "Under Construction"),
+    ("Total Environment In That Quiet Earth", "Total Environment", "Bengaluru", "Hennur Road", "PRM/KA/RERA/1251/446/PR/180519/001745", "2, 3 & 4 BHK", "1,431 – 3,405 sq.ft", "₹1.85 Cr – ₹4.40 Cr", "₹12,900/sq.ft", "Dec 2027", "Under Construction"),
+    ("Purva Atmosphere", "Puravankara", "Bengaluru", "Thanisandra", "PRM/KA/RERA/1251/472/PR/190204/002350", "2, 3 & 4 BHK", "1,299 – 2,420 sq.ft", "₹1.58 Cr – ₹2.95 Cr", "₹12,150/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Purva Park Hill", "Puravankara", "Bengaluru", "Kanakapura Road", "PRM/KA/RERA/1251/310/PR/220601/004946", "2, 3 & 4 BHK", "1,410 – 2,678 sq.ft", "₹1.42 Cr – ₹2.70 Cr", "₹10,050/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Sattva Exotic", "Salarpuria Sattva", "Bengaluru", "Bagalur Airport Rd", "PRM/KA/RERA/1251/472/PR/200323/003382", "2 & 3 BHK", "1,238 – 1,818 sq.ft", "₹1.12 Cr – ₹1.65 Cr", "₹9,050/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Sattva Lumina", "Salarpuria Sattva", "Bengaluru", "Yelahanka", "PRM/KA/RERA/1251/472/PR/190924/007032", "2 & 3 BHK", "1,100 – 1,780 sq.ft", "₹1.15 Cr – ₹1.86 Cr", "₹10,400/sq.ft", "Dec 2028", "New Launch"),
+    ("Sumadhura Folium", "Sumadhura Infracon", "Bengaluru", "Whitefield Borewell Rd", "PRM/KA/RERA/1251/446/PR/211207/004469", "2, 3 & 4 BHK", "1,275 – 2,650 sq.ft", "₹1.52 Cr – ₹3.18 Cr", "₹11,900/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Century Trails Plots", "Century Real Estate", "Bengaluru", "Devanahalli", "PRM/KA/RERA/1250/303/PR/140324/006712", "BMRDA & K-RERA Plots", "1,200 – 2,400 sq.ft", "₹66.0 L – ₹1.32 Cr", "₹5,500/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Mahindra Eden", "Mahindra Lifespaces", "Bengaluru", "Kanakapura Road", "PRM/KA/RERA/1251/310/PR/300322/004794", "2 & 3 BHK", "1,180 – 2,120 sq.ft", "₹1.25 Cr – ₹2.25 Cr", "₹10,550/sq.ft", "Dec 2026", "Nearing Possession"),
+
+    # MUMBAI (6 Projects)
+    ("Lodha Woods", "Lodha Group", "Mumbai", "Kandivali East", "P51800028334", "2, 3 & 4 BHK", "790 – 1,540 sq.ft", "₹2.15 Cr – ₹4.25 Cr", "₹27,200/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Godrej Reserve", "Godrej Properties", "Mumbai", "Kandivali East", "P51800054703", "2, 3 & 4 BHK", "765 – 2,020 sq.ft", "₹2.25 Cr – ₹5.85 Cr", "₹28,900/sq.ft", "Jun 2030", "New Launch"),
+    ("Lodha Upper Thane", "Lodha Group", "Mumbai", "Upper Thane", "P51700014876", "2 & 3 BHK", "650 – 1,050 sq.ft", "₹88.0 L – ₹1.45 Cr", "₹13,500/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Oberoi Elysian", "Oberoi Realty", "Mumbai", "Goregaon East", "P51800027667", "3 & 4 BHK", "1,650 – 3,150 sq.ft", "₹5.60 Cr – ₹10.80 Cr", "₹34,000/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Runwal Bliss", "Runwal Group", "Mumbai", "Kanjurmarg East", "P51800001670", "2 & 3 BHK", "690 – 1,240 sq.ft", "₹1.72 Cr – ₹3.10 Cr", "₹24,900/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Hiranandani Fortune City", "Hiranandani Communities", "Mumbai", "Panvel Navi Mumbai", "P52000000559", "2 & 3 BHK", "680 – 1,190 sq.ft", "₹79.0 L – ₹1.38 Cr", "₹11,600/sq.ft", "Ready to Move", "Ready to Move"),
+
+    # CHENNAI (22 Projects)
+    ("Prestige Pallavaram Gardens", "Prestige Group", "Chennai", "Pallavaram", "TN/29/Building/0214/2024", "2, 3 & 4 BHK", "1,001 – 2,699 sq.ft", "₹92.0 L – ₹2.48 Cr", "₹9,100/sq.ft", "Dec 2028", "New Launch"),
+    ("Casagrand Suncity", "Casagrand Builder", "Chennai", "Kelambakkam OMR", "TN/01/Building/0419/2023", "2, 3 & 4 BHK", "998 – 2,140 sq.ft", "₹58.0 L – ₹1.24 Cr", "₹5,800/sq.ft", "Dec 2027", "Under Construction"),
+    ("Sobha Arbor", "Sobha Limited", "Chennai", "Poonamallee", "TN/29/Building/0182/2022", "3 & 4 BHK", "1,558 – 2,340 sq.ft", "₹1.65 Cr – ₹2.48 Cr", "₹10,500/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Prestige Windsor Park", "Prestige Group", "Chennai", "Poonamallee", "TN/29/Building/0339/2020", "2 & 3 BHK", "1,013 – 1,427 sq.ft", "₹86.0 L – ₹1.22 Cr", "₹8,500/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Prestige Courtyards", "Prestige Group", "Chennai", "OMR Sholinganallur", "TN/29/Building/0118/2020", "2 & 3 BHK", "1,231 – 1,897 sq.ft", "₹1.05 Cr – ₹1.62 Cr", "₹8,500/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Casagrand First City", "Casagrand Builder", "Chennai", "OMR Sholinganallur", "TN/29/Building/0020/2021", "2, 3 & 4 BHK", "1,054 – 2,210 sq.ft", "₹78.0 L – ₹1.64 Cr", "₹7,400/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Casagrand Flagship", "Casagrand Builder", "Chennai", "Pallikaranai", "TN/29/Building/0342/2022", "2, 3 & 4 BHK", "1,020 – 2,190 sq.ft", "₹74.0 L – ₹1.58 Cr", "₹7,200/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Casagrand Cloud9", "Casagrand Builder", "Chennai", "OMR Sholinganallur", "TN/29/Building/0145/2023", "2, 3 & 4 BHK", "1,115 – 2,420 sq.ft", "₹86.0 L – ₹1.88 Cr", "₹7,700/sq.ft", "Dec 2027", "Under Construction"),
+    ("Brigade Xanadu", "Brigade Group", "Chennai", "Mogappair West", "TN/29/Building/0132/2018", "2 & 3 BHK", "1,140 – 1,780 sq.ft", "₹1.12 Cr – ₹1.75 Cr", "₹9,800/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Brigade Altius", "Brigade Group", "Chennai", "OMR Sholinganallur", "TN/29/Building/0410/2024", "3 & 4 BHK", "1,750 – 3,120 sq.ft", "₹1.85 Cr – ₹3.30 Cr", "₹10,550/sq.ft", "Dec 2028", "New Launch"),
+    ("TVS Emerald Jardin", "TVS Emerald", "Chennai", "Singaperumal Koil", "TN/01/Building/0298/2022", "2 & 3 BHK", "950 – 1,480 sq.ft", "₹54.0 L – ₹84.0 L", "₹5,650/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("TVS Emerald Elements", "TVS Emerald", "Chennai", "Kovilambakkam", "TN/29/Building/0189/2023", "2 & 3 BHK", "990 – 1,495 sq.ft", "₹84.0 L – ₹1.28 Cr", "₹8,500/sq.ft", "Dec 2027", "Under Construction"),
+    ("Appaswamy Clover by the River", "Appaswamy Real Estates", "Chennai", "Kotturpuram", "TN/29/Building/0092/2021", "3 & 4 BHK", "2,250 – 3,850 sq.ft", "₹4.25 Cr – ₹7.30 Cr", "₹18,900/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Olympia Opaline Sequel", "Olympia Group", "Chennai", "Navalur OMR", "TN/01/Building/0084/2019", "2 & 3 BHK", "1,080 – 1,620 sq.ft", "₹69.0 L – ₹1.04 Cr", "₹6,400/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Purva Windermere", "Puravankara", "Chennai", "Pallikaranai", "TN/29/Building/0112/2018", "2 & 3 BHK", "1,120 – 1,740 sq.ft", "₹82.0 L – ₹1.28 Cr", "₹7,300/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Purva Somerset House", "Puravankara", "Chennai", "Guindy", "TN/29/Building/0219/2020", "3 & 4 BHK", "1,940 – 3,720 sq.ft", "₹3.10 Cr – ₹5.95 Cr", "₹15,950/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Radiance Mercury", "Radiance Realty", "Chennai", "Perumbakkam", "TN/29/Building/0155/2019", "2 & 3 BHK", "960 – 1,520 sq.ft", "₹64.0 L – ₹1.02 Cr", "₹6,650/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Radiance Solitaire", "Radiance Realty", "Chennai", "Madhavaram", "TN/29/Building/0276/2022", "2 & 3 BHK", "1,020 – 1,610 sq.ft", "₹74.0 L – ₹1.18 Cr", "₹7,250/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("DRA 90 Degrees", "DRA Homes", "Chennai", "Kovilambakkam", "TN/29/Building/0314/2022", "2 & 3 BHK", "980 – 1,450 sq.ft", "₹79.0 L – ₹1.18 Cr", "₹8,050/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Urbanrise Revolution One", "Urbanrise", "Chennai", "Padur OMR", "TN/01/Building/0164/2020", "2 & 3 BHK", "790 – 1,140 sq.ft", "₹46.0 L – ₹67.0 L", "₹5,800/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Alliance Humming Gardens Villas", "Alliance Group", "Chennai", "Kelambakkam OMR", "TN/01/Building/0122/2019", "3 & 4 BHK Villas", "2,150 – 3,400 sq.ft", "₹1.48 Cr – ₹2.35 Cr", "₹6,900/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Mahindra Happinest Avadi", "Mahindra Lifespaces", "Chennai", "Avadi", "TN/02/Building/0140/2020", "2 BHK", "695 – 890 sq.ft", "₹38.0 L – ₹49.0 L", "₹5,450/sq.ft", "Ready to Move", "Ready to Move"),
+
+    # DELHI NCR (22 Projects)
+    ("DLF Privana South", "DLF Limited", "Delhi NCR", "Sector 77 Gurugram", "RC/REP/HARERA/GGM/772/504/2023/116", "4 BHK + Utility", "3,577 – 5,472 sq.ft", "₹6.80 Cr – ₹10.50 Cr", "₹19,000/sq.ft", "Dec 2028", "Under Construction"),
+    ("Godrej Tropical Isle", "Godrej Properties", "Delhi NCR", "Sector 146 Noida", "UPRERAPRJ303390", "3 & 4 BHK", "1,800 – 3,250 sq.ft", "₹2.45 Cr – ₹4.45 Cr", "₹13,600/sq.ft", "Dec 2028", "Under Construction"),
+    ("DLF The Ultima", "DLF Limited", "Delhi NCR", "Sector 81 Gurugram", "HARERA-GGM-2018", "3 & 4 BHK", "2,103 – 2,870 sq.ft", "₹2.95 Cr – ₹4.10 Cr", "₹14,100/sq.ft", "Ready to Move", "Ready to Move"),
+    ("DLF Privana West", "DLF Limited", "Delhi NCR", "Sector 76 Gurugram", "RC/REP/HARERA/GGM/819/551/2024/46", "4 BHK + Utility", "3,577 – 5,472 sq.ft", "₹6.95 Cr – ₹10.80 Cr", "₹19,400/sq.ft", "Dec 2028", "New Launch"),
+    ("DLF The Arbour", "DLF Limited", "Delhi NCR", "Sector 63 Gurugram", "RC/REP/HARERA/GGM/671/403/2023/15", "4 BHK", "3,956 sq.ft", "₹7.80 Cr – ₹8.40 Cr", "₹19,800/sq.ft", "Dec 2027", "Under Construction"),
+    ("Godrej Aristocrat", "Godrej Properties", "Delhi NCR", "Sector 49 Gurugram", "RC/REP/HARERA/GGM/767/499/2023/111", "3 & 4 BHK", "1,805 – 3,375 sq.ft", "₹3.45 Cr – ₹6.45 Cr", "₹19,100/sq.ft", "Dec 2028", "Under Construction"),
+    ("Godrej Zenith", "Godrej Properties", "Delhi NCR", "Sector 89 Gurugram", "RC/REP/HARERA/GGM/799/531/2024/26", "2, 3 & 4 BHK", "1,350 – 3,221 sq.ft", "₹1.95 Cr – ₹4.65 Cr", "₹14,400/sq.ft", "Dec 2028", "New Launch"),
+    ("Godrej Jardinia", "Godrej Properties", "Delhi NCR", "Sector 146 Noida", "UPRERAPRJ288309", "2, 3 & 4 BHK", "1,375 – 3,220 sq.ft", "₹1.98 Cr – ₹4.65 Cr", "₹14,400/sq.ft", "Dec 2028", "New Launch"),
+    ("M3M Altitude", "M3M India", "Delhi NCR", "Sector 65 Gurugram", "RC/REP/HARERA/GGM/821/553/2024/48", "4 BHK", "3,755 – 4,270 sq.ft", "₹7.40 Cr – ₹8.50 Cr", "₹19,700/sq.ft", "Dec 2028", "New Launch"),
+    ("M3M Mansion", "M3M India", "Delhi NCR", "Sector 113 Gurugram", "RC/REP/HARERA/GGM/802/534/2024/29", "3.5, 4.5 & 5 BHK", "2,080 – 6,695 sq.ft", "₹3.75 Cr – ₹12.10 Cr", "₹18,000/sq.ft", "Dec 2028", "New Launch"),
+    ("Smartworld One DXP", "Smartworld Developers", "Delhi NCR", "Sector 113 Gurugram", "RC/REP/HARERA/GGM/645/377/2022/120", "2.5, 3.5 & 4.5 BHK", "1,370 – 3,050 sq.ft", "₹2.25 Cr – ₹5.05 Cr", "₹16,400/sq.ft", "Dec 2027", "Under Construction"),
+    ("Sobha City Gurugram", "Sobha Limited", "Delhi NCR", "Sector 108 Gurugram", "RC/REP/HARERA/GGM/2018/01", "2 & 3 BHK", "1,381 – 2,343 sq.ft", "₹2.35 Cr – ₹3.98 Cr", "₹17,000/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Emaar Urban Ascent", "Emaar India", "Delhi NCR", "Sector 112 Gurugram", "RC/REP/HARERA/GGM/855/587/2024/82", "3 & 4 BHK", "2,165 – 3,150 sq.ft", "₹3.65 Cr – ₹5.35 Cr", "₹16,900/sq.ft", "Dec 2029", "New Launch"),
+    ("Tata Eureka Park", "Tata Value Homes", "Delhi NCR", "Sector 150 Noida", "UPRERAPRJ5448", "2 & 3 BHK", "1,100 – 1,575 sq.ft", "₹1.35 Cr – ₹1.95 Cr", "₹12,300/sq.ft", "Ready to Move", "Ready to Move"),
+    ("ATS Pious Orchards", "ATS Infrastructure", "Delhi NCR", "Sector 150 Noida", "UPRERAPRJ183246", "3 & 5 BHK", "2,350 – 3,200 sq.ft", "₹2.85 Cr – ₹3.90 Cr", "₹12,150/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Ace Starlit", "Ace Group", "Delhi NCR", "Sector 152 Noida", "UPRERAPRJ677294", "2 & 3 BHK", "1,350 – 1,775 sq.ft", "₹1.68 Cr – ₹2.22 Cr", "₹12,450/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Max Estates 128", "Max Estates", "Delhi NCR", "Sector 128 Noida", "UPRERAPRJ446459", "4 & 5 BHK", "4,400 – 5,500 sq.ft", "₹8.90 Cr – ₹11.20 Cr", "₹20,200/sq.ft", "Dec 2028", "Under Construction"),
+    ("Signature Global Titanium SPR", "Signature Global", "Delhi NCR", "Sector 71 Gurugram", "RC/REP/HARERA/GGM/831/563/2024/58", "3.5 & 4.5 BHK", "2,780 – 3,780 sq.ft", "₹4.15 Cr – ₹5.65 Cr", "₹14,900/sq.ft", "Dec 2028", "New Launch"),
+    ("Krisumi Waterside Residences", "Krisumi Corporation", "Delhi NCR", "Sector 36A Gurugram", "RC/REP/HARERA/GGM/810/542/2024/37", "2, 3 & 4 BHK", "1,750 – 3,900 sq.ft", "₹3.15 Cr – ₹7.05 Cr", "₹18,000/sq.ft", "Dec 2028", "New Launch"),
+    ("Eldeco Live By The Greens", "Eldeco Group", "Delhi NCR", "Sector 150 Noida", "UPRERAPRJ15172", "2 & 3 BHK", "1,137 – 1,404 sq.ft", "₹1.32 Cr – ₹1.64 Cr", "₹11,600/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Gaur Saundaryam", "Gaurs Group", "Delhi NCR", "Noida Extension", "UPRERAPRJ6710", "3 & 4 BHK", "1,550 – 2,525 sq.ft", "₹1.28 Cr – ₹2.10 Cr", "₹8,250/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Central Park Flower Valley", "Central Park", "Delhi NCR", "Sohna Road Gurugram", "RC/REP/HARERA/GGM/344/76/2019/38", "3 & 4 BHK", "1,785 – 2,950 sq.ft", "₹2.15 Cr – ₹3.55 Cr", "₹12,000/sq.ft", "Ready to Move", "Ready to Move"),
+
+    # PUNE (22 Projects)
+    ("Lodha Giardino", "Lodha Group", "Pune", "Kharadi", "P52100047587", "2, 3 & 4 BHK", "840 – 1,780 sq.ft", "₹98.0 L – ₹2.10 Cr", "₹11,600/sq.ft", "Dec 2027", "Under Construction"),
+    ("Godrej River Royale", "Godrej Properties", "Pune", "Mahalunge Hinjewadi", "P52100052957", "3 & 4 BHK", "1,688 – 2,304 sq.ft", "₹1.65 Cr – ₹2.28 Cr", "₹9,800/sq.ft", "Mar 2029", "New Launch"),
+    ("Sobha Nesara", "Sobha Limited", "Pune", "Kothrud", "P52100020112", "3 & 4 BHK", "1,480 – 2,250 sq.ft", "₹1.85 Cr – ₹2.80 Cr", "₹12,400/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Lodha Estilo", "Lodha Group", "Pune", "Kharadi", "P52100054119", "3 & 4 BHK", "1,350 – 2,150 sq.ft", "₹1.65 Cr – ₹2.65 Cr", "₹12,200/sq.ft", "Dec 2028", "New Launch"),
+    ("Lodha Panache", "Lodha Group", "Pune", "Hinjewadi", "P52100046328", "2, 3 & 4 BHK", "860 – 1,750 sq.ft", "₹88.0 L – ₹1.80 Cr", "₹10,200/sq.ft", "Dec 2027", "Under Construction"),
+    ("Godrej Evergreen Square", "Godrej Properties", "Pune", "Hinjewadi", "P52100077210", "2 & 3 BHK", "740 – 1,180 sq.ft", "₹74.0 L – ₹1.18 Cr", "₹9,950/sq.ft", "Dec 2028", "New Launch"),
+    ("Godrej Rivergreens", "Godrej Properties", "Pune", "Manjari Kharadi", "P52100024618", "2 & 3 BHK", "650 – 980 sq.ft", "₹59.0 L – ₹89.0 L", "₹9,050/sq.ft", "Ready to Move", "Ready to Move"),
+    ("VTP Velvet Villas", "VTP Realty", "Pune", "Kharadi", "P52100032890", "3 & 4 BHK Villas", "2,450 – 3,600 sq.ft", "₹2.95 Cr – ₹4.35 Cr", "₹12,050/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("VTP Bellissimo", "VTP Realty", "Pune", "Hinjewadi", "P52100029140", "2 & 3 BHK", "720 – 1,120 sq.ft", "₹66.0 L – ₹1.04 Cr", "₹9,200/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Kolte Patil Life Republic", "Kolte Patil Developers", "Pune", "Hinjewadi", "P52100002646", "2 & 3 BHK", "690 – 1,090 sq.ft", "₹58.0 L – ₹92.0 L", "₹8,400/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Kolte Patil 24K Altura", "Kolte Patil Developers", "Pune", "Baner", "P52100030819", "3 & 4 BHK", "1,290 – 1,850 sq.ft", "₹1.62 Cr – ₹2.35 Cr", "₹12,550/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Panchshil Eon Waterfront", "Panchshil Realty", "Pune", "Kharadi", "P52100001890", "3 & 4 BHK", "2,400 – 4,200 sq.ft", "₹3.10 Cr – ₹5.45 Cr", "₹12,900/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Panchshil Towers", "Panchshil Realty", "Pune", "Kharadi", "P52100002310", "3 & 4 BHK", "2,250 – 3,900 sq.ft", "₹2.85 Cr – ₹4.95 Cr", "₹12,650/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Gera World of Joy", "Gera Developments", "Pune", "Kharadi", "P52100020268", "2 & 3 BHK", "760 – 1,190 sq.ft", "₹84.0 L – ₹1.32 Cr", "₹11,050/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Gera Island of Joy", "Gera Developments", "Pune", "Kharadi", "P52100051492", "2, 3 & 4 BHK", "790 – 1,680 sq.ft", "₹92.0 L – ₹1.96 Cr", "₹11,600/sq.ft", "Dec 2028", "Under Construction"),
+    ("Kohinoor Kaleido", "Kohinoor Group", "Pune", "Wagholi", "P52100046027", "2 & 3 BHK", "710 – 1,060 sq.ft", "₹54.0 L – ₹81.0 L", "₹7,600/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Kohinoor Coral", "Kohinoor Group", "Pune", "Hinjewadi", "P52100021904", "2 BHK", "680 – 790 sq.ft", "₹56.0 L – ₹66.0 L", "₹8,250/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Rohan Viti", "Rohan Builders", "Pune", "Wakad", "P52100028510", "2 & 3 BHK", "740 – 1,140 sq.ft", "₹76.0 L – ₹1.18 Cr", "₹10,250/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Rohan Ekam", "Rohan Builders", "Pune", "Balewadi", "P52100051822", "2, 3 & 4 BHK", "880 – 1,920 sq.ft", "₹1.12 Cr – ₹2.45 Cr", "₹12,700/sq.ft", "Dec 2028", "Under Construction"),
+    ("Kasturi Apostrophe", "Kasturi Housing", "Pune", "Wakad", "P52100001482", "2 & 3 BHK", "840 – 1,350 sq.ft", "₹89.0 L – ₹1.44 Cr", "₹10,600/sq.ft", "Ready to Move", "Ready to Move"),
+    ("Kasturi Balmoral Hillside", "Kasturi Housing", "Pune", "Balewadi", "P52100033490", "3 & 4 BHK", "1,490 – 2,280 sq.ft", "₹1.92 Cr – ₹2.95 Cr", "₹12,850/sq.ft", "Dec 2026", "Nearing Possession"),
+    ("Amanora Gateway Towers", "Amanora Park Town", "Pune", "Hadapsar", "P52100002190", "2, 3 & 4 BHK", "980 – 2,450 sq.ft", "₹1.18 Cr – ₹2.95 Cr", "₹12,000/sq.ft", "Ready to Move", "Ready to Move"),
+]
+
+SEO_PROJECTS = []
+for idx, row in enumerate(RAW_193_PROJECTS, start=1):
+    p_name, p_builder, p_city, p_loc, p_rera, p_cfg, p_area, p_price, p_rate, p_poss, p_stat = row
+    p_slug = f"{slugify(p_name)}-{slugify(p_loc)}"
+    stamp_label = (
+        "7.5% Telangana IGRS" if p_city == "Hyderabad"
+        else "6.6% Karnataka Kaveri" if p_city == "Bengaluru"
+        else "6.0% Maharashtra IGR" if p_city == "Mumbai"
+        else "9.0% Tamil Nadu Reg" if p_city == "Chennai"
+        else "7.0% Haryana / UP Stamp" if p_city == "Delhi NCR"
+        else "7.0% Maharashtra IGR"
+    )
+    SEO_PROJECTS.append({
+        "id": idx,
+        "slug": p_slug,
+        "name": p_name.strip(),
+        "builder": p_builder.strip(),
+        "city": p_city,
+        "locality": p_loc,
+        "rera": p_rera,
+        "config": p_cfg,
+        "area": p_area,
+        "price": p_price,
+        "rate": p_rate,
+        "possession": p_poss,
+        "status": p_stat,
+        "yield": "4.4% Est. Rental Yield",
+        "stamp": stamp_label,
+    })
+
+SEO_PROJECT_BY_SLUG = {p["slug"]: p for p in SEO_PROJECTS}
+SEO_PROJECT_BY_RERA = {slugify(p["rera"]): p for p in SEO_PROJECTS}
 
 
 # =============================================================================
-# FRONTEND & SEO ROUTES
+# FRONTEND & SEO ROUTES (450+ INDEXABLE PAGES)
 # =============================================================================
 @app.before_request
 def enforce_canonical_domain():
@@ -182,7 +471,6 @@ def enforce_canonical_domain():
 @app.route("/")
 def serve_home():
     resp = send_from_directory(BASE_DIR, "index.html")
-    # If URL has query filters (?q=... or ?city=...), tell Google not to index duplicate parameter URLs
     if request.query_string:
         resp.headers["X-Robots-Tag"] = "noindex, follow"
     return resp
@@ -190,7 +478,6 @@ def serve_home():
 
 @app.route("/index.html")
 def redirect_index_html():
-    """Eliminates duplicate /index.html indexing in Google Search Console."""
     return redirect("https://thewaypropindia.com/", code=301)
 
 
@@ -219,15 +506,8 @@ def redirect_trends_seo():
     return redirect("https://thewaypropindia.com/?tab=trends", code=301)
 
 
-@app.route("/project/<slug>")
-def seo_project_page(slug):
-    """Dedicated Google-indexable SEO landing page with RealEstateListing & FAQ JSON-LD schema."""
-    proj = next((p for p in SEO_PROJECTS if p["slug"] == slug), None)
-    if not proj:
-        q = slug.replace("-", " ")
-        return redirect(f"https://thewaypropindia.com/?q={q}", code=301)
-
-    related = [p for p in SEO_PROJECTS if p["city"] == proj["city"] and p["slug"] != slug][:6]
+def _render_project_seo_html(proj: dict, canonical_url: str) -> str:
+    related = [p for p in SEO_PROJECTS if p["city"] == proj["city"] and p["slug"] != proj["slug"]][:6]
     html = """
     <!DOCTYPE html>
     <html lang="en">
@@ -235,8 +515,8 @@ def seo_project_page(slug):
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>{{ p.name }} {{ p.locality }} {{ p.city }} – Price, RERA {{ p.rera }}, Rental Yield & PDF Report | The Way Prop India</title>
-      <meta name="description" content="Official RERA audit for {{ p.name }} by {{ p.builder }} in {{ p.locality }}, {{ p.city }}. RERA ID {{ p.rera }}, {{ p.config }} ({{ p.area }}), price {{ p.price }} ({{ p.rate }}), expected rent {{ p.yield }}, possession {{ p.possession }} & downloadable PDF cost sheet." />
-      <link rel="canonical" href="https://thewaypropindia.com/project/{{ p.slug }}" />
+      <meta name="description" content="Official RERA audit for {{ p.name }} by {{ p.builder }} in {{ p.locality }}, {{ p.city }}. RERA ID {{ p.rera }}, {{ p.config }} ({{ p.area }}), price {{ p.price }} ({{ p.rate }}), possession {{ p.possession }} & downloadable PDF cost sheet." />
+      <link rel="canonical" href="{{ canonical_url }}" />
       <script src="https://cdn.tailwindcss.com"></script>
       <script type="application/ld+json">
       {
@@ -244,7 +524,7 @@ def seo_project_page(slug):
         "@type": "RealEstateListing",
         "name": "{{ p.name }} - {{ p.config }} in {{ p.locality }}, {{ p.city }}",
         "description": "State RERA verified {{ p.config }} residences by {{ p.builder }} in {{ p.locality }}, {{ p.city }}. Official RERA ID: {{ p.rera }}.",
-        "url": "https://thewaypropindia.com/project/{{ p.slug }}",
+        "url": "{{ canonical_url }}",
         "offers": {
           "@type": "Offer",
           "priceCurrency": "INR",
@@ -348,7 +628,7 @@ def seo_project_page(slug):
           <div class="p-4 rounded-2xl bg-[#0F172A] text-white space-y-1.5 text-xs">
             <div class="font-black text-amber-400 uppercase tracking-wider text-[10px]">Buyer Due-Diligence Summary</div>
             <p class="text-slate-300 leading-relaxed">
-              {{ p.name }} is a RERA-approved residential development by {{ p.builder }} located in the prime {{ p.locality }} corridor of {{ p.city }}. Buyers can inspect the slab-wise Construction-Linked Payment (CLP) schedule, RERA carpet area efficiency, and download an official branded PDF cost sheet directly on The Way Prop India without broker spam.
+              {{ p.name }} is a RERA-approved residential development by {{ p.builder }} located in {{ p.locality }}, {{ p.city }}. Inspect the slab-wise Construction-Linked Payment (CLP) schedule, RERA carpet area efficiency, and download an official branded PDF cost sheet on The Way Prop India without broker spam.
             </p>
           </div>
 
@@ -380,7 +660,108 @@ def seo_project_page(slug):
     </body>
     </html>
     """
-    return render_template_string(html, p=proj, related=related)
+    return render_template_string(html, p=proj, related=related, canonical_url=canonical_url)
+
+
+@app.route("/project/<slug>")
+def seo_project_page(slug):
+    """Dedicated Google-indexable SEO landing page for all 193 RERA projects."""
+    proj = SEO_PROJECT_BY_SLUG.get(slug)
+    if not proj:
+        q = slug.replace("-", " ")
+        return redirect(f"https://thewaypropindia.com/?q={q}", code=301)
+    return _render_project_seo_html(proj, f"https://thewaypropindia.com/project/{proj['slug']}")
+
+
+@app.route("/rera/<rera_slug>")
+def seo_rera_id_page(rera_slug):
+    """Dedicated Google-indexable SEO page keyed directly by State RERA Registration ID."""
+    proj = SEO_PROJECT_BY_RERA.get(slugify(rera_slug))
+    if not proj:
+        return redirect(f"https://thewaypropindia.com/?q={rera_slug}", code=301)
+    return _render_project_seo_html(proj, f"https://thewaypropindia.com/rera/{slugify(proj['rera'])}")
+
+
+@app.route("/corridor/<corridor_slug>")
+def seo_corridor_page(corridor_slug):
+    """Dedicated Google-indexable SEO landing page for 66 metro micro-market corridors."""
+    match = next(
+        (c for c in SEO_CORRIDORS if f"{slugify(c[0])}-{slugify(c[1])}" == corridor_slug),
+        None,
+    )
+    if not match:
+        return redirect("https://thewaypropindia.com/", code=301)
+
+    c_name, c_city, c_rate, c_growth = match
+    first_word = c_name.split()[0].lower()
+    matching_projects = [
+        p for p in SEO_PROJECTS
+        if p["city"] == c_city and (first_word in p["locality"].lower() or c_name.lower() in p["locality"].lower())
+    ] or [p for p in SEO_PROJECTS if p["city"] == c_city][:8]
+
+    html = """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>RERA Approved Flats & Villas in {{ c_name }}, {{ c_city }} – {{ c_rate }} | The Way Prop India</title>
+      <meta name="description" content="Compare State RERA-verified apartments, villas & plots in {{ c_name }}, {{ c_city }}. Avg price {{ c_rate }} ({{ c_growth }}), zero broker spam & downloadable PDF cost sheets." />
+      <link rel="canonical" href="https://thewaypropindia.com/corridor/{{ corridor_slug }}" />
+      <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-[#F4F6FA] text-slate-900 font-sans antialiased">
+      <header class="bg-[#0F172A] text-white border-b border-slate-800 px-4 py-3.5">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+          <a href="/" class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center">TW</span>
+            <span class="font-black text-sm sm:text-base">The Way Prop <span class="text-amber-400">India</span></span>
+          </a>
+          <a href="/?city={{ c_city }}&q={{ c_name }}" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">
+            Interactive {{ c_name }} Search →
+          </a>
+        </div>
+      </header>
+
+      <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-2">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-black">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800">Avg Rate: {{ c_rate }}</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">Appreciation: {{ c_growth }}</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black text-slate-900">RERA Verified Projects in {{ c_name }}, {{ c_city }}</h1>
+          <p class="text-xs sm:text-sm text-slate-600">Inspect verified RERA numbers, possession timelines, rental yields, and all-in flat cost sheets in {{ c_name }}.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {% for p in projects %}
+          <a href="/project/{{ p.slug }}" class="bg-white rounded-2xl border border-slate-200 hover:border-amber-500 p-4 transition block space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-black">
+              <span class="text-emerald-700">✓ RERA: {{ p.rera }}</span>
+              <span class="text-slate-500">{{ p.status }}</span>
+            </div>
+            <div class="text-base font-black text-slate-900">{{ p.name }}</div>
+            <div class="text-xs text-slate-500">{{ p.builder }} • {{ p.locality }}, {{ p.city }}</div>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span class="font-black text-slate-900">{{ p.price }}</span>
+              <span class="font-extrabold text-amber-700">{{ p.rate }} →</span>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      </main>
+    </body>
+    </html>
+    """
+    return render_template_string(
+        html,
+        c_name=c_name,
+        c_city=c_city,
+        c_rate=c_rate,
+        c_growth=c_growth,
+        corridor_slug=corridor_slug,
+        projects=matching_projects,
+    )
 
 
 @app.route("/city/<city_slug>")
@@ -460,19 +841,29 @@ def redirect_legacy_pages(subpath):
 
 @app.route("/sitemap.xml")
 def serve_sitemap():
-    """Dynamically serves sitemap.xml including homepage, all 6 city hubs & all RERA project pages."""
+    """Dynamically serves 450+ canonical URLs (Homepage + 6 Cities + 66 Corridors + 193 Projects + 193 RERA IDs)."""
     today = datetime.now().strftime("%Y-%m-%d")
-    urls = [
-        f"  <url><loc>https://thewaypropindia.com/</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>"
-    ]
+    seen = set()
+    urls = []
+
+    def add_url(loc: str, freq: str, prio: str) -> None:
+        if loc not in seen:
+            seen.add(loc)
+            urls.append(
+                f"  <url><loc>{loc}</loc><lastmod>{today}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority></url>"
+            )
+
+    add_url("https://thewaypropindia.com/", "daily", "1.0")
+
     for c in SEO_CITIES:
-        urls.append(
-            f"  <url><loc>https://thewaypropindia.com/city/{c['slug']}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>"
-        )
+        add_url(f"https://thewaypropindia.com/city/{c['slug']}", "daily", "0.9")
+
+    for c_name, c_city, _, _ in SEO_CORRIDORS:
+        add_url(f"https://thewaypropindia.com/corridor/{slugify(c_name)}-{slugify(c_city)}", "daily", "0.88")
+
     for p in SEO_PROJECTS:
-        urls.append(
-            f"  <url><loc>https://thewaypropindia.com/project/{p['slug']}</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>"
-        )
+        add_url(f"https://thewaypropindia.com/project/{p['slug']}", "weekly", "0.85")
+        add_url(f"https://thewaypropindia.com/rera/{slugify(p['rera'])}", "weekly", "0.80")
 
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
