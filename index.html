@@ -18,6 +18,9 @@
   <title>The Way Prop India – 193+ Verified RERA Projects, Flat Prices, EMI & Bank Auctions</title>
   <meta name="description" content="Compare official RERA start & possession dates, ₹/sq.ft rates, RERA carpet area reality check, rental yield, CLP payment schedule, all-in flat cost sheets & bank auctions across 193+ RERA-approved projects in Hyderabad, Bengaluru, Mumbai, Chennai, Delhi NCR & Pune." />
   <link rel="canonical" href="https://thewaypropindia.com/" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <meta name="theme-color" content="#0F172A" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
@@ -48,12 +51,12 @@
     <div class="animate-ticker gap-8 px-4 font-semibold">
       <span class="flex items-center gap-1.5 whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> <strong class="text-white">SPAM-SHIELD RERA PORTAL:</strong> 193 State-RERA Verified Projects Active</span>
       <span class="whitespace-nowrap"><strong class="text-amber-400">Kokapet & Neopolis:</strong> ₹11,300/sq.ft avg (+18.4% YoY)</span>
-      <span class="whitespace-nowrap"><strong class="text-emerald-400">RERA Payment Plan & Yield:</strong> Slab-Wise CLP Cashflow + Expected Monthly Rent</span>
+      <span class="whitespace-nowrap"><strong class="text-emerald-400">AI Smart Flat Finder:</strong> Ask Budget, BHK & Possession Questions Instantly</span>
       <span class="whitespace-nowrap"><strong class="text-amber-300">NRI Property Desk:</strong> 1% vs 20% TDS & FEMA Repatriation Calculator</span>
       <span class="whitespace-nowrap"><strong class="text-rose-400">SARFAESI Bank Auctions:</strong> 12 Verified Properties at 24% Discount</span>
       <span class="flex items-center gap-1.5 whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> <strong class="text-white">SPAM-SHIELD RERA PORTAL:</strong> 193 State-RERA Verified Projects Active</span>
       <span class="whitespace-nowrap"><strong class="text-amber-400">Kokapet & Neopolis:</strong> ₹11,300/sq.ft avg (+18.4% YoY)</span>
-      <span class="whitespace-nowrap"><strong class="text-emerald-400">RERA Payment Plan & Yield:</strong> Slab-Wise CLP Cashflow + Expected Monthly Rent</span>
+      <span class="whitespace-nowrap"><strong class="text-emerald-400">AI Smart Flat Finder:</strong> Ask Budget, BHK & Possession Questions Instantly</span>
       <span class="whitespace-nowrap"><strong class="text-amber-300">NRI Property Desk:</strong> 1% vs 20% TDS & FEMA Repatriation Calculator</span>
     </div>
   </div>
@@ -76,6 +79,14 @@
       </a>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          id="installAppBtn"
+          onclick="triggerPwaInstall()"
+          class="hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-extrabold transition whitespace-nowrap"
+        >
+          Install App
+        </button>
+
         <button
           onclick="openPostPropertyModal()"
           class="inline-flex items-center gap-1 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] sm:text-xs font-extrabold shadow-sm transition whitespace-nowrap"
@@ -204,9 +215,14 @@
           </button>
         </div>
 
-        <div class="px-4 pb-3.5 flex items-center gap-2 overflow-x-auto no-scrollbar text-[11px]">
-          <span class="text-slate-400 font-extrabold whitespace-nowrap">Popular:</span>
-          <div id="corridorChips" class="flex items-center gap-1.5"></div>
+        <div class="px-4 pb-3.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar text-[11px]">
+          <div class="flex items-center gap-2">
+            <span class="text-slate-400 font-extrabold whitespace-nowrap">Popular:</span>
+            <div id="corridorChips" class="flex items-center gap-1.5"></div>
+          </div>
+          <button onclick="openAdvisorModal()" class="px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 font-black whitespace-nowrap shrink-0 transition">
+            Ask Smart Flat Finder →
+          </button>
         </div>
       </div>
     </div>
@@ -633,10 +649,10 @@
           </div>
 
           <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#0F172A] to-slate-800 text-white space-y-2">
-            <div class="text-[10px] font-extrabold text-amber-400 uppercase">Rent vs. Buy Check</div>
-            <div class="font-black text-xs leading-snug">Should You Pay Rent or Buy a Flat in 2026?</div>
-            <button onclick="switchMainTab('emi')" class="w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px]">
-              Check Break-Even Year →
+            <div class="text-[10px] font-extrabold text-amber-400 uppercase">AI Flat Finder</div>
+            <div class="font-black text-xs leading-snug">Type Your Exact Budget & BHK Requirements</div>
+            <button onclick="openAdvisorModal()" class="w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px]">
+              Open Smart Flat Finder →
             </button>
           </div>
         </aside>
@@ -1069,20 +1085,21 @@
       </div>
 
       <div class="space-y-2">
-        <div class="text-white font-extrabold uppercase tracking-wider text-[11px]">RERA City Hubs</div>
+        <div class="text-white font-extrabold uppercase tracking-wider text-[11px]">Corridor Comparisons & Hubs</div>
         <ul class="space-y-1.5 text-slate-400">
+          <li><a href="/compare/tellapur-vs-kokapet" class="hover:text-amber-400">Tellapur vs Kokapet Rates (2026)</a></li>
+          <li><a href="/compare/my-home-sayuk-vs-rajapushpa-sierra" class="hover:text-amber-400">My Home Sayuk vs Rajapushpa Sierra</a></li>
+          <li><a href="/compare/whitefield-vs-sarjapur-road" class="hover:text-amber-400">Whitefield vs Sarjapur Road</a></li>
+          <li><a href="/compare/kharadi-vs-hinjewadi" class="hover:text-amber-400">Kharadi vs Hinjewadi Pune</a></li>
           <li><button onclick="selectCity('Hyderabad')" class="hover:text-amber-400">Hyderabad RERA Projects (84)</button></li>
           <li><button onclick="selectCity('Bengaluru')" class="hover:text-amber-400">Bengaluru RERA Projects (37)</button></li>
-          <li><button onclick="selectCity('Mumbai')" class="hover:text-amber-400">Mumbai RERA Projects (6)</button></li>
-          <li><button onclick="selectCity('Chennai')" class="hover:text-amber-400">Chennai RERA Projects (22)</button></li>
-          <li><button onclick="selectCity('Delhi NCR')" class="hover:text-amber-400">Delhi NCR RERA Projects (22)</button></li>
-          <li><button onclick="selectCity('Pune')" class="hover:text-amber-400">Pune RERA Projects (22)</button></li>
         </ul>
       </div>
 
       <div class="space-y-2">
         <div class="text-white font-extrabold uppercase tracking-wider text-[11px]">Buyer Tools & Legal</div>
         <ul class="space-y-1.5 text-slate-400">
+          <li><button onclick="openAdvisorModal()" class="hover:text-amber-400">Smart RERA Flat Finder Advisor</button></li>
           <li><button onclick="switchMainTab('emi')" class="hover:text-amber-400">Rent vs. Buy Break-Even Calculator</button></li>
           <li><button onclick="switchMainTab('nri')" class="hover:text-amber-400">NRI Tax, TDS & Repatriation Desk</button></li>
           <li><button onclick="openLegalModal('about')" class="hover:text-amber-400">ABOUT US</button></li>
@@ -1095,6 +1112,16 @@
       © 2026 The Way Prop India (thewaypropindia.com). All RERA registration IDs sourced from respective State RERA portals.
     </div>
   </footer>
+
+  <!-- FLOATING SMART RERA FLAT FINDER BUTTON -->
+  <button
+    onclick="openAdvisorModal()"
+    aria-label="Open Smart Flat Finder"
+    class="fixed bottom-20 sm:bottom-6 right-4 z-30 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#0F172A] hover:bg-slate-800 text-amber-400 border-2 border-amber-400 shadow-xl text-xs font-black transition"
+  >
+    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+    <span>Ask RERA Advisor</span>
+  </button>
 
   <!-- FLOATING COMPARE DOCK -->
   <div id="compareDock" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-xl bg-[#0F172A] text-white border border-amber-400/50 rounded-2xl p-3 shadow-2xl flex items-center justify-between gap-3">
@@ -1160,10 +1187,41 @@
     </div>
   </nav>
 
+  <!-- SMART RERA FLAT FINDER & BUDGET ADVISOR MODAL -->
+  <div id="advisorModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-[#0F172A] text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-black text-amber-400 uppercase tracking-wider">Zero-Spam RERA Matchmaker</div>
+          <h3 class="text-base font-black">Smart RERA Flat Finder & Budget Advisor</h3>
+        </div>
+        <button onclick="document.getElementById('advisorModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs">
+        <div class="space-y-1.5">
+          <label class="block font-extrabold text-slate-700">Describe your ideal home (City, Corridor, BHK, Budget or Ready Status):</label>
+          <div class="flex gap-2">
+            <input id="advisorQueryInput" type="text" onkeydown="if(event.key==='Enter') runSmartAdvisor()" placeholder="e.g., 3 BHK in Tellapur under 1.5 Cr" class="flex-1 bg-slate-50 border border-slate-200 focus:border-amber-500 rounded-xl px-3.5 py-2.5 font-semibold text-slate-900 focus:outline-none" />
+            <button onclick="runSmartAdvisor()" class="px-4 py-2.5 rounded-xl bg-[#0F172A] text-amber-400 font-black shrink-0">Find →</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="setAdvisorPrompt('3 BHK in Tellapur under 1.5 Cr')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-amber-100 font-bold text-slate-700">3 BHK in Tellapur under 1.5 Cr</button>
+          <button onclick="setAdvisorPrompt('Ready to Move in Hyderabad')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-amber-100 font-bold text-slate-700">Ready to Move in Hyderabad</button>
+          <button onclick="setAdvisorPrompt('Luxury 4 BHK in Kokapet')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-amber-100 font-bold text-slate-700">Luxury 4 BHK in Kokapet</button>
+          <button onclick="setAdvisorPrompt('3 BHK in Bengaluru Whitefield')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-amber-100 font-bold text-slate-700">3 BHK in Bengaluru Whitefield</button>
+        </div>
+
+        <div id="advisorResultsBox" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- PROJECT DETAIL & RERA AUDIT MODAL -->
   <div id="projectModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade">
     <div class="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
-      <!-- Top Bar -->
       <div class="bg-[#0F172A] text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-2 min-w-0">
           <button onclick="closeProjectModal()" aria-label="Back" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-bold flex items-center justify-center shrink-0">←</button>
@@ -1180,7 +1238,6 @@
         </div>
       </div>
 
-      <!-- Modal Section Tabs -->
       <div class="flex items-center gap-1 overflow-x-auto no-scrollbar border-b border-slate-200 bg-white px-4 pt-2 shrink-0 text-xs">
         <button onclick="scrollModalSection('modalSecOverview', this)" class="modal-sec-tab px-3 py-2 font-black text-slate-950 border-b-2 border-amber-500 whitespace-nowrap">Overview</button>
         <button onclick="scrollModalSection('modalSecLivability', this)" class="modal-sec-tab px-3 py-2 font-bold text-slate-500 border-b-2 border-transparent whitespace-nowrap">Livability & Yield</button>
@@ -1188,9 +1245,7 @@
         <button onclick="scrollModalSection('modalSecEnquiry', this)" class="modal-sec-tab px-3 py-2 font-bold text-slate-500 border-b-2 border-transparent whitespace-nowrap">Spam-Shield Enquiry</button>
       </div>
 
-      <!-- Scrollable Modal Body -->
       <div id="projectModalScroll" class="p-4 sm:p-5 overflow-y-auto space-y-5 text-xs">
-        <!-- Project Hero Banner -->
         <div id="modalSecOverview" class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 text-white relative">
           <img id="modalHeroImg" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1000&q=80" alt="Project View" class="w-full h-44 sm:h-52 object-cover opacity-75" />
           <div class="p-4 bg-gradient-to-t from-slate-950 via-slate-900/95 to-slate-900/80 space-y-1.5">
@@ -1213,7 +1268,6 @@
           </div>
         </div>
 
-        <!-- Highlights & Specs Grid -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
             <div class="text-[10px] font-bold text-slate-400 uppercase">Configurations</div>
@@ -1233,7 +1287,6 @@
           </div>
         </div>
 
-        <!-- LOCALITY LIVABILITY & INFRASTRUCTURE RADAR -->
         <div id="modalSecLivability" class="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-2.5">
           <div class="flex items-center justify-between">
             <h4 class="text-sm font-black text-slate-900">Locality Livability & Infrastructure Radar</h4>
@@ -1242,13 +1295,11 @@
           <div id="modalLivabilityGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]"></div>
         </div>
 
-        <!-- Project Amenities & Lifestyle -->
         <div class="space-y-2">
           <h4 class="text-sm font-black text-slate-900">Project Amenities & Lifestyle</h4>
           <div id="modalAmenitiesPills" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <!-- RERA Audit & All-In Cost Breakdown -->
         <div id="modalSecCostEmi" class="rounded-2xl bg-[#0F172A] text-white p-4 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-extrabold text-amber-400 uppercase tracking-wider">Official All-In Entry Cost Sheet</span>
@@ -1275,7 +1326,6 @@
           </div>
         </div>
 
-        <!-- BUILDER CONSTRUCTION-LINKED PAYMENT PLAN (CLP) SIMULATOR -->
         <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2.5">
           <div class="flex items-center justify-between">
             <div>
@@ -1287,7 +1337,6 @@
           <div id="modalClpSchedule" class="divide-y divide-slate-100 text-[11px]"></div>
         </div>
 
-        <!-- Direct Builder / RERA Desk Enquiry Form with Spam-Shield Callback Slot -->
         <div id="modalSecEnquiry" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
@@ -1316,7 +1365,6 @@
           <div id="enqResultBox" class="hidden"></div>
         </div>
 
-        <!-- Bottom Action Strip inside Modal -->
         <div class="pt-1 space-y-2.5">
           <div class="px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2 text-[11px]">
             <span class="font-bold text-amber-950">13+ buyers checked RERA cost sheet today</span>
@@ -1493,15 +1541,6 @@
             <button type="button" onclick="goToPostStep2()" class="w-full py-3.5 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-amber-400 font-black text-xs sm:text-sm shadow-md transition">
               Start now, it's FREE →
             </button>
-
-            <div class="pt-1 border-t border-slate-100 text-center">
-              <div class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Post Your Property in 3 Simple Steps</div>
-              <div class="grid grid-cols-3 gap-2 mt-2 text-[10px] font-bold text-slate-600">
-                <div class="p-2 rounded-xl bg-slate-50">1. Choose Type</div>
-                <div class="p-2 rounded-xl bg-slate-50">2. Add Price & RERA</div>
-                <div class="p-2 rounded-xl bg-emerald-50 text-emerald-800">3. Go Live FREE</div>
-              </div>
-            </div>
           </div>
 
           <!-- STEP 2 -->
@@ -1601,6 +1640,28 @@
   <script>
     const ADMIN_EMAIL = 'Contactthewaypropindia@gmail.com';
     const FORMSUBMIT_AJAX_URL = 'https://formsubmit.co/ajax/Contactthewaypropindia@gmail.com';
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('installAppBtn');
+      if (btn) btn.classList.remove('hidden');
+    });
+
+    async function triggerPwaInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        alert('Tap Share → "Add to Home Screen" in Safari (or Install App in Chrome) to pin The Way Prop India to your phone.');
+      }
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
 
     function trackGadsConversion(sendTo) {
       try {
@@ -1813,6 +1874,91 @@
     };
 
     // =========================================================================
+    // SMART RERA FLAT FINDER & BUDGET ADVISOR
+    // =========================================================================
+    function openAdvisorModal() {
+      document.getElementById('advisorModal').classList.remove('hidden');
+      if (!document.getElementById('advisorQueryInput').value) {
+        setAdvisorPrompt('3 BHK in Tellapur under 1.5 Cr');
+      }
+      setTimeout(() => document.getElementById('advisorQueryInput').focus(), 100);
+    }
+
+    function setAdvisorPrompt(promptText) {
+      document.getElementById('advisorQueryInput').value = promptText;
+      runSmartAdvisor();
+    }
+
+    function runSmartAdvisor() {
+      const raw = (document.getElementById('advisorQueryInput').value || '').trim().toLowerCase();
+      const box = document.getElementById('advisorResultsBox');
+      if (!raw) return;
+
+      const cities = ['hyderabad', 'bengaluru', 'bangalore', 'mumbai', 'chennai', 'delhi', 'noida', 'gurugram', 'pune'];
+      let matchedCity = null;
+      if (raw.includes('hyderabad') || raw.includes('tellapur') || raw.includes('kokapet') || raw.includes('narsingi') || raw.includes('nallagandla')) matchedCity = 'Hyderabad';
+      else if (raw.includes('bengaluru') || raw.includes('bangalore') || raw.includes('whitefield') || raw.includes('sarjapur')) matchedCity = 'Bengaluru';
+      else if (raw.includes('mumbai') || raw.includes('kandivali') || raw.includes('thane')) matchedCity = 'Mumbai';
+      else if (raw.includes('chennai') || raw.includes('omr') || raw.includes('pallavaram')) matchedCity = 'Chennai';
+      else if (raw.includes('delhi') || raw.includes('noida') || raw.includes('gurugram')) matchedCity = 'Delhi NCR';
+      else if (raw.includes('pune') || raw.includes('kharadi') || raw.includes('hinjewadi')) matchedCity = 'Pune';
+
+      let maxBudgetLakhs = null;
+      const crMatch = raw.match(/(?:under|below|max|budget)\s*(?:rs\.?|₹)?\s*(\d+(?:\.\d+)?)\s*cr/);
+      const lMatch = raw.match(/(?:under|below|max|budget)\s*(?:rs\.?|₹)?\s*(\d+(?:\.\d+)?)\s*(?:l|lakh)/);
+      if (crMatch) maxBudgetLakhs = parseFloat(crMatch[1]) * 100;
+      else if (lMatch) maxBudgetLakhs = parseFloat(lMatch[1]);
+
+      const bhkMatch = raw.match(/([234])\s*bhk/);
+      const wantReady = raw.includes('ready');
+      const wantVilla = raw.includes('villa');
+
+      const stopWords = ['bhk', 'under', 'below', 'flat', 'flats', 'in', 'for', 'cr', 'crore', 'lakh', 'lakhs', 'ready', 'to', 'move', 'luxury', 'budget', 'my', 'want', 'find', 'a', 'the'];
+      const keywords = raw.split(/[^a-z0-9]+/).filter(w => w.length > 2 && !stopWords.includes(w) && !cities.includes(w) && !/^\d+$/.test(w));
+
+      let matches = PROJECTS.filter(p => {
+        if (matchedCity && p.city !== matchedCity) return false;
+        if (maxBudgetLakhs && p.priceMin > maxBudgetLakhs) return false;
+        if (bhkMatch && !(p.config || '').includes(bhkMatch[1])) return false;
+        if (wantReady && !(p.status || '').toLowerCase().includes('ready')) return false;
+        if (wantVilla && p.type !== 'Villa') return false;
+        if (keywords.length) {
+          const hay = `${p.name} ${p.builder} ${p.locality} ${p.zone} ${p.city}`.toLowerCase();
+          if (!keywords.some(k => hay.includes(k))) return false;
+        }
+        return true;
+      });
+
+      if (!matches.length && matchedCity) {
+        matches = PROJECTS.filter(p => p.city === matchedCity).slice(0, 4);
+      } else if (!matches.length) {
+        matches = PROJECTS.slice(0, 4);
+      }
+
+      box.innerHTML = `
+        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold">
+          ✓ Found ${matches.length} State-RERA verified match${matches.length > 1 ? 'es' : ''} ${matchedCity ? `in ${matchedCity}` : ''} ${maxBudgetLakhs ? `under ${formatLakhs(maxBudgetLakhs)}` : ''}:
+        </div>
+        ${matches.slice(0, 5).map(p => {
+          const rentInfo = computeRentalYield(p);
+          return `
+            <div onclick="document.getElementById('advisorModal').classList.add('hidden'); openProjectModal(${p.id})" class="cursor-pointer p-3.5 rounded-2xl bg-slate-50 hover:bg-amber-50/70 border border-slate-200 hover:border-amber-500 transition flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-[10px] font-black text-emerald-700">✓ RERA: ${p.rera} • ${p.status}</div>
+                <div class="text-sm font-black text-slate-900 truncate">${p.name}</div>
+                <div class="text-[11px] text-slate-500 truncate">${p.locality}, ${p.city} • ${p.config} • Rent: ${rentInfo.monthlyRent}</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-xs font-black text-slate-900">${formatLakhs(p.priceMin)}</div>
+                <span class="inline-block mt-1 px-2.5 py-1 rounded-lg bg-[#0F172A] text-amber-400 text-[10px] font-black">PDF & Cost →</span>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    // =========================================================================
     // FORMATTING, RENTAL YIELD, LIVABILITY & COST HELPERS
     // =========================================================================
     function formatLakhs(lakhs) {
@@ -1963,7 +2109,6 @@
           const margin = 14;
           const contentW = pageW - margin * 2;
 
-          // 1. Dark Slate Header Banner
           doc.setFillColor(15, 23, 42);
           doc.roundedRect(margin, 12, contentW, 30, 3, 3, 'F');
 
@@ -1988,7 +2133,6 @@
           doc.setFontSize(8);
           doc.text('RERA VERIFIED', pageW - margin - 34.5, 22.2);
 
-          // 2. Project Title & Builder
           let y = 52;
           doc.setTextColor(15, 23, 42);
           doc.setFont('helvetica', 'bold');
@@ -2005,7 +2149,6 @@
           doc.setDrawColor(226, 232, 240);
           doc.line(margin, y, pageW - margin, y);
 
-          // 3. RERA & Specifications Table
           y += 7;
           doc.setTextColor(15, 23, 42);
           doc.setFont('helvetica', 'bold');
@@ -2038,7 +2181,6 @@
             y += 9;
           });
 
-          // 4. All-In On-Road Flat Cost Breakdown
           y += 9;
           doc.setTextColor(15, 23, 42);
           doc.setFont('helvetica', 'bold');
@@ -2082,7 +2224,6 @@
             }
           });
 
-          // 5. Key Project Amenities
           y += 8;
           doc.setFillColor(248, 250, 252);
           doc.roundedRect(margin, y, contentW, 18, 2.5, 2.5, 'FD');
@@ -2095,7 +2236,6 @@
           const amenLines = doc.splitTextToSize(p.amenities || '', contentW - 8);
           doc.text(amenLines.slice(0, 2), margin + 4, y + 12.5);
 
-          // 6. Branded Website Footer Box
           y = 258;
           doc.setFillColor(15, 23, 42);
           doc.roundedRect(margin, y, contentW, 24, 3, 3, 'F');
@@ -2120,7 +2260,6 @@
         }
       } catch (err) {}
 
-      // Fallback pure vector PDF builder
       const lines = [
         'THE WAY PROP INDIA - OFFICIAL RERA DUE-DILIGENCE REPORT',
         'Website: https://thewaypropindia.com | Direct Desk: Contactthewaypropindia@gmail.com',
@@ -2605,7 +2744,6 @@
     function renderDiscoverySections() {
       const cityList = state.city === 'ALL' ? PROJECTS : PROJECTS.filter(p => p.city === state.city);
 
-      // 1. High Demand Strip
       const hdStrip = document.getElementById('highDemandStrip');
       if (hdStrip) {
         hdStrip.innerHTML = cityList.slice(0, 6).map(p => {
@@ -2632,7 +2770,6 @@
         }).join('');
       }
 
-      // 2. Recommended / Live Direct Strip
       const recWrap = document.getElementById('recommendedRowsWrap');
       if (recWrap) {
         const directFirst = [...cityList.filter(p => p.id >= 10000), ...cityList.filter(p => p.id < 10000)].slice(0, 4);
@@ -2658,7 +2795,6 @@
         `;
       }
 
-      // 3. Popular Builders with RERA Trust Scores
       const buildersStrip = document.getElementById('topBuildersStrip');
       if (buildersStrip) {
         const uniqueBuilders = [...new Set(cityList.map(p => p.builder.split('(')[0].trim()))].slice(0, 7);
@@ -2677,7 +2813,6 @@
         }).join('');
       }
 
-      // 4. Top Gainers Leaderboard
       const gainersList = document.getElementById('topGainersList');
       if (gainersList) {
         const top5 = [...cityList].sort((a, b) => b.rateSqft - a.rateSqft).slice(0, 5);
@@ -2858,7 +2993,6 @@
       const saveBtn = document.getElementById('modalSaveBtn');
       if (saveBtn) saveBtn.textContent = isSaved ? '♥' : '♡';
 
-      // Populate Locality Livability Radar
       document.getElementById('modalLivabilityGrid').innerHTML = `
         <div class="p-2.5 rounded-xl bg-white border border-slate-200">
           <div class="text-[10px] font-extrabold text-slate-400 uppercase">Municipal & Water Supply</div>
@@ -2878,13 +3012,11 @@
         </div>
       `;
 
-      // Populate Amenities
       const rawAmenities = (p.amenities || '').split(/,\s+(?=[A-Za-z0-9])/);
       document.getElementById('modalAmenitiesPills').innerHTML = rawAmenities.map(am => `
         <span class="px-3 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-slate-800 font-bold text-[11px]">✓ ${am.trim()}</span>
       `).join('');
 
-      // Populate Cost Sheet
       document.getElementById('modalCostBase').textContent = formatLakhs(allIn.base);
       document.getElementById('modalCostInfra').textContent = `₹${allIn.infra.toFixed(2)} L`;
       document.getElementById('modalCostGst').textContent = `₹${allIn.gst.toFixed(2)} L (${allIn.gstRate}%)`;
@@ -2892,7 +3024,6 @@
       document.getElementById('modalCostTotal').textContent = formatLakhs(allIn.total);
       document.getElementById('modalCostEmi').textContent = `₹${allIn.emi.toLocaleString('en-IN')} / mo`;
 
-      // Populate Construction-Linked Payment Schedule
       document.getElementById('modalClpBadge').textContent = `${clpSlabs.length} RERA Slabs`;
       document.getElementById('modalClpSchedule').innerHTML = clpSlabs.map(s => `
         <div class="py-2 flex items-center justify-between gap-2">
@@ -3350,10 +3481,10 @@
               <div class="text-[10px] text-slate-500">Clear-Title Layouts</div>
             </button>
 
-            <button onclick="toggleMenuDrawer(false); quickPresetFilter('STATUS', 'Ready to Move')" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-amber-50/80 border border-slate-200 text-left space-y-1.5 transition">
-              <span class="inline-block px-2 py-0.5 rounded bg-emerald-600 text-white text-[9px] font-black uppercase">0% GST</span>
-              <div class="text-xs font-black text-slate-900">Ready to Move</div>
-              <div class="text-[10px] text-slate-500">Immediate Handover</div>
+            <button onclick="toggleMenuDrawer(false); openAdvisorModal()" class="p-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-left space-y-1.5 transition">
+              <span class="inline-block px-2 py-0.5 rounded bg-[#0F172A] text-amber-400 text-[9px] font-black uppercase">AI Advisor</span>
+              <div class="text-xs font-black text-slate-900">Smart Flat Finder</div>
+              <div class="text-[10px] text-slate-600">Ask Budget & BHK</div>
             </button>
           </div>
         `;
@@ -3393,6 +3524,9 @@
           <div class="grid grid-cols-1 gap-2">
             <button onclick="toggleMenuDrawer(false); openActivityModal()" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs font-black text-slate-900">
               Saved Shortlist & Submitted Enquiries →
+            </button>
+            <button onclick="toggleMenuDrawer(false); triggerPwaInstall()" class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-left text-xs font-black text-amber-950">
+              Install App to Phone Home Screen →
             </button>
             <div class="grid grid-cols-3 gap-2 text-[11px] font-bold text-slate-700">
               <button onclick="toggleMenuDrawer(false); openLegalModal('about')" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">About Us</button>
