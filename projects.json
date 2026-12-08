@@ -1,5 +1,5 @@
 {
-  "updatedAt": "Dec 5, 2026",
+  "updatedAt": "Dec 8, 2026",
   "projects": [
     {
       "id": "my-home-apas",
@@ -7637,9 +7637,434 @@
         "24/7 Security"
       ],
       "sourceUrl": "https://synergyinfracon.com/news/dlf-adds-137-luxury-homes-in-andheri-west-with-westpark-phase-2"
+    },
+    {
+      "id": "central-park-delphine-sector-104-gurugram",
+      "city": "Delhi-NCR",
+      "name": "Central Park Delphine",
+      "propertyType": "Apartment",
+      "locality": "Sector 104, Dwarka Expressway",
+      "zone": "Gurugram",
+      "builder": "Central Park",
+      "rera": "GGM/996/728/2025/99",
+      "reraPortalUrl": "https://haryanarera.gov.in/",
+      "status": "New Launch",
+      "startDate": "Oct 2025",
+      "endDate": "Dec 2032",
+      "endYear": 2032,
+      "endSort": 203212,
+      "bhks": [
+        "1",
+        "3",
+        "4"
+      ],
+      "bhkLabel": "Studio, 1, 3 & 4 BHK",
+      "areaLabel": "1,047 - 5,559 sq.ft",
+      "defaultSqft": 1047,
+      "rateSqft": 27800,
+      "minCr": 2.91,
+      "maxCr": 15.45,
+      "photo": "https://img.staticmb.com/mbimages/project/Photo_h310_w462/2025/11/06/Project-Photo-2-Central-Park-Delphine-Gurgaon-5437671_410_1440_310_462.jpg",
+      "photos": [
+        "https://img.staticmb.com/mbimages/project/Photo_h310_w462/2025/11/06/Project-Photo-2-Central-Park-Delphine-Gurgaon-5437671_410_1440_310_462.jpg"
+      ],
+      "note": "Hospitality-led luxury community across 3 HARERA phases (GGM/996/728/2025/99, 997 & 998) on Dwarka Expressway; 6 towers with serviced studios to 4 BHK residences, completion Sep–Dec 2032.",
+      "clubhouse": {
+        "size": "Bespoke Clubhouse & Rooftop Sky Island Deck",
+        "details": "Hospitality-serviced clubhouse with rooftop Sky Island Deck, swimming pools, landscaped gardens, jogging track, and concierge services."
+      },
+      "amenities": [
+        "Bespoke Clubhouse",
+        "Rooftop Sky Island Deck",
+        "Swimming Pool",
+        "Landscaped Gardens",
+        "Jogging Track",
+        "24/7 Concierge & Security"
+      ],
+      "sourceUrl": "https://jingorealty.com/central-park-delphine-sector-104-gurgaon/"
+    },
+    {
+      "id": "ska-destiny-one-zeta-1-greater-noida",
+      "city": "Delhi-NCR",
+      "name": "SKA Destiny One",
+      "propertyType": "Apartment",
+      "locality": "Sector Zeta I, Greater Noida",
+      "zone": "Noida",
+      "builder": "SKA Group (Prasu Developers LLP)",
+      "rera": "UPRERAPRJ783951/04/2024",
+      "reraPortalUrl": "https://www.up-rera.in/",
+      "status": "Under Construction",
+      "startDate": "Jun 2024",
+      "endDate": "Jan 2029",
+      "endYear": 2029,
+      "endSort": 202901,
+      "bhks": [
+        "3",
+        "4"
+      ],
+      "bhkLabel": "3 & 4 BHK",
+      "areaLabel": "1,603 - 3,007 sq.ft",
+      "defaultSqft": 1603,
+      "rateSqft": 12000,
+      "minCr": 1.68,
+      "maxCr": 3.38,
+      "photo": "https://newprojects.99acres.com/projects/ska_group/ska_destiny_one/images/kqzpmxv_1753436551_623441651_med.jpg",
+      "photos": [
+        "https://newprojects.99acres.com/projects/ska_group/ska_destiny_one/images/kqzpmxv_1753436551_623441651_med.jpg"
+      ],
+      "note": "3 high-rise towers (34 floors, 645 residences) on 5.85 acres with 78% open area in Sector Zeta I, Greater Noida; UP-RERA declared completion Jan 20, 2029.",
+      "clubhouse": {
+        "size": "Luxury Clubhouse & Virtual Golf Room",
+        "details": "Clubhouse featuring a high-tech virtual golf room, mini theatre, swimming pool, gymnasium, amphitheatre, and landscaped greens."
+      },
+      "amenities": [
+        "Luxury Clubhouse",
+        "Virtual Golf Room",
+        "78% Open Area",
+        "Swimming Pool & Gym",
+        "Mini Theatre",
+        "Amphitheatre",
+        "24/7 Security"
+      ],
+      "sourceUrl": "https://jingorealty.com/ska-destiny-one-zeta-1-greater-noida/"
+    },
+    {
+      "id": "godrej-elaris-mundhwa-pune",
+      "city": "Pune",
+      "name": "Godrej Elaris",
+      "propertyType": "Apartment",
+      "locality": "Magarpatta–Mundhwa",
+      "zone": "East",
+      "builder": "Godrej Properties",
+      "rera": "PM1260002501385",
+      "reraPortalUrl": "https://maharera.maharashtra.gov.in/",
+      "status": "Under Construction",
+      "startDate": "Dec 2025",
+      "endDate": "May 2032",
+      "endYear": 2032,
+      "endSort": 203205,
+      "bhks": [
+        "2",
+        "3",
+        "4"
+      ],
+      "bhkLabel": "2, 3 & 4 BHK",
+      "areaLabel": "915 - 2,340 sq.ft",
+      "defaultSqft": 915,
+      "rateSqft": 16394,
+      "minCr": 1.75,
+      "maxCr": 3.85,
+      "photo": "https://img.staticmb.com/mbimages/project/Photo_h300_w450/2025/11/17/Project-Photo-17-Godrej-Elaris-Pune-5438949_823_1600_300_450.jpg",
+      "photos": [
+        "https://img.staticmb.com/mbimages/project/Photo_h300_w450/2025/11/17/Project-Photo-17-Godrej-Elaris-Pune-5438949_823_1600_300_450.jpg"
+      ],
+      "note": "12-acre East Pune development (8 towers, 1,030 units) in Magarpatta–Mundhwa featuring a 1-acre forest zone and 40+ lifestyle amenities, targeting May 2032 possession.",
+      "clubhouse": {
+        "size": "30,000 sq.ft Clubhouse (Club Grandeur)",
+        "details": "30,000 sq.ft clubhouse alongside a 1-acre forest zone, swimming pool, gymnasium, banquet hall, crèche, and 40+ lifestyle amenities."
+      },
+      "amenities": [
+        "30,000 sq.ft Clubhouse",
+        "1-Acre Forest Zone",
+        "Swimming Pool",
+        "Gymnasium",
+        "Banquet Hall & Crèche",
+        "Landscaped Podium",
+        "24/7 Security"
+      ],
+      "sourceUrl": "https://www.godrejproperties.com/pune/residential/godrej-elaris"
+    },
+    {
+      "id": "prestige-parklane-devanahalli-bengaluru",
+      "city": "Bengaluru",
+      "name": "Prestige Parklane",
+      "propertyType": "Apartment",
+      "locality": "KIADB Phase 2, Devanahalli",
+      "zone": "North",
+      "builder": "Prestige Group",
+      "rera": "PRM/KA/RERA/1251/309/PR/150926/008941",
+      "reraPortalUrl": "https://rera.karnataka.gov.in/",
+      "status": "New Launch",
+      "startDate": "Sep 2026",
+      "endDate": "Dec 2030",
+      "endYear": 2030,
+      "endSort": 203012,
+      "bhks": [
+        "1",
+        "2",
+        "3"
+      ],
+      "bhkLabel": "1, 2 & 3 BHK",
+      "areaLabel": "567 - 1,550 sq.ft",
+      "defaultSqft": 567,
+      "rateSqft": 11400,
+      "minCr": 0.65,
+      "maxCr": 1.55,
+      "photo": "https://www.homznspace.com/wp-content/uploads/2026/09/main-elevation-prestige-parklane-kiadb-phase-2.webp",
+      "photos": [
+        "https://www.homznspace.com/wp-content/uploads/2026/09/main-elevation-prestige-parklane-kiadb-phase-2.webp",
+        "https://www.prestige-parklane.in/assets/gallery/aerial-prestige-park-lane.webp"
+      ],
+      "note": "11.76-acre walk-to-work Airport Corridor community in KIADB Phase 2, Devanahalli (9 towers, 3B+G+24 floors, 1,788 units), ~15 mins from Kempegowda International Airport; RERA possession Dec 2030.",
+      "clubhouse": {
+        "size": "50,000 sq.ft Central Clubhouse",
+        "details": "50,000 sq.ft clubhouse with main & kids' pools, gym, mini-theatre, spa & wellness room, padel & pickleball courts, cricket net, amphitheatre, and pet corner."
+      },
+      "amenities": [
+        "50,000 sq.ft Clubhouse",
+        "Swimming & Kids' Pools",
+        "Padel & Pickleball Courts",
+        "Mini-Theatre & Spa",
+        "Gymnasium & Yoga Deck",
+        "Pet Corner & Jogging Track",
+        "24/7 Security"
+      ],
+      "sourceUrl": "https://www.homznspace.com/prestige-parklane-kiadb-devanahalli-bangalore/"
+    },
+    {
+      "id": "godrej-bandra-bay-bandra-west-mumbai",
+      "city": "Mumbai",
+      "name": "Godrej Bandra Bay",
+      "propertyType": "Apartment",
+      "locality": "Bandra Reclamation, Bandra West",
+      "zone": "Western Suburbs",
+      "builder": "Godrej Properties",
+      "rera": "PR1181012601775",
+      "reraPortalUrl": "https://maharera.maharashtra.gov.in/",
+      "status": "New Launch",
+      "startDate": "Dec 2026",
+      "endDate": "Nov 2033",
+      "endYear": 2033,
+      "endSort": 203311,
+      "bhks": [
+        "4",
+        "5"
+      ],
+      "bhkLabel": "4 & 5 BHK",
+      "areaLabel": "2,400 - 4,100 sq.ft (Carpet)",
+      "defaultSqft": 2400,
+      "rateSqft": 90000,
+      "minCr": 18.0,
+      "maxCr": 38.54,
+      "photo": "https://www.triversehomes.com/assets/img/u/godrej-bandra-bay-bandra-west-mumbai-p-be63b321.webp",
+      "photos": [
+        "https://www.triversehomes.com/assets/img/u/godrej-bandra-bay-bandra-west-mumbai-p-be63b321.webp",
+        "https://godrejsnewlaunchbandra.com/godrej-bandra/assets/images/slider-banner/B2.webp"
+      ],
+      "note": "Clocked ₹2,300 Cr in launch-day sales (Dec 8, 2026 BSE filing); 2.75-acre sea-facing Bandra Reclamation enclave (238 residences across 5 towers, 60% open spaces, 2 homes/floor with private lobbies).",
+      "clubhouse": {
+        "size": "Rooftop Amenity Deck & Wellness Clubhouse",
+        "details": "Wellness-led resident clubhouse featuring spa, sauna, proposed floatation therapy, landscaped open spaces, and a rooftop amenity level overlooking the Arabian Sea."
+      },
+      "amenities": [
+        "Rooftop Amenity Deck",
+        "Wellness Spa & Sauna",
+        "60% Open Space",
+        "Private Lobbies & Lifts",
+        "14-ft Private Decks",
+        "24/7 Security"
+      ],
+      "sourceUrl": "https://www.godrejproperties.com/mumbai/residential/godrej-bandra-bay"
+    },
+    {
+      "id": "birla-niyaara-worli-mumbai",
+      "city": "Mumbai",
+      "name": "Birla Niyaara",
+      "propertyType": "Apartment",
+      "locality": "Worli",
+      "zone": "South Mumbai",
+      "builder": "Birla Estates",
+      "rera": "P51900031916",
+      "reraPortalUrl": "https://maharera.maharashtra.gov.in/",
+      "status": "Under Construction",
+      "startDate": "Dec 2021",
+      "endDate": "Dec 2028",
+      "endYear": 2028,
+      "endSort": 202812,
+      "bhks": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "bhkLabel": "2, 3, 4 & 5 BHK",
+      "areaLabel": "853 - 4,284 sq.ft (Carpet)",
+      "defaultSqft": 1150,
+      "rateSqft": 110000,
+      "minCr": 7.26,
+      "maxCr": 53.63,
+      "photo": "https://img.staticmb.com/mbimages/project/Photo_h310_w462/2021/12/10/Project-Photo-8-Birla-Niyaara-Mumbai-5324511_345_1366_310_462.jpg",
+      "photos": [
+        "https://img.staticmb.com/mbimages/project/Photo_h310_w462/2021/12/10/Project-Photo-8-Birla-Niyaara-Mumbai-5324511_345_1366_310_462.jpg",
+        "https://www.mumbaipropertyexchange.com/img/projects/28357/main_w2160.webp"
+      ],
+      "note": "14-acre Worli flagship (562 units across 75-storey towers; Phase 2 Silas P51900054455 due Mar 2029). Redesigned Tower C launch shifted to Q2 FY28 per Dec 8 update.",
+      "clubhouse": {
+        "size": "Three Exclusive Resident Clubhouses",
+        "details": "Multi-clubhouse lifestyle ecosystem with temperature-controlled pools, wellness spa, fitness studio, outdoor seating lounges, and landscaped central greens."
+      },
+      "amenities": [
+        "Three Resident Clubhouses",
+        "Swimming Pools",
+        "Wellness Spa & Gym",
+        "Kids' Play Area",
+        "Landscaped Central Greens",
+        "24/7 Security"
+      ],
+      "sourceUrl": "https://www.mumbaipropertyexchange.com/maharera-project/birla-niyaara-phase-2/P51900054455"
     }
   ],
   "news": [
+    {
+      "id": "news-godrej-bandra-bay-2300cr-launch-dec2026",
+      "date": "Dec 8, 2026",
+      "city": "Mumbai",
+      "category": "New Launches",
+      "title": "Godrej Bandra Bay Sells Homes Worth ₹2,300 Crore on Launch Day",
+      "summary": "Godrej Properties reported ₹2,300 crore in launch-day sales at its waterfront Godrej Bandra Bay project in Bandra West, Mumbai, setting a new luxury benchmark.",
+      "sourceName": "BSE Filing / Godrej",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/82a747cf-e747-4276-a4d7-4ca3950021ff.pdf"
+    },
+    {
+      "id": "news-adani-1l-cr-shadnagar-datacentre-dec2026",
+      "date": "Dec 8, 2026",
+      "city": "Hyderabad",
+      "category": "Market Trends",
+      "title": "Adani's ₹1 Lakh Crore Telangana Data Centre Push Eyes Shadnagar & Pargi Belt",
+      "summary": "Following its ₹1 lakh crore five-year data centre pledge at Invest Telangana, AdaniConneX's 406 MW Shadnagar campus anchors fresh demand along the Shadnagar–Pargi Road corridor.",
+      "sourceName": "RealtyPromoo",
+      "url": "https://realtypromoo.com/news/adanis-1-lakh-crore-data-centre-plan-what-it-means-for-shadnagar-buyers"
+    },
+    {
+      "id": "news-abrel-worli-tower-c-fy28-dec2026",
+      "date": "Dec 8, 2026",
+      "city": "Mumbai",
+      "category": "Market Trends",
+      "title": "Birla Estates H1 Bookings Dip 52%; Redesigned Worli Tower C Moves to Q2 FY28",
+      "summary": "Birla Estates reported ₹627 crore in H1 FY27 bookings (-52% YoY) amid zero H1 launches and shifted the redesigned Tower C launch at Worli to Q2 FY28.",
+      "sourceName": "Synergy Infracon",
+      "url": "https://synergyinfracon.com/news/aditya-birla-real-estate-h1-bookings-fall-52-worli-tower-c-moves-to-fy28"
+    },
+    {
+      "id": "news-uprera-15-projects-6894cr-dec2026",
+      "date": "Dec 7, 2026",
+      "city": "Delhi-NCR",
+      "category": "Policy & RERA",
+      "title": "UP-RERA Approves 15 Projects Worth ₹6,894 Cr Across 8 Districts (6,614 Homes)",
+      "summary": "At its 222nd meeting, UP-RERA cleared 15 projects totalling ₹6,894.09 crore and 6,614 homes, led by a ₹4,860 crore, 4,035-unit project in Gautam Buddh Nagar.",
+      "sourceName": "Times of India",
+      "url": "https://timesofindia.indiatimes.com/real-estate/news/up-rera-approves-15-real-estate-projects-worth-rs-6894-crore-across-8-districts-paving-way-for-6614-new-housing-units/amp_articleshow/136535145.cms"
+    },
+    {
+      "id": "news-prestige-39000cr-mmr-launches-dec2026",
+      "date": "Dec 7, 2026",
+      "city": "Mumbai",
+      "category": "New Launches",
+      "title": "Prestige Estates Plans Over ₹39,000 Crore in Project Launches Across MMR",
+      "summary": "Prestige Estates outlined an over ₹39,000 crore launch pipeline across the Mumbai Metropolitan Region spanning residential and commercial developments.",
+      "sourceName": "The Realty Today",
+      "url": "https://therealtytoday.com/news/residential/prestige-estates-plans-over-rs-39000-crore-in-project-launches-across-mumbai-metropolitan-region"
+    },
+    {
+      "id": "news-listed-developers-98400cr-h1fy27-dec2026",
+      "date": "Dec 7, 2026",
+      "city": "National",
+      "category": "Market Trends",
+      "title": "India's 29 Listed Developers Clock ₹98,400 Cr Bookings in Apr–Sep 2026 (+5% YoY)",
+      "summary": "India's 29 largest listed real estate developers recorded ₹98,400 crore in home bookings during April–September 2026 (+5% YoY), led by Godrej Properties at ₹16,659 crore.",
+      "sourceName": "Synergy Infracon",
+      "url": "https://synergyinfracon.com/news/listed-developers-home-bookings-rise-5-to-98400-cr-in-h1-fy27"
+    },
+    {
+      "id": "news-jaypee-yamuna-expressway-sep2028-dec2026",
+      "date": "Dec 7, 2026",
+      "city": "Delhi-NCR",
+      "category": "Policy & RERA",
+      "title": "Suraksha Group Sets Sep 2028 Deadline for 17,500+ Stalled Jaypee Infratech Flats",
+      "summary": "More than 17,500 Jaypee Infratech homebuyers along the Yamuna Expressway received a revised September 2028 completion target from Suraksha Group.",
+      "sourceName": "Synergy Infracon",
+      "url": "https://synergyinfracon.com/news/real-estate-now-leads-indias-insolvency-cases-raising-stakes-for-homebuyers"
+    },
+    {
+      "id": "news-real-estate-insolvency-26pct-dec2026",
+      "date": "Dec 7, 2026",
+      "city": "National",
+      "category": "Policy & RERA",
+      "title": "Real Estate Leads India's Fresh Insolvency Cases at 26% Share",
+      "summary": "Fresh insolvency filings show real estate accounts for 26% of cases nationally, underscoring the importance of verifying RERA registration and developer track records.",
+      "sourceName": "RealtyPromoo",
+      "url": "https://realtypromoo.com/news/real-estate-leads-fresh-insolvency-cases-what-it-means-for-homebuyers"
+    },
+    {
+      "id": "news-chennai-gcc-corridors-buzzworks-dec2026",
+      "date": "Dec 7, 2026",
+      "city": "Chennai",
+      "category": "Market Trends",
+      "title": "Brigade's BuzzWorks Adds 65,000 Sq.Ft Managed Offices on Chennai GCC Corridors",
+      "summary": "Brigade Group's BuzzWorks expanded across Radial Road and OMR as Global Capability Centres accounted for 55% of Chennai's office leasing.",
+      "sourceName": "RealtyPromoo",
+      "url": "https://realtypromoo.com/news/buzzworks-brings-65000-sq-ft-of-managed-offices-to-chennais-gcc-corridors"
+    },
+    {
+      "id": "news-invest-telangana-global-summit-dec2026",
+      "date": "Dec 6, 2026",
+      "city": "Hyderabad",
+      "category": "Market Trends",
+      "title": "Invest Telangana Global Summit 2026 Opens Dec 7–9 at Bharat Future City",
+      "summary": "Telangana's three-day Invest Telangana Global Summit opens at Bharat Future City on Hyderabad's outskirts, where CM Revanth Reddy is set to unveil 13 new state policies.",
+      "sourceName": "The Hindu",
+      "url": "https://www.thehindu.com/news/national/telangana/revanth-to-unveil-13-new-policies-at-invest-telangana-global-summit/article71783528.ece"
+    },
+    {
+      "id": "news-tgrera-rule15-10-95-interest-dec2026",
+      "date": "Dec 6, 2026",
+      "city": "Hyderabad",
+      "category": "Policy & RERA",
+      "title": "TG-RERA Interest Rate Under Rule 15 Stands at ~10.95% (SBI MCLR + 2%)",
+      "summary": "Following RBI's 50 bps repo hike, TG-RERA's Rule 15 interest rate for both delayed builder handovers and late buyer instalments remains linked to SBI's highest MCLR (8.95%) plus 2%, or ~10.95%.",
+      "sourceName": "PropNewz",
+      "url": "https://www.propnewz.com/blog/tg-rera-rule-15-interest-sbi-highest-mclr-plus-2-percent-10-95-percent-late-instalment-rs-10-lakh-60-days-rs-18000-delay-interest-section-18-repo-6-percent-hyderabad-buyer-2026-12-06"
+    },
+    {
+      "id": "news-lt-realty-150m-sqft-2031-dec2026",
+      "date": "Dec 6, 2026",
+      "city": "Mumbai",
+      "category": "Market Trends",
+      "title": "L&T Realty Plans to Double Development Pipeline to 150M Sq.Ft by 2031",
+      "summary": "L&T Realty aims to expand its pipeline from ~71M sq.ft to 150M sq.ft over five years (~80% residential), focusing on Mumbai, Delhi-NCR, Bengaluru, and Chennai.",
+      "sourceName": "RealtyPromoo",
+      "url": "https://realtypromoo.com/news/lt-realtys-150-million-sq-ft-plan-what-it-means-for-mumbai-prices"
+    },
+    {
+      "id": "news-chennai-kilambakkam-mwc-elevated-dec2026",
+      "date": "Dec 6, 2026",
+      "city": "Chennai",
+      "category": "Market Trends",
+      "title": "NHAI Proposes 18.4 km Elevated Corridor From Kilambakkam to Mahindra World City",
+      "summary": "NHAI proposed an 18.4 km elevated corridor along GST Road linking Kilambakkam to Mahindra World City, boosting South Chennai residential connectivity.",
+      "sourceName": "Synergy Infracon",
+      "url": "https://synergyinfracon.com/news/proposed-kilambakkam-elevated-link-eyes-mahindra-world-city-corridor"
+    },
+    {
+      "id": "news-tgrera-vasavi-lake-city-interest-dec2026",
+      "date": "Dec 5, 2026",
+      "city": "Hyderabad",
+      "category": "Policy & RERA",
+      "title": "TG-RERA Directs Vasavi Realtors to Pay 10.85% Interest on Hafeezpet Flat Delay",
+      "summary": "TG-RERA ordered Vasavi Realtors LLP to complete a 1,915 sq.ft flat at Vasavi Lake City West (Hafeezpet), obtain OC, and pay 10.85% annual interest on ₹1.39 Cr paid.",
+      "sourceName": "RegNews",
+      "url": "https://images.regnews.in/tg-rera-vasavi-realtors-flat-possession-delay-interest-order"
+    },
+    {
+      "id": "news-uprera-three-exempt-categories-dec2026",
+      "date": "Dec 5, 2026",
+      "city": "Delhi-NCR",
+      "category": "Policy & RERA",
+      "title": "UP-RERA Clarifies Three Project Categories Exempt From Registration",
+      "summary": "UP-RERA clarified exemptions for ≤500 sq.m or ≤8-unit projects, personal/non-sale builds, and pre-May 2017 non-ongoing schemes, warning others of penalties up to 10% of project cost.",
+      "sourceName": "RealtynMore",
+      "url": "https://realtynmore.com/up-rera-clarifies-three-categories-of-real-estate/"
+    },
     {
       "id": "news-rbi-50bps-repo-hike-6pct-dec2026",
       "date": "Dec 4, 2026",
