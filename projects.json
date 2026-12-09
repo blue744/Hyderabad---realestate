@@ -1,5 +1,5 @@
 {
-  "updatedAt": "Dec 8, 2026",
+  "updatedAt": "Dec 9, 2026",
   "projects": [
     {
       "id": "my-home-apas",
@@ -7912,9 +7912,149 @@
         "24/7 Security"
       ],
       "sourceUrl": "https://www.mumbaipropertyexchange.com/maharera-project/birla-niyaara-phase-2/P51900054455"
+    },
+    {
+      "id": "purva-parkhill-pali-hill-mumbai",
+      "city": "Mumbai",
+      "name": "Purva Parkhill",
+      "propertyType": "Apartment",
+      "locality": "Pali Hill, Bandra West",
+      "zone": "Western Suburbs",
+      "builder": "Puravankara Limited",
+      "rera": "PR1180002602795",
+      "reraPortalUrl": "https://maharera.maharashtra.gov.in/",
+      "status": "New Launch",
+      "startDate": "Nov 2026",
+      "endDate": "Dec 2032",
+      "endYear": 2032,
+      "endSort": 203212,
+      "bhks": [
+        "3",
+        "4",
+        "5"
+      ],
+      "bhkLabel": "3, 4 & 5 BHK",
+      "areaLabel": "1,447 - 4,293 sq.ft (Carpet)",
+      "defaultSqft": 1600,
+      "rateSqft": 125000,
+      "minCr": 20.0,
+      "maxCr": 45.0,
+      "photo": "https://developerssales.com/storage/property_images_photos/hfGOBD6PRAFymk0lEOyUHDLVelTbU9mRpQzfrwA4.jpg",
+      "photos": [
+        "https://developerssales.com/storage/property_images_photos/hfGOBD6PRAFymk0lEOyUHDLVelTbU9mRpQzfrwA4.jpg"
+      ],
+      "note": "₹2,700 Cr GDV ultra-luxury redevelopment launched Dec 8, 2026 on ~2.65 acres beside a 1.25-acre garden; 6 towers, 297 units, designed by Hafeez Contractor, HBA Architects & Cracknell.",
+      "clubhouse": {
+        "size": "Studio HBA Wellness Clubhouse",
+        "details": "Resort-themed clubhouse and double-height concierge lobby with 30+ wellness amenities including a pool with cabanas, spa with sauna/steam rooms, padel court, fitness studio, business lounge, and media room."
+      },
+      "amenities": [
+        "Resort Pool & Cabanas",
+        "Padel Court",
+        "Spa, Sauna & Steam",
+        "Miyawaki Garden & Pet Park",
+        "Business Lounge & Media Room",
+        "24/7 Concierge"
+      ],
+      "sourceUrl": "https://www.equitypandit.com/puravankara-launches-rs-2700-cr-luxury-project-in-mumbai/"
+    },
+    {
+      "id": "hiranandani-castalia-kandivali-west-mumbai",
+      "city": "Mumbai",
+      "name": "Hiranandani Castalia",
+      "propertyType": "Apartment",
+      "locality": "Kandivali West",
+      "zone": "Western Suburbs",
+      "builder": "House of Hiranandani",
+      "rera": "P51800031613",
+      "reraPortalUrl": "https://maharera.maharashtra.gov.in/",
+      "status": "Under Construction",
+      "startDate": "Jul 2022",
+      "endDate": "Jul 2027",
+      "endYear": 2027,
+      "endSort": 202707,
+      "bhks": [
+        "2",
+        "3"
+      ],
+      "bhkLabel": "2 & 3 BHK",
+      "areaLabel": "730 - 1,057 sq.ft (Carpet)",
+      "defaultSqft": 766,
+      "rateSqft": 40250,
+      "minCr": 2.94,
+      "maxCr": 4.66,
+      "photo": "https://housing-images.n7net.in/4f2250e8/1d3b917e1cfc148d0b38adc0d049d81b/v0/large/hiranandani_castalia-kandivali_west-mumbai-hiranandani_developers_pvt_ltd.jpeg",
+      "photos": [
+        "https://housing-images.n7net.in/4f2250e8/1d3b917e1cfc148d0b38adc0d049d81b/v0/large/hiranandani_castalia-kandivali_west-mumbai-hiranandani_developers_pvt_ltd.jpeg",
+        "https://img.staticmb.com/mbimages/project/Photo_h310_w462/2022/07/18/Project-Photo-13-Hiranandani-Castalia-Mumbai-5325327_345_1366_310_462.jpg"
+      ],
+      "note": "40-storey neoclassical tower off New Link Road, 0.5 km from Dahanukarwadi Metro (Line 2A); nearing completion with Mar–Jul 2027 possession window.",
+      "clubhouse": {
+        "size": "Lifestyle Clubhouse & Party Deck",
+        "details": "Elevated lifestyle clubhouse with swimming pool, kids' splash pool, gymnasium, indoor games room, banquet hall, party lawn, and Garden for the Five Senses."
+      },
+      "amenities": [
+        "Swimming Pool & Splash Pool",
+        "Gymnasium",
+        "Banquet Hall & Party Lawn",
+        "Garden for the Five Senses",
+        "Indoor Games",
+        "24/7 Security"
+      ],
+      "sourceUrl": "https://housing.com/in/buy/projects/page/260797-hiranandani-castalia-by-hiranandani-developers-pvt-ltd-in-kandivali-west"
     }
   ],
   "news": [
+    {
+      "id": "news-godrej-10000cr-telangana-mou-dec2026",
+      "date": "Dec 9, 2026",
+      "city": "Hyderabad",
+      "category": "Investment & Policy",
+      "title": "Godrej Properties Signs ₹10,000 Cr Telangana MoU for Four Residential Projects",
+      "summary": "At Invest Telangana Global Summit 2026, Godrej Properties signed an MoU to invest ₹10,000 crore across four residential projects in Telangana, creating 4,000+ jobs over six years.",
+      "sourceName": "Fortune India / PTI",
+      "url": "https://www.fortuneindia.com/real-estate/godrej-properties-to-invest-10000-crore-in-telangana-across-four-residential-projects/174658"
+    },
+    {
+      "id": "news-chennai-land-fraud-arrest-dec2026",
+      "date": "Dec 9, 2026",
+      "city": "Chennai",
+      "category": "Legal & RERA",
+      "title": "Avadi CCB Arrests Developer in Chennai Over ₹22.50 Cr Plot Sale Fraud",
+      "summary": "Chennai police arrested the owner of MCB Developers over an alleged ₹22.50 crore fraud involving 20 forged sale agreements in the Platinum City residential layout at Kovilpathagai.",
+      "sourceName": "The420",
+      "url": "https://the420.in/real-estate-developer-arrested-in-chennai-over-rs-22-50-crore-land-fraud-case/"
+    },
+    {
+      "id": "news-homebuyer-due-diligence-shift-dec2026",
+      "date": "Dec 9, 2026",
+      "city": "National",
+      "category": "Market Trends",
+      "title": "Homebuyers Shift Focus Beyond Price to Total Ownership Cost & RERA Checks",
+      "summary": "Indian residential buyers are increasingly scrutinizing stamp duty, maintenance, RERA registration, land titles, and developer delivery track records before committing to purchases.",
+      "sourceName": "The Realty Today",
+      "url": "https://therealtytoday.com/news/regulatory/homebuyers-look-beyond-price-and-location-with-greater-due-diligence"
+    },
+    {
+      "id": "news-purva-parkhill-2700cr-mumbai-dec2026",
+      "date": "Dec 8, 2026",
+      "city": "Mumbai",
+      "category": "New Launches",
+      "title": "Puravankara Launches ₹2,700 Cr Luxury Project Purva Parkhill in Pali Hill, Mumbai",
+      "summary": "Registered under MahaRERA (PR1180002602795), Purva Parkhill brings 3, 4 & 5 BHK residences across 2.65 acres in Pali Hill, Bandra West, with 30+ wellness amenities.",
+      "sourceName": "Equitypandit",
+      "url": "https://www.equitypandit.com/puravankara-launches-rs-2700-cr-luxury-project-in-mumbai/"
+    },
+    {
+      "id": "news-rbi-50bps-rate-hike-6pct-dec2026",
+      "date": "Dec 8, 2026",
+      "city": "National",
+      "category": "Policy & Rates",
+      "title": "RBI Raises Repo Rate by 50 bps to 6%, Putting Home Loan EMIs in Focus",
+      "summary": "The Reserve Bank of India hiked the repo rate by 50 basis points to 6% to manage inflation, sharpening buyer focus on borrowing costs while luxury housing demand stays resilient.",
+      "sourceName": "Webindia123 / NewsVoir",
+      "url": "https://news.webindia123.com/news/Articles/Business/20261208/4529973.html"
+    },
     {
       "id": "news-godrej-bandra-bay-2300cr-launch-dec2026",
       "date": "Dec 8, 2026",
