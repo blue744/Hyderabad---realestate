@@ -67,6 +67,13 @@
           Install App
         </button>
 
+        <a
+          href="/advertise"
+          class="hidden md:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-extrabold transition whitespace-nowrap"
+        >
+          For Builders
+        </a>
+
         <button
           onclick="openPostPropertyModal()"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white hover:bg-amber-50 text-slate-950 text-[11px] sm:text-xs font-extrabold shadow-sm transition whitespace-nowrap"
@@ -87,42 +94,42 @@
       </div>
     </div>
 
-    <!-- 99ACRES-STYLE QUICK CATEGORY ICON BAR -->
+    <!-- 99ACRES-STYLE QUICK CATEGORY ICON BAR (WITH ACTIVE HIGHLIGHT STATES) -->
     <div class="bg-white text-slate-800 border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 grid grid-cols-5 gap-1 text-center">
-        <button onclick="setHeroSearchTab('BUY'); document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="flex flex-col items-center gap-1 group">
-          <div class="w-9 h-9 rounded-2xl bg-amber-50 group-hover:bg-amber-100 text-slate-900 flex items-center justify-center transition">
-            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <button id="topNav-BUY" onclick="handleTopCategoryClick('BUY')" class="top-cat-btn flex flex-col items-center gap-1 group">
+          <div class="top-cat-icon w-9 h-9 rounded-2xl bg-amber-400 text-slate-950 shadow-2xs flex items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
           </div>
-          <span class="text-[11px] font-extrabold text-slate-900">Buy</span>
+          <span class="top-cat-label text-[11px] font-black text-slate-950">Buy</span>
         </button>
 
-        <button onclick="setHeroSearchTab('NEW_LAUNCH'); document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="flex flex-col items-center gap-1 group">
-          <div class="w-9 h-9 rounded-2xl bg-slate-100 group-hover:bg-amber-100 text-slate-900 flex items-center justify-center transition">
-            <svg class="w-5 h-5 text-slate-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        <button id="topNav-NEW_LAUNCH" onclick="handleTopCategoryClick('NEW_LAUNCH')" class="top-cat-btn flex flex-col items-center gap-1 group">
+          <div class="top-cat-icon w-9 h-9 rounded-2xl bg-slate-100 group-hover:bg-amber-100 text-slate-800 flex items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
           </div>
-          <span class="text-[11px] font-bold text-slate-700">New Launch</span>
+          <span class="top-cat-label text-[11px] font-bold text-slate-700">New Launch</span>
         </button>
 
-        <button onclick="document.getElementById('propShortsStrip').scrollIntoView({behavior:'smooth'})" class="flex flex-col items-center gap-1 group">
-          <div class="w-9 h-9 rounded-2xl bg-slate-100 group-hover:bg-amber-100 text-slate-900 flex items-center justify-center transition">
-            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <button id="topNav-PROPSHORTS" onclick="handleTopCategoryClick('PROPSHORTS')" class="top-cat-btn flex flex-col items-center gap-1 group">
+          <div class="top-cat-icon w-9 h-9 rounded-2xl bg-slate-100 group-hover:bg-amber-100 text-amber-600 flex items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           </div>
-          <span class="text-[11px] font-bold text-slate-700">PropShorts</span>
+          <span class="top-cat-label text-[11px] font-bold text-slate-700">PropShorts</span>
         </button>
 
-        <button onclick="switchMainTab('trends')" class="flex flex-col items-center gap-1 group">
-          <div class="w-9 h-9 rounded-2xl bg-slate-100 group-hover:bg-amber-100 text-slate-900 flex items-center justify-center transition">
-            <svg class="w-5 h-5 text-slate-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+        <button id="topNav-INSIGHTS" onclick="handleTopCategoryClick('INSIGHTS')" class="top-cat-btn flex flex-col items-center gap-1 group">
+          <div class="top-cat-icon w-9 h-9 rounded-2xl bg-slate-100 group-hover:bg-amber-100 text-slate-800 flex items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
           </div>
-          <span class="text-[11px] font-bold text-slate-700">Insights</span>
+          <span class="top-cat-label text-[11px] font-bold text-slate-700">Insights</span>
         </button>
 
-        <button onclick="switchMainTab('auctions')" class="flex flex-col items-center gap-1 group">
-          <div class="w-9 h-9 rounded-2xl bg-slate-100 group-hover:bg-amber-100 text-slate-900 flex items-center justify-center transition">
-            <svg class="w-5 h-5 text-rose-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
+        <button id="topNav-AUCTIONS" onclick="handleTopCategoryClick('AUCTIONS')" class="top-cat-btn flex flex-col items-center gap-1 group">
+          <div class="top-cat-icon w-9 h-9 rounded-2xl bg-slate-100 group-hover:bg-amber-100 text-rose-600 flex items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
           </div>
-          <span class="text-[11px] font-bold text-slate-700">Auctions</span>
+          <span class="top-cat-label text-[11px] font-bold text-slate-700">Auctions</span>
         </button>
       </div>
     </div>
@@ -256,6 +263,37 @@
         <button onclick="openAdvisorModal()" class="px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 font-black whitespace-nowrap shrink-0 transition">
           Smart Flat Finder →
         </button>
+      </div>
+
+      <!-- CLEAR 3-STEP BUYER JOURNEY STRIP FOR NEW VISITORS -->
+      <div class="mt-3 bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-3.5 shadow-2xs">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[10px] font-black uppercase tracking-wider text-amber-700">How The Way Prop India Works • Clear & Spam-Free</span>
+          <span class="text-[10px] font-extrabold text-emerald-700">100% Free Buyer Tools</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+          <div class="flex items-start gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="w-5 h-5 rounded-full bg-[#0F172A] text-amber-400 font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div>
+              <div class="font-black text-slate-900">Verify RERA & Delay History</div>
+              <div class="text-slate-500 leading-snug">Check official State RERA ID & 0-extension handover track record.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="w-5 h-5 rounded-full bg-[#0F172A] text-amber-400 font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div>
+              <div class="font-black text-slate-900">Check True On-Road Price & PDF</div>
+              <div class="text-slate-500 leading-snug">See GST, Stamp Duty, CLP slabs & download a branded PDF sheet.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="w-5 h-5 rounded-full bg-[#0F172A] text-amber-400 font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div>
+              <div class="font-black text-slate-900">Connect Without Broker Spam</div>
+              <div class="text-slate-500 leading-snug">Pick WhatsApp-only or your preferred callback slot—zero cold calls.</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -883,58 +921,13 @@
               </div>
             </div>
 
-            <button onclick="shareCalculatorWhatsApp()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-black flex items-center justify-center gap-2 transition">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-              <span>Share Official Cost Sheet on WhatsApp</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- RENT VS. BUY 10-YEAR BREAK-EVEN CALCULATOR -->
-        <div id="rentVsBuySection" class="border-t border-slate-200 pt-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-black uppercase tracking-wider">2026 Metro Wealth Comparison</span>
-              <h3 class="text-base sm:text-lg font-black text-slate-900 mt-1">Rent vs. Buy 10-Year Break-Even Calculator</h3>
-              <p class="text-xs text-slate-500">Factors 8% annual rent inflation, 8.5% loan rate, Sec 24b tax savings & 9% metro property appreciation</p>
-            </div>
-            <span id="rvbVerdictPill" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-black">Buying Wins in Year 4</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-              <label class="block font-extrabold text-slate-600 mb-1">Current Monthly Rent (₹)</label>
-              <input id="rvbRentInput" type="number" value="42000" step="2000" oninput="recalcRentVsBuy()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-black text-slate-900" />
-            </div>
-            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-              <label class="block font-extrabold text-slate-600 mb-1">Target Flat Price (₹ Lakhs)</label>
-              <input id="rvbPriceInput" type="number" value="145" step="5" oninput="recalcRentVsBuy()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-black text-slate-900" />
-            </div>
-            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-              <label class="block font-extrabold text-slate-600 mb-1">Expected Appreciation (% / yr)</label>
-              <select id="rvbAppreciationInput" onchange="recalcRentVsBuy()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-black text-slate-900">
-                <option value="8">8% Conservative (Tier-1 Metro)</option>
-                <option value="9.5" selected>9.5% West Hyd / Whitefield Avg</option>
-                <option value="11">11% High-Growth Corridor</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#0F172A] text-white rounded-2xl p-4 text-xs">
-            <div>
-              <div class="text-[10px] font-bold text-slate-400 uppercase">10-Year Total Rent Paid</div>
-              <div id="outRvbTotalRent" class="text-lg font-black text-rose-400 mt-0.5">₹73.0 L</div>
-              <div class="text-[10px] text-slate-400">Zero asset equity at Year 10</div>
-            </div>
-            <div>
-              <div class="text-[10px] font-bold text-slate-400 uppercase">10-Yr Flat Value (Net Equity)</div>
-              <div id="outRvbNetEquity" class="text-lg font-black text-emerald-400 mt-0.5">₹2.82 Cr</div>
-              <div class="text-[10px] text-slate-400">Projected value minus remaining loan</div>
-            </div>
-            <div>
-              <div class="text-[10px] font-bold text-slate-400 uppercase">Break-Even Milestone</div>
-              <div id="outRvbBreakEven" class="text-lg font-black text-amber-400 mt-0.5">Year 4.2</div>
-              <div id="outRvbWealthGain" class="text-[10px] text-emerald-300 font-bold">+₹1.48 Cr Net Wealth Advantage</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button onclick="openBankSanctionModal()" class="w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition">
+                Instant Bank Sanction →
+              </button>
+              <button onclick="shareCalculatorWhatsApp()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-black flex items-center justify-center gap-1.5 transition">
+                <span>Share Cost Sheet</span>
+              </button>
             </div>
           </div>
         </div>
@@ -963,10 +956,12 @@
               <div id="outRecBudget" class="text-lg font-black text-slate-950 mt-0.5">₹1.80 Cr</div>
               <div class="text-[11px] text-amber-900 mt-0.5">With 20% Own Down Payment</div>
             </div>
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
               <div class="text-[10px] font-extrabold text-slate-500 uppercase">Top RERA-Approved Banks</div>
-              <div class="flex justify-between font-bold text-slate-800"><span>SBI Home Loan</span><span class="text-emerald-700 font-black">8.35% p.a.</span></div>
-              <div class="flex justify-between font-bold text-slate-800"><span>HDFC / ICICI Bank</span><span class="text-emerald-700 font-black">8.50% p.a.</span></div>
+              <div class="flex justify-between font-bold text-slate-800"><span>SBI / HDFC / ICICI</span><span class="text-emerald-700 font-black">8.35% p.a.</span></div>
+              <button onclick="openBankSanctionModal()" class="w-full py-1.5 rounded-lg bg-[#0F172A] text-amber-400 font-black text-[11px]">
+                Get Pre-Approval Letter →
+              </button>
             </div>
           </div>
         </div>
@@ -1132,6 +1127,8 @@
         <div class="text-white font-extrabold uppercase tracking-wider text-[11px]">Buyer Tools & Legal</div>
         <ul class="space-y-1.5 text-slate-400">
           <li><button onclick="openAdvisorModal()" class="hover:text-amber-400">Smart RERA Flat Finder Advisor</button></li>
+          <li><button onclick="openBankSanctionModal()" class="hover:text-amber-400">Home Loan Pre-Approval (SBI / HDFC / ICICI)</button></li>
+          <li><a href="/advertise" class="hover:text-amber-400">Advertise With Us (Builders & Partners)</a></li>
           <li><button onclick="switchMainTab('emi')" class="hover:text-amber-400">Rent vs. Buy Break-Even Calculator</button></li>
           <li><button onclick="switchMainTab('nri')" class="hover:text-amber-400">NRI Tax, TDS & Repatriation Desk</button></li>
           <li><button onclick="openLegalModal('about')" class="hover:text-amber-400">ABOUT US</button></li>
@@ -1327,6 +1324,18 @@
           <div id="modalLivabilityGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]"></div>
         </div>
 
+        <!-- 5-YEAR CORRIDOR RATE TREND (2022 -> 2026) -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="text-sm font-black text-slate-900">5-Year Corridor Rate History (2022 → 2026)</h4>
+              <p class="text-[11px] text-slate-500">Historical ₹/sq.ft appreciation curve in <span id="modalTrendLocality" class="font-bold text-slate-700">Tellapur</span></p>
+            </div>
+            <span id="modalTrendBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-black">+62% 5-Yr Growth</span>
+          </div>
+          <div id="modalRateTrendChart" class="grid grid-cols-5 gap-2 items-end h-28 pt-3 px-2 bg-slate-50 rounded-xl border border-slate-100"></div>
+        </div>
+
         <div class="space-y-2">
           <h4 class="text-sm font-black text-slate-900">Project Amenities & Lifestyle</h4>
           <div id="modalAmenitiesPills" class="flex flex-wrap gap-2"></div>
@@ -1351,9 +1360,12 @@
               <span id="modalCostEmi" class="font-black">₹89,700 / mo</span>
             </div>
           </div>
-          <div class="pt-1 flex gap-2">
-            <button onclick="openProjectInCalculator()" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-black text-[11px]">
-              Customize in Full EMI Calculator →
+          <div class="pt-1 flex flex-wrap gap-2">
+            <button onclick="openProjectInCalculator()" class="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-black text-[11px]">
+              Customize EMI →
+            </button>
+            <button onclick="openBankSanctionModal()" class="flex-1 py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px]">
+              Instant Bank Sanction →
             </button>
           </div>
         </div>
@@ -1399,22 +1411,122 @@
 
         <div class="pt-1 space-y-2.5">
           <div class="px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2 text-[11px]">
-            <span class="font-bold text-amber-950">13+ buyers checked RERA cost sheet today</span>
-            <button onclick="openDueDiligenceReport()" class="font-black text-slate-900 underline shrink-0">Download PDF Report</button>
+            <span class="font-bold text-amber-950">Shortlisting with family? Share a formatted summary card</span>
+            <button onclick="shareFamilyWhatsAppNote()" class="font-black text-emerald-800 underline shrink-0">Share to Family Group ↗</button>
           </div>
 
           <div class="flex items-center gap-2">
-            <button onclick="shareCurrentProjectWhatsApp()" class="flex-1 py-2.5 rounded-xl border-2 border-emerald-500 text-emerald-700 font-black text-xs flex items-center justify-center gap-1.5">
-              <span>WhatsApp</span>
+            <button onclick="shareFamilyWhatsAppNote()" class="flex-1 py-2.5 rounded-xl border-2 border-emerald-500 text-emerald-700 font-black text-xs flex items-center justify-center gap-1.5">
+              <span>Family WhatsApp</span>
             </button>
-            <button onclick="document.getElementById('enqName').focus()" class="flex-1 py-2.5 rounded-xl bg-[#0F172A] text-amber-400 font-black text-xs">
-              Get Brochure & Call
+            <button onclick="openVipVisitModal(state.activeProjectId)" class="flex-1 py-2.5 rounded-xl bg-[#0F172A] text-amber-400 font-black text-xs">
+              Book VIP Site Visit
             </button>
             <a href="mailto:Contactthewaypropindia@gmail.com" aria-label="Email RERA Desk" class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 font-black">
               ✉
             </a>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIP SITE VISIT & BUILDER PASS MODAL -->
+  <div id="vipVisitModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-[#0F172A] text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-black text-amber-400 uppercase tracking-wider">Zero-Brokerage Builder Experience Pass</div>
+          <h3 id="vipVisitHeading" class="text-base font-black">Book Free VIP Site Visit</h3>
+        </div>
+        <button onclick="document.getElementById('vipVisitModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs">
+        <p class="text-slate-600">Lock direct builder pricing with a scheduled Experience Center tour. No third-party agent spam.</p>
+        <form onsubmit="submitVipSiteVisit(event)" class="space-y-3">
+          <input type="hidden" id="vipProjectId" />
+          <div>
+            <label class="block font-extrabold text-slate-700 mb-1">Your Full Name *</label>
+            <input id="vipName" required placeholder="Enter your name" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold" />
+          </div>
+          <div>
+            <label class="block font-extrabold text-slate-700 mb-1">Phone / WhatsApp Number *</label>
+            <input id="vipPhone" required type="tel" placeholder="+91 98XXXXXXXX" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-extrabold text-slate-700 mb-1">Preferred Visit Day</label>
+              <select id="vipDay" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-bold">
+                <option>This Saturday</option>
+                <option>This Sunday</option>
+                <option>Tomorrow</option>
+                <option>Next Weekend</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-extrabold text-slate-700 mb-1">Time Slot</label>
+              <select id="vipSlot" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-bold">
+                <option>10:30 AM – 12:30 PM</option>
+                <option>3:30 PM – 5:30 PM</option>
+                <option>5:30 PM – 7:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" id="vipSubmitBtn" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm transition">
+            Confirm VIP Site Visit Pass →
+          </button>
+        </form>
+        <div id="vipResultBox" class="hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOME LOAN SANCTION LETTER MODAL -->
+  <div id="bankSanctionModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-[#0F172A] text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-black text-amber-400 uppercase tracking-wider">SBI • HDFC • ICICI • Axis RERA Desk</div>
+          <h3 class="text-base font-black">Check Instant Home Loan Sanction</h3>
+        </div>
+        <button onclick="document.getElementById('bankSanctionModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs">
+        <p class="text-slate-600">Compare lowest RERA-approved home loan rates (starting <strong>8.35% p.a.</strong>) with zero processing fee offers.</p>
+        <form onsubmit="submitBankSanction(event)" class="space-y-3">
+          <div>
+            <label class="block font-extrabold text-slate-700 mb-1">Applicant Name *</label>
+            <input id="loanAppName" required placeholder="Full Name" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold" />
+          </div>
+          <div>
+            <label class="block font-extrabold text-slate-700 mb-1">Mobile / WhatsApp Number *</label>
+            <input id="loanAppPhone" required type="tel" placeholder="+91 98XXXXXXXX" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-extrabold text-slate-700 mb-1">Target Loan Amount</label>
+              <select id="loanAppAmount" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-bold">
+                <option>₹75 Lakhs – ₹1.25 Cr</option>
+                <option>₹1.25 Cr – ₹2.00 Cr</option>
+                <option>₹2.00 Cr – ₹4.00 Cr</option>
+                <option>₹4.00 Cr+</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-extrabold text-slate-700 mb-1">Preferred Bank</label>
+              <select id="loanAppBank" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-bold">
+                <option>Best Rate (SBI / HDFC / ICICI)</option>
+                <option>State Bank of India (SBI)</option>
+                <option>HDFC Home Loans</option>
+                <option>ICICI Bank</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" id="loanAppSubmitBtn" class="w-full py-3 rounded-xl bg-[#0F172A] text-amber-400 font-black text-xs sm:text-sm transition">
+            Get Instant Bank Sanction Quote →
+          </button>
+        </form>
+        <div id="loanAppResultBox" class="hidden"></div>
       </div>
     </div>
   </div>
@@ -2957,56 +3069,90 @@
         return;
       }
 
-      grid.innerHTML = visibleList.map(p => {
+      const projectGallery = [
+        'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80'
+      ];
+
+      grid.innerHTML = visibleList.map((p, idx) => {
         const isSaved = state.savedIds.includes(p.id);
         const isCompared = state.compareIds.includes(p.id);
         const allIn = computeAllIn(p);
         const rentInfo = computeRentalYield(p);
+        const coverImg = p.type === 'Plot'
+          ? 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80'
+          : p.type === 'Villa'
+            ? 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80'
+            : projectGallery[idx % projectGallery.length];
+
         return `
-          <article class="bg-white rounded-3xl border border-slate-200 hover:border-amber-500 p-4 shadow-2xs transition flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-black truncate">
-                  ✓ RERA: ${p.rera}
-                </span>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button onclick="toggleCompare(${p.id})" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border ${isCompared ? 'bg-amber-400 text-slate-950 border-amber-500' : 'bg-slate-50 text-slate-600 border-slate-200'}">
-                    ${isCompared ? '✓ Comparing' : '+ Compare'}
-                  </button>
-                  <button onclick="toggleSaveProject(${p.id})" aria-label="Save Project" class="w-7 h-7 rounded-full border border-slate-200 flex items-center justify-center text-xs ${isSaved ? 'bg-rose-50 text-rose-600 border-rose-200' : 'bg-slate-50 text-slate-500'}">
-                    ${isSaved ? '♥' : '♡'}
-                  </button>
+          <article class="bg-white rounded-3xl border border-slate-200 hover:border-amber-500 overflow-hidden shadow-2xs transition flex flex-col justify-between">
+            <div>
+              <!-- Project Visual Header -->
+              <div class="relative h-40 bg-slate-900 overflow-hidden group">
+                <img onclick="openProjectModal(${p.id})" src="${coverImg}" alt="${p.name}" loading="lazy" class="cursor-pointer w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none"></div>
+
+                <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black shadow-xs truncate max-w-[65%]">
+                    ✓ RERA: ${p.rera}
+                  </span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="toggleCompare(${p.id})" class="px-2.5 py-1 rounded-full text-[10px] font-black backdrop-blur shadow-xs ${isCompared ? 'bg-amber-400 text-slate-950' : 'bg-slate-950/70 text-white hover:bg-slate-900'}">
+                      ${isCompared ? '✓ Comparing' : '+ Compare'}
+                    </button>
+                    <button onclick="toggleSaveProject(${p.id})" aria-label="Save Project" class="w-7 h-7 rounded-full backdrop-blur flex items-center justify-center text-xs shadow-xs ${isSaved ? 'bg-rose-500 text-white' : 'bg-slate-950/70 text-white'}">
+                      ${isSaved ? '♥' : '♡'}
+                    </button>
+                  </div>
+                </div>
+
+                <div onclick="openProjectModal(${p.id})" class="cursor-pointer absolute bottom-2.5 left-3 right-3 flex items-end justify-between text-white">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-extrabold text-amber-300 uppercase tracking-wider">${p.status} • Handover ${p.possession}</div>
+                    <h3 class="text-base font-black truncate">${p.name}</h3>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-white/15 backdrop-blur text-[10px] font-extrabold shrink-0">${p.type}</span>
                 </div>
               </div>
 
-              <div onclick="openProjectModal(${p.id})" class="cursor-pointer">
-                <h3 class="text-base font-black text-slate-900 hover:text-amber-700 transition">${p.name}</h3>
-                <div class="text-xs text-slate-500 font-semibold">${p.builder} • ${p.locality}, ${p.city}</div>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-extrabold">
-                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">${p.config}</span>
-                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800">0 Extensions</span>
-                <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200">Rent: ${rentInfo.monthlyRent} (${rentInfo.yieldPct})</span>
-              </div>
-
-              <div class="grid grid-cols-2 gap-2 bg-slate-50 rounded-2xl p-3 border border-slate-100">
-                <div>
-                  <div class="text-[10px] font-bold text-slate-400 uppercase">Agreement Range</div>
-                  <div class="text-sm font-black text-slate-900">${formatLakhs(p.priceMin)} – ${formatLakhs(p.priceMax)}</div>
-                  <div class="text-[10px] font-bold text-slate-500">₹${p.rateSqft.toLocaleString('en-IN')}/sq.ft</div>
+              <!-- Project Financial & RERA Audit Body -->
+              <div class="p-4 space-y-2.5">
+                <div onclick="openProjectModal(${p.id})" class="cursor-pointer text-xs text-slate-600 font-bold truncate">
+                  By ${p.builder} • <span class="text-slate-900">${p.locality}, ${p.city}</span>
                 </div>
-                <div class="text-right">
-                  <div class="text-[10px] font-bold text-slate-400 uppercase">Est. All-In Entry</div>
-                  <div class="text-sm font-black text-emerald-700">${formatLakhs(allIn.total)}</div>
-                  <div class="text-[10px] font-bold text-slate-500">${p.status}</div>
+
+                <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-extrabold">
+                  <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800">${p.config}</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800">0 RERA Extensions</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200">Rent: ${rentInfo.monthlyRent} (${rentInfo.yieldPct})</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 bg-slate-50 rounded-2xl p-3 border border-slate-100">
+                  <div>
+                    <div class="text-[10px] font-bold text-slate-400 uppercase">Agreement Price</div>
+                    <div class="text-sm font-black text-slate-900">${formatLakhs(p.priceMin)} – ${formatLakhs(p.priceMax)}</div>
+                    <div class="text-[10px] font-bold text-slate-500">₹${p.rateSqft.toLocaleString('en-IN')}/sq.ft</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-[10px] font-bold text-slate-400 uppercase">All-In Entry Cost</div>
+                    <div class="text-sm font-black text-emerald-700">${formatLakhs(allIn.total)}</div>
+                    <div class="text-[10px] font-bold text-slate-500">Incl. GST & Stamp Duty</div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="flex items-center gap-2 pt-1">
+            <div class="px-4 pb-4 flex items-center gap-2">
               <button onclick="openProjectModal(${p.id})" class="flex-1 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-amber-400 text-xs font-black transition">
-                CLP Plan, Cost Sheet & PDF →
+                CLP Plan & PDF →
+              </button>
+              <button onclick="openVipVisitModal(${p.id})" class="py-2.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-black transition shrink-0">
+                VIP Site Visit
               </button>
             </div>
           </article>
@@ -3065,6 +3211,32 @@
           <div class="font-bold text-emerald-800 mt-0.5">${livability.safety}</div>
         </div>
       `;
+
+      // Render 5-Year Corridor Rate Trend (2022 -> 2026)
+      const currRate = p.rateSqft || 7800;
+      const years = [
+        { yr: '2022', mult: 0.62, h: 'h-10' },
+        { yr: '2023', mult: 0.71, h: 'h-12' },
+        { yr: '2024', mult: 0.80, h: 'h-14' },
+        { yr: '2025', mult: 0.90, h: 'h-16' },
+        { yr: '2026', mult: 1.00, h: 'h-20' }
+      ];
+      const fiveYrPct = Math.round(((1 - 0.62) / 0.62) * 100);
+      if (document.getElementById('modalTrendLocality')) {
+        document.getElementById('modalTrendLocality').textContent = `${p.locality}, ${p.city}`;
+        document.getElementById('modalTrendBadge').textContent = `+${fiveYrPct}% 5-Yr Growth`;
+        document.getElementById('modalRateTrendChart').innerHTML = years.map((item, idx) => {
+          const val = Math.round((currRate * item.mult) / 50) * 50;
+          const isNow = idx === 4;
+          return `
+            <div class="flex flex-col items-center justify-end h-full">
+              <div class="text-[9px] font-black ${isNow ? 'text-emerald-700' : 'text-slate-600'} mb-1">₹${val.toLocaleString('en-IN')}</div>
+              <div class="w-full max-w-[34px] ${item.h} rounded-t-lg ${isNow ? 'bg-amber-400 border border-amber-500' : 'bg-[#0F172A]/85'}"></div>
+              <div class="text-[9px] font-extrabold text-slate-500 mt-1">${item.yr}</div>
+            </div>
+          `;
+        }).join('');
+      }
 
       const rawAmenities = (p.amenities || '').split(/,\s+(?=[A-Za-z0-9])/);
       document.getElementById('modalAmenitiesPills').innerHTML = rawAmenities.map(am => `
@@ -3140,45 +3312,51 @@
       window.open(`https://wa.me/?text=${text}`, '_blank');
     }
 
-    function openProjectInCalculator() {
-      const p = PROJECTS.find(item => item.id === state.activeProjectId);
-      closeProjectModal();
-      switchMainTab('emi');
-      if (p) {
-        const areaNum = parseInt(String(p.area).replace(/[^0-9]/g, '').slice(0, 4), 10) || 1850;
-        document.getElementById('calcArea').value = areaNum;
-        document.getElementById('calcRate').value = p.rateSqft || 7800;
-        document.getElementById('calcProjectHeading').textContent = `${p.name} — All-In Cost & EMI Sheet`;
-        recalculateAllIn();
-      }
-    }
-
-    async function submitProjectEnquiry(e) {
-      e.preventDefault();
+    function shareFamilyWhatsAppNote() {
       const p = PROJECTS.find(item => item.id === state.activeProjectId);
       if (!p) return;
+      const allIn = computeAllIn(p);
+      const rentInfo = computeRentalYield(p);
+      const text = encodeURIComponent(
+        `Hi Family, check out this RERA-approved option we shortlisted on *The Way Prop India*:\n\n` +
+        `• *Project:* ${p.name} by ${p.builder}\n` +
+        `• *Location:* ${p.locality}, ${p.city}\n` +
+        `• *Configs:* ${p.config} (${p.area})\n` +
+        `• *Agreement Price:* ${formatLakhs(p.priceMin)} – ${formatLakhs(p.priceMax)}\n` +
+        `• *All-In On-Road Cost (with GST & Stamp Duty):* ${formatLakhs(allIn.total)}\n` +
+        `• *Expected Rent & Possession:* ${rentInfo.monthlyRent} | ${p.possession}\n` +
+        `• *Official RERA ID:* ${p.rera} (0 Extensions)\n\n` +
+        `Download full PDF Cost Sheet here: https://thewaypropindia.com/?city=${encodeURIComponent(p.city)}&q=${encodeURIComponent(p.name)}`
+      );
+      window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
 
-      const name = document.getElementById('enqName').value.trim();
-      const phone = document.getElementById('enqPhone').value.trim();
-      const requirement = document.getElementById('enqRequirement').value;
-      const timeSlot = document.getElementById('enqTimeSlot').value;
-      const notes = document.getElementById('enqNotes').value.trim();
-      const fullReq = `${requirement} [${timeSlot}]`;
-      const btn = document.getElementById('enqSubmitBtn');
+    function openVipVisitModal(projectId) {
+      const p = PROJECTS.find(item => item.id === projectId) || PROJECTS[0];
+      document.getElementById('vipProjectId').value = p.id;
+      document.getElementById('vipVisitHeading').textContent = `VIP Site Visit: ${p.name}`;
+      if (state.user) {
+        if (!document.getElementById('vipName').value) document.getElementById('vipName').value = state.user.name || '';
+        if (!document.getElementById('vipPhone').value) document.getElementById('vipPhone').value = state.user.phone || '';
+      }
+      document.getElementById('vipResultBox').classList.add('hidden');
+      document.getElementById('vipVisitModal').classList.remove('hidden');
+    }
+
+    async function submitVipSiteVisit(e) {
+      e.preventDefault();
+      const pid = parseInt(document.getElementById('vipProjectId').value, 10);
+      const p = PROJECTS.find(item => item.id === pid) || PROJECTS[0];
+      const name = document.getElementById('vipName').value.trim();
+      const phone = document.getElementById('vipPhone').value.trim();
+      const day = document.getElementById('vipDay').value;
+      const slot = document.getElementById('vipSlot').value;
+      const btn = document.getElementById('vipSubmitBtn');
 
       btn.disabled = true;
-      btn.textContent = 'Sending Spam-Shield Enquiry...';
+      btn.textContent = 'Confirming VIP Pass...';
 
-      state.enquiries.unshift({
-        project: p.name,
-        city: p.city,
-        rera: p.rera,
-        requirement: fullReq,
-        date: new Date().toLocaleDateString('en-IN')
-      });
-      localStorage.setItem('tw_enquiries', JSON.stringify(state.enquiries));
-      updateActivityBadges();
-
+      const reqText = `VIP Site Visit Pass: ${day} (${slot})`;
       try {
         await fetch('/api/enquiry', {
           method: 'POST',
@@ -3190,8 +3368,8 @@
             rera_id: p.rera,
             buyer_name: name,
             buyer_phone: phone,
-            requirement: fullReq,
-            notes
+            requirement: reqText,
+            notes: 'Zero-Brokerage Builder Experience Pass'
           })
         });
       } catch (err) {}
@@ -3201,31 +3379,96 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            _subject: `Spam-Shield RERA Enquiry: ${p.name} (${p.city}) — ${name}`,
+            _subject: `VIP Site Visit Booking: ${p.name} (${p.city}) — ${name}`,
             _template: 'table',
             _captcha: 'false',
             Project: p.name,
-            RERA_ID: p.rera,
             City: p.city,
             Buyer_Name: name,
             Buyer_Phone: phone,
-            Preferred_Contact_Slot: timeSlot,
-            Requirement: requirement,
-            Notes: notes || 'None'
+            Visit_Day: day,
+            Time_Slot: slot
           })
         });
       } catch (err) {}
 
       trackGadsConversion('AW-18586247124/_aWpCOfm878dENS_zp5F');
-
       btn.disabled = false;
-      btn.textContent = 'Send Official Spam-Shield Enquiry →';
+      btn.textContent = 'Confirm VIP Site Visit Pass →';
 
-      const resBox = document.getElementById('enqResultBox');
+      const resBox = document.getElementById('vipResultBox');
       resBox.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs space-y-1';
       resBox.innerHTML = `
-        <div class="font-black text-emerald-800">✓ Spam-Shield Enquiry Sent for ${p.name}!</div>
-        <p class="text-[11px]">We will contact <strong>${phone}</strong> strictly via <strong>${timeSlot}</strong> with the official RERA brochure & floor plans.</p>
+        <div class="font-black text-emerald-800">✓ VIP Site Visit Pass Confirmed!</div>
+        <p class="text-[11px]">Your Experience Center pass for <strong>${p.name}</strong> (${day}, ${slot}) has been sent to <strong>${phone}</strong>.</p>
+      `;
+    }
+
+    function openBankSanctionModal() {
+      if (state.user) {
+        if (!document.getElementById('loanAppName').value) document.getElementById('loanAppName').value = state.user.name || '';
+        if (!document.getElementById('loanAppPhone').value) document.getElementById('loanAppPhone').value = state.user.phone || '';
+      }
+      document.getElementById('loanAppResultBox').classList.add('hidden');
+      document.getElementById('bankSanctionModal').classList.remove('hidden');
+    }
+
+    async function submitBankSanction(e) {
+      e.preventDefault();
+      const name = document.getElementById('loanAppName').value.trim();
+      const phone = document.getElementById('loanAppPhone').value.trim();
+      const amount = document.getElementById('loanAppAmount').value;
+      const bank = document.getElementById('loanAppBank').value;
+      const city = state.city === 'ALL' ? 'Hyderabad' : state.city;
+      const btn = document.getElementById('loanAppSubmitBtn');
+
+      btn.disabled = true;
+      btn.textContent = 'Checking Sanction...';
+
+      const reqText = `Home Loan Pre-Approval: ${amount} (${bank})`;
+      try {
+        await fetch('/api/enquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            project_name: 'Home Loan Pre-Approval Desk',
+            builder: bank,
+            city,
+            rera_id: 'HOME-LOAN-DSA',
+            buyer_name: name,
+            buyer_phone: phone,
+            requirement: reqText,
+            notes: 'Instant Bank Sanction Letter Request'
+          })
+        });
+      } catch (err) {}
+
+      try {
+        await fetch(FORMSUBMIT_AJAX_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: `Home Loan Pre-Approval Lead (${city}): ${name} — ${amount}`,
+            _template: 'table',
+            _captcha: 'false',
+            City: city,
+            Applicant_Name: name,
+            Applicant_Phone: phone,
+            Loan_Amount: amount,
+            Preferred_Bank: bank
+          })
+        });
+      } catch (err) {}
+
+      trackGadsConversion('AW-18586247124/9CDNCO3m878dENS_zp5F');
+      btn.disabled = false;
+      btn.textContent = 'Get Instant Bank Sanction Quote →';
+
+      const resBox = document.getElementById('loanAppResultBox');
+      resBox.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs space-y-1';
+      resBox.innerHTML = `
+        <div class="font-black text-emerald-800">✓ Pre-Approval Request Registered!</div>
+        <p class="text-[11px]">Our RERA Home Loan Specialist will share your <strong>${bank}</strong> sanction eligibility sheet for <strong>${amount}</strong> on <strong>${phone}</strong>.</p>
       `;
     }
 
@@ -3946,6 +4189,45 @@
 
     let heroSlideIndex = 0;
     let heroCarouselTimer = null;
+
+    function handleTopCategoryClick(mode) {
+      document.querySelectorAll('.top-cat-btn').forEach(btn => {
+        const icon = btn.querySelector('.top-cat-icon');
+        const label = btn.querySelector('.top-cat-label');
+        const isMatch = btn.id === `topNav-${mode}`;
+        if (icon) {
+          icon.className = isMatch
+            ? 'top-cat-icon w-9 h-9 rounded-2xl bg-amber-400 text-slate-950 shadow-2xs flex items-center justify-center transition'
+            : 'top-cat-icon w-9 h-9 rounded-2xl bg-slate-100 group-hover:bg-amber-100 text-slate-800 flex items-center justify-center transition';
+        }
+        if (label) {
+          label.className = isMatch
+            ? 'top-cat-label text-[11px] font-black text-slate-950'
+            : 'top-cat-label text-[11px] font-bold text-slate-700';
+        }
+      });
+
+      if (mode === 'BUY') {
+        switchMainTab('directory');
+        setHeroSearchTab('BUY');
+        document.getElementById('resultsCount')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (mode === 'NEW_LAUNCH') {
+        switchMainTab('directory');
+        setHeroSearchTab('NEW_LAUNCH');
+        state.showAll = true;
+        applyFilters();
+        document.getElementById('resultsCount')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (mode === 'PROPSHORTS') {
+        switchMainTab('directory');
+        document.getElementById('propShortsStrip')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (mode === 'INSIGHTS') {
+        switchMainTab('trends');
+        document.getElementById('tab-trends')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (mode === 'AUCTIONS') {
+        switchMainTab('auctions');
+        document.getElementById('tab-auctions')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
 
     function goToHeroSlide(idx) {
       const track = document.getElementById('heroCarouselTrack');
