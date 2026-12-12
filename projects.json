@@ -1,5 +1,5 @@
 {
-  "updatedAt": "Dec 11, 2026",
+  "updatedAt": "Dec 12, 2026",
   "projects": [
     {
       "id": "my-home-apas",
@@ -8138,9 +8138,136 @@
         "5-Tier Security"
       ],
       "sourceUrl": "https://www.whitelandbuilder.com/projects/gurgaon/whiteland-the-westin-residences-sector-103"
+    },
+    {
+      "id": "brigade-icon-mount-road-chennai",
+      "city": "Chennai",
+      "name": "Brigade Icon",
+      "propertyType": "Apartment",
+      "locality": "Mount Road (Anna Salai)",
+      "zone": "Central Chennai",
+      "builder": "Brigade Group",
+      "rera": "TN/29/Building/0392/2024",
+      "reraPortalUrl": "https://rera.tn.gov.in/",
+      "status": "Under Construction",
+      "startDate": "2024",
+      "endDate": "Jun 2030",
+      "endYear": 2030,
+      "endSort": 203006,
+      "bhks": [
+        "3",
+        "4",
+        "5"
+      ],
+      "bhkLabel": "3, 4 & 5 BHK",
+      "areaLabel": "2,500 - 3,750 sq.ft (SBA)",
+      "defaultSqft": 2730,
+      "rateSqft": 30600,
+      "minCr": 7.8,
+      "maxCr": 11.1,
+      "photo": "https://newprojects.99acres.com/projects/projectHighlightStory/uqvpazk_1782403868_783462276_med.jpg",
+      "photos": [
+        "https://newprojects.99acres.com/projects/projectHighlightStory/uqvpazk_1782403868_783462276_med.jpg"
+      ],
+      "note": "Ultra-luxury G+38 mixed-use landmark on 5+ acres along Anna Salai (Mount Road), designed by SOG Design Singapore with 200 exclusive residences, retail plaza, and VREF air-conditioning.",
+      "clubhouse": {
+        "size": "Private Residents' Clubhouse & Multipurpose Ballroom",
+        "details": "Features a swimming pool, jacuzzi, skyline jogging path, spa & salon, gymnasium, indoor games zone, co-working business center, and multipurpose ballroom."
+      },
+      "amenities": [
+        "Private Residents' Clubhouse",
+        "Swimming Pool & Jacuzzi",
+        "Skyline Jogging Path",
+        "Spa & Salon",
+        "Multipurpose Ballroom",
+        "Indoor Games Zone",
+        "VREF Air-Conditioning",
+        "24/7 Smart Security"
+      ],
+      "sourceUrl": "https://www.99acres.com/brigade-icon-mount-road-chennai-central-npxid-r429179"
     }
   ],
   "news": [
+    {
+      "id": "news-pune-71pct-cheaper-mumbai-anarock-dec2026",
+      "date": "Dec 12, 2026",
+      "city": "Pune",
+      "category": "Market & Prices",
+      "title": "Pune Homes Remain 71% Cheaper Than Mumbai Despite 49% 5-Year Rise: ANAROCK",
+      "summary": "ANAROCK Research's 5-year Pune study shows average prices rose 49% to ₹12,200/sq.ft (2BHK avg ₹85L), yet remain 71% cheaper than Mumbai (₹42,450/sq.ft; ₹2.97 Cr) and 28% below Navi Mumbai (₹17,000/sq.ft; ₹1.19 Cr).",
+      "sourceName": "Loksatta",
+      "url": "https://www.loksatta.com/pune/pune-home-prices-anaroq-report-cheaper-than-mumbai-navi-mumbai-pune-print-news-rds-00-6314207/"
+    },
+    {
+      "id": "news-wisdom-sri-saipuram-kanchipuram-dec2026",
+      "date": "Dec 12, 2026",
+      "city": "Chennai",
+      "category": "New Launch",
+      "title": "Wisdom Properties Launches 18-Acre Villa Plot Enclave Near Chennai–Bengaluru Expressway",
+      "summary": "Wisdom Properties unveiled Wisdom Sri Saipuram, an 18-acre villa plot development at Govindavadi in Kanchipuram—800m from Kanchipuram–Arakkonam Highway and behind the Chennai–Bengaluru Expressway corridor.",
+      "sourceName": "The Hindu",
+      "url": "https://www.thehindu.com/brandhub/wisdom-properties-taps-into-kanchipurams-emerging-real-estate-potential-with-wisdom-sri-saipuram/article71803965.ece"
+    },
+    {
+      "id": "news-casagrand-parque-medchal-launch-dec2026",
+      "date": "Dec 11, 2026",
+      "city": "Hyderabad",
+      "category": "New Launch",
+      "title": "Casagrand Launches 'Casagrand Parque' 5BHK Villa Enclave in North Hyderabad (P02200011456)",
+      "summary": "Casagrand launched Casagrand Parque at Kistapur, Medchal (TG-RERA P02200011456), offering 62 ultra-luxury villas across 4.8 acres (10 mins from ORR Exit 6) with 550+ sq.ft private gardens and a 9,000 sq.ft clubhouse; Aug 2029 possession.",
+      "sourceName": "Construction Week India",
+      "url": "https://www.constructionweekonline.in/projects-tenders/casagrand-parque-launched-in-hyderabad"
+    },
+    {
+      "id": "news-godrej-7500cr-telangana-investment-dec2026",
+      "date": "Dec 11, 2026",
+      "city": "Hyderabad",
+      "category": "Investment & Policy",
+      "title": "Godrej Plans ₹7,500 Cr Additional Investment in Telangana Real Estate",
+      "summary": "Godrej Industries Group Chairman Pirojsha Godrej announced plans for an additional ₹7,500 crore investment in Telangana real estate, projected to create 4,000+ jobs over 6 years alongside 23 state projects worth ₹1.40L Cr moving to launch.",
+      "sourceName": "RegNews",
+      "url": "https://images.regnews.in/te/godrej-7500-crore-investment-telangana"
+    },
+    {
+      "id": "news-hrera-sec18-delay-interest-ruling-dec2026",
+      "date": "Dec 11, 2026",
+      "city": "Delhi-NCR",
+      "category": "Regulatory & Legal",
+      "title": "Haryana RERA Rules Buyers Staying in Delayed Projects Get Interest, Not Extra Damages",
+      "summary": "H-RERA rejected a Gurugram homebuyer's plea for additional compensation under Sec 18(1), clarifying that buyers staying in a delayed project receive delay-possession interest while separate damages apply only on exit.",
+      "sourceName": "The Times of India",
+      "url": "https://timesofindia.indiatimes.com/city/gurgaon/no-extra-compensation-for-allottees-staying-in-project-rera-junks-plea-of-netherlands-based-homebuyer-who-got-compensation-for-delay/articleshow/136635287.cms"
+    },
+    {
+      "id": "news-bengaluru-icra-luxury-h1fy27-dec2026",
+      "date": "Dec 11, 2026",
+      "city": "Bengaluru",
+      "category": "Market & Prices",
+      "title": "Luxury Homes Drive +9.6% YoY Bengaluru Sales; ICRA Sees 1.3–1.5 Yr Lean Inventory",
+      "summary": "ICRA reports Bengaluru's residential area sold grew 9.6% YoY in H1 FY27 (45% luxury share), projecting 5–8% sales growth, 4–7% more launches, and comfortable 1.3–1.5 years inventory by March 2027.",
+      "sourceName": "BW Businessworld",
+      "url": "https://www.businessworld.in/article/luxury-homes-drive-bengaluru-housing-market-growth-icra-637654"
+    },
+    {
+      "id": "news-sc-ozone-urbana-100cr-krera-dec2026",
+      "date": "Dec 11, 2026",
+      "city": "Bengaluru",
+      "category": "Regulatory & Legal",
+      "title": "Supreme Court Orders ₹100 Cr Deposit by Ozone Urbana; Seeks Karnataka RERA Audit",
+      "summary": "The Supreme Court directed Ozone Urbana Infra Developers to deposit ₹45 Cr by Dec 12 and ₹55 Cr within two weeks for homebuyer recovery, while ordering Karnataka RERA and Revenue Dept to submit project-wise recovery accounts.",
+      "sourceName": "LawChakra",
+      "url": "https://lawchakra.in/supreme-court/ozone-homebuyers/"
+    },
+    {
+      "id": "news-colliers-52500cr-office-retrofit-dec2026",
+      "date": "Dec 11, 2026",
+      "city": "National",
+      "category": "Market & Prices",
+      "title": "Realty Firms Need ₹52,500 Cr Over 5 Years to Upgrade Aging Grade A Offices: Colliers",
+      "summary": "Colliers India reports 49% of 887.3M sq.ft Grade A office stock across India's top 7 cities is over 10 years old, requiring ₹52,500+ Cr in retrofits to capture an average 7% rental premium.",
+      "sourceName": "Business Standard",
+      "url": "https://www.business-standard.com/industry/news/realty-firms-need-52-500-cr-over-5-yrs-to-upgrade-old-office-buildings-126121100251_1.html"
+    },
     {
       "id": "news-nbcc-9577cr-supertech-tenders-dec2026",
       "date": "Dec 11, 2026",
