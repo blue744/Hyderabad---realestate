@@ -20,6 +20,7 @@ DB_PATH = os.environ.get("DB_PATH", "/tmp/thewaypropindia.db")
 ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
 ADMIN_PASS = os.environ.get("ADMIN_PASS", "TheWayProp@2026")
 CANONICAL_HOST = "thewaypropindia.com"
+INDEXNOW_KEY = "7e4b9c2a8f104d3b9a6c5e12d48f091b"
 
 app = Flask(__name__, static_folder=BASE_DIR, static_url_path="")
 
@@ -233,6 +234,24 @@ SEO_TOOLS = [
         "faq_q": "What is the TDS rate when buying a flat from an NRI seller in India?",
         "faq_a": "Under Section 195 of the Income Tax Act, buying property from an NRI seller requires 12.5% + surcharge & cess TDS on long-term capital gains unless a Form 13 Lower TDS Certificate is obtained.",
     },
+    {
+        "slug": "rera-project-delay-checker",
+        "title": "RERA Project Delay Penalty & Interest Checker India (Section 18) (2026)",
+        "h1": "RERA Project Delay Interest & Refund Checker (Section 18)",
+        "desc": "Check monthly delay compensation interest payable by a builder under RERA Section 18 (SBI MCLR + 2%) if your flat handover is delayed beyond the RERA possession date.",
+        "badge": "RERA Section 18 Delay Penalty Checker",
+        "faq_q": "How much compensation does a builder owe for delayed possession under RERA?",
+        "faq_a": "Under RERA Section 18, if a developer delays possession beyond the RERA-registered date, the buyer is entitled to monthly interest at SBI MCLR + 2% (approx. 10.5%–11% p.a.) on the entire amount paid until actual handover.",
+    },
+    {
+        "slug": "home-loan-eligibility-checker-india",
+        "title": "Home Loan Eligibility Checker on Salary India — SBI, HDFC & ICICI (2026)",
+        "h1": "Home Loan Eligibility & Max Flat Budget Checker (2026)",
+        "desc": "Instantly check maximum home loan eligibility based on your monthly net salary and existing EMIs across SBI, HDFC, ICICI & Axis Bank.",
+        "badge": "2026 Bank Loan Eligibility Checker",
+        "faq_q": "How much home loan can I get on a ₹1.5 Lakh monthly salary in India?",
+        "faq_a": "At 8.40% p.a. for 20 years with no existing EMIs, banks allow up to 50%–55% FOIR (₹75,000–₹82,500 EMI), qualifying you for a ₹92 Lakh to ₹1.02 Crore home loan.",
+    },
 ]
 
 
@@ -277,7 +296,7 @@ def requires_admin_auth(f):
 
 
 # =============================================================================
-# CORE ROUTES, SITEMAP, ROBOTS, LLMS.TXT & PWA
+# CORE ROUTES, SITEMAP, ROBOTS, LLMS.TXT, INDEXNOW & PWA
 # =============================================================================
 @app.route("/")
 def home():
@@ -287,6 +306,11 @@ def home():
 @app.route("/index.html")
 def redirect_index_html():
     return redirect("/", code=301)
+
+
+@app.route(f"/{INDEXNOW_KEY}.txt")
+def serve_indexnow_key():
+    return Response(INDEXNOW_KEY, mimetype="text/plain")
 
 
 @app.route("/robots.txt")
@@ -311,11 +335,13 @@ def serve_llms_txt():
 ## Core Capabilities & Verified Data
 - Directory of 193+ State RERA-verified residential apartments, villas & plots across Hyderabad, Bengaluru, Mumbai, Chennai, Delhi NCR, and Pune.
 - Official State RERA IDs, possession timelines, 5-year corridor rate appreciation trends (2022–2026), and Construction-Linked Payment Plans (CLP).
-- Interactive Indian Homebuyer Calculators:
+- Interactive Indian Homebuyer Calculators & Checkers:
   - RERA Carpet Area Calculator: https://thewaypropindia.com/tools/rera-carpet-area-calculator
   - Stamp Duty & GST On-Road Cost Calculator: https://thewaypropindia.com/tools/stamp-duty-registration-calculator-india
   - Rent vs Buy Break-Even Calculator: https://thewaypropindia.com/tools/rent-vs-buy-calculator-india
   - NRI Property TDS Calculator: https://thewaypropindia.com/tools/nri-property-tds-calculator
+  - RERA Project Delay Penalty Checker: https://thewaypropindia.com/tools/rera-project-delay-checker
+  - Home Loan Eligibility Checker: https://thewaypropindia.com/tools/home-loan-eligibility-checker-india
 - City Hubs:
   - Hyderabad RERA Projects: https://thewaypropindia.com/city/hyderabad
   - Bengaluru RERA Projects: https://thewaypropindia.com/city/bengaluru
@@ -323,11 +349,6 @@ def serve_llms_txt():
   - Chennai RERA Projects: https://thewaypropindia.com/city/chennai
   - Delhi NCR RERA Projects: https://thewaypropindia.com/city/delhi-ncr
   - Pune RERA Projects: https://thewaypropindia.com/city/pune
-- Head-to-Head Corridor Comparisons:
-  - Tellapur vs Kokapet: https://thewaypropindia.com/compare/tellapur-vs-kokapet
-  - My Home Sayuk vs Rajapushpa Sierra: https://thewaypropindia.com/compare/my-home-sayuk-vs-rajapushpa-sierra
-  - Whitefield vs Sarjapur Road: https://thewaypropindia.com/compare/whitefield-vs-sarjapur-road
-  - Kharadi vs Hinjewadi: https://thewaypropindia.com/compare/kharadi-vs-hinjewadi
 """
     return Response(content, mimetype="text/plain")
 
@@ -402,7 +423,6 @@ def serve_sitemap():
         rera_clean = re.sub(r"[^a-zA-Z0-9]+", "-", p["rera_id"]).strip("-").lower()
         add_url(f"https://thewaypropindia.com/rera/{rera_clean}", "monthly", "0.78")
 
-    # Expand indexable project & RERA pages from index.html dataset so all 400+ URLs remain indexed
     try:
         with open(os.path.join(BASE_DIR, "index.html"), "r", encoding="utf-8") as f:
             raw_html = f.read()
@@ -685,7 +705,7 @@ def tool_seo_page(tool_slug):
       <header class="bg-[#0F172A] text-white px-4 py-4">
         <div class="max-w-5xl mx-auto flex items-center justify-between">
           <a href="/" class="font-black text-base">The Way Prop <span class="text-amber-400">India</span></a>
-          <a href="/?tab=emi" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">All Property Calculators →</a>
+          <a href="/" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">All Property Calculators →</a>
         </div>
       </header>
       <main class="max-w-4xl mx-auto px-4 py-8 space-y-6">
@@ -697,7 +717,7 @@ def tool_seo_page(tool_slug):
         <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-              <label class="block font-extrabold text-slate-600 mb-1">Property Value (₹ Lakhs)</label>
+              <label class="block font-extrabold text-slate-600 mb-1">Property Value / Monthly Salary (₹)</label>
               <input id="tVal" type="number" value="150" oninput="calcTool()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 font-black text-slate-900" />
             </div>
             <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
@@ -711,16 +731,16 @@ def tool_seo_page(tool_slug):
               </select>
             </div>
             <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-              <label class="block font-extrabold text-slate-600 mb-1">Construction Status</label>
+              <label class="block font-extrabold text-slate-600 mb-1">Construction / Delay Months</label>
               <select id="tGst" onchange="calcTool()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 font-black text-slate-900">
-                <option value="0.05">Under Construction (5% GST)</option>
+                <option value="0.05">Under Construction (5% GST / 6 Mo)</option>
                 <option value="0">Ready to Move with OC (0% GST)</option>
               </select>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div class="p-4 rounded-2xl bg-slate-900 text-white">
-              <div class="text-[10px] font-bold text-amber-400 uppercase">Estimated All-In On-Road Cost</div>
+              <div class="text-[10px] font-bold text-amber-400 uppercase">All-In Cost / Max Loan Eligible</div>
               <div id="tOutAllIn" class="text-xl font-black mt-1">₹168.8 Lakhs</div>
             </div>
             <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
@@ -728,7 +748,7 @@ def tool_seo_page(tool_slug):
               <div id="tOutCarpet" class="text-xl font-black text-emerald-950 mt-1">1,155 sq.ft</div>
             </div>
             <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
-              <div class="text-[10px] font-bold text-amber-900 uppercase">Stamp Duty + Reg + GST</div>
+              <div class="text-[10px] font-bold text-amber-900 uppercase">Taxes / RERA Delay Penalty</div>
               <div id="tOutTaxes" class="text-xl font-black text-amber-950 mt-1">₹18.8 Lakhs</div>
             </div>
           </div>
@@ -1010,7 +1030,6 @@ def admin_dashboard():
       </header>
 
       <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
-        <!-- HOT BUILDER DEAL PUBLISHER -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
           <div class="flex items-center justify-between">
             <h2 class="text-sm font-black">Publish Live Builder Hot Deal / Offer Ribbon</h2>
@@ -1031,7 +1050,6 @@ def admin_dashboard():
           {% endif %}
         </div>
 
-        <!-- BUYER LEADS & SITE VISITS -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 overflow-x-auto">
           <h2 class="text-sm font-black mb-3">Buyer Leads, VIP Site Visits & Bank Sanction Requests ({{ enquiries|length }})</h2>
           <table class="w-full text-left text-xs border-collapse">
@@ -1056,7 +1074,7 @@ def admin_dashboard():
                 <td class="py-2 px-2">{{ e.city }}</td>
                 <td class="py-2 px-2">{{ e.requirement }}</td>
                 <td class="py-2 px-2">
-                  <form method="POST" onsubmit="return confirm('Delete this lead?')">
+                  <form method="POST">
                     <input type="hidden" name="action" value="delete_enquiry" />
                     <input type="hidden" name="row_id" value="{{ e.id }}" />
                     <button type="submit" class="px-2 py-1 rounded bg-rose-50 text-rose-700 font-bold">Delete</button>
@@ -1068,7 +1086,6 @@ def admin_dashboard():
           </table>
         </div>
 
-        <!-- DIRECT OWNER / BUILDER POSTED LISTINGS -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 overflow-x-auto">
           <h2 class="text-sm font-black mb-3">Posted Properties ({{ listings|length }})</h2>
           <table class="w-full text-left text-xs border-collapse">
@@ -1091,7 +1108,7 @@ def admin_dashboard():
                 <td class="py-2 px-2 font-bold">{{ l.price }}</td>
                 <td class="py-2 px-2">{{ l.owner_name }} ({{ l.owner_phone }})</td>
                 <td class="py-2 px-2">
-                  <form method="POST" onsubmit="return confirm('Remove this listing?')">
+                  <form method="POST">
                     <input type="hidden" name="action" value="delete_listing" />
                     <input type="hidden" name="row_id" value="{{ l.id }}" />
                     <button type="submit" class="px-2 py-1 rounded bg-rose-50 text-rose-700 font-bold">Delete</button>
