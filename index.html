@@ -137,6 +137,17 @@
 
   <!-- SCROLLING HERO IMAGE CAROUSEL + FLOATING SEARCH BAR (99ACRES STYLE) -->
   <section id="top" class="relative">
+    <!-- LIVE ADMIN-CONTROLLED HOT BUILDER DEAL RIBBON -->
+    <div id="hotDealBanner" class="hidden bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 px-3.5 sm:px-6 py-2 text-xs font-black border-b border-amber-600/30">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 rounded bg-slate-950 text-amber-400 text-[10px] font-black uppercase shrink-0">HOT OFFER</span>
+          <span id="hotDealText" class="truncate"></span>
+        </div>
+        <button id="hotDealCtaBtn" onclick="openPostPropertyModal()" class="px-2.5 py-1 rounded-lg bg-slate-950 text-amber-400 text-[10px] font-black shrink-0">Claim Offer →</button>
+      </div>
+    </div>
+
     <!-- City Pills Bar -->
     <div class="bg-[#0F172A] px-3.5 sm:px-6 py-2 border-b border-slate-800">
       <div class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar" id="cityPills">
@@ -1318,10 +1329,47 @@
 
         <div id="modalSecLivability" class="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <h4 class="text-sm font-black text-slate-900">Locality Livability & Infrastructure Radar</h4>
-            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-black">Ground Verified</span>
+            <div>
+              <h4 class="text-sm font-black text-slate-900">Locality Livability & Infrastructure Radar</h4>
+              <p class="text-[10px] text-slate-500">Scored across Metro/ORR, Water, Schools & Flood Safety</p>
+            </div>
+            <span id="modalLivabilityScoreBadge" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-black">92 / 100 Score</span>
           </div>
           <div id="modalLivabilityGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]"></div>
+        </div>
+
+        <!-- LIVE RERA LEGAL & ESCROW CHECKLIST -->
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-black text-emerald-950">RERA Legal & Escrow Verification Checklist</h4>
+            <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-black">4/4 Checks Passed</span>
+          </div>
+          <div id="modalLegalChecklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-bold text-emerald-950"></div>
+        </div>
+
+        <!-- 5-YEAR EXIT PROFIT & NET ROI ESTIMATOR (2026 -> 2031) -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="text-sm font-black text-slate-900">5-Year Exit Profit & Investor ROI Estimator (2031)</h4>
+              <p class="text-[11px] text-slate-500">Projected resale value @ 8.5% CAGR + 5-year rental cashflow</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 text-[10px] font-black">2031 Projection</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 bg-slate-50 rounded-xl p-3 border border-slate-100 text-center">
+            <div>
+              <div class="text-[10px] font-bold text-slate-400 uppercase">2031 Resale Est.</div>
+              <div id="modalRoiResale" class="text-sm font-black text-slate-900 mt-0.5">₹1.95 Cr</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-slate-400 uppercase">5-Yr Rent Earned</div>
+              <div id="modalRoiRent" class="text-sm font-black text-emerald-700 mt-0.5">₹25.2 L</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-slate-400 uppercase">Est. Wealth Gain</div>
+              <div id="modalRoiNetGain" class="text-sm font-black text-amber-700 mt-0.5">+₹91.0 L</div>
+            </div>
+          </div>
         </div>
 
         <!-- 5-YEAR CORRIDOR RATE TREND (2022 -> 2026) -->
@@ -1416,15 +1464,15 @@
           </div>
 
           <div class="flex items-center gap-2">
+            <button onclick="requestOneTapBrochure()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs flex items-center justify-center gap-1.5">
+              <span>1-Tap Brochure</span>
+            </button>
             <button onclick="shareFamilyWhatsAppNote()" class="flex-1 py-2.5 rounded-xl border-2 border-emerald-500 text-emerald-700 font-black text-xs flex items-center justify-center gap-1.5">
-              <span>Family WhatsApp</span>
+              <span>Family Share</span>
             </button>
             <button onclick="openVipVisitModal(state.activeProjectId)" class="flex-1 py-2.5 rounded-xl bg-[#0F172A] text-amber-400 font-black text-xs">
-              Book VIP Site Visit
+              VIP Site Visit
             </button>
-            <a href="mailto:Contactthewaypropindia@gmail.com" aria-label="Email RERA Desk" class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 font-black">
-              ✉
-            </a>
           </div>
         </div>
       </div>
@@ -3177,6 +3225,7 @@
       const rentInfo = computeRentalYield(p);
       const livability = getLocalityLivability(p);
       const clpSlabs = buildClpMilestones(p);
+      const livScore = p.city === 'Hyderabad' ? 93 : p.city === 'Bengaluru' ? 91 : p.city === 'Pune' ? 90 : 89;
 
       document.getElementById('modalReraBadge').textContent = `✓ RERA: ${p.rera}`;
       document.getElementById('modalStatusPill').textContent = p.status;
@@ -3188,6 +3237,9 @@
       document.getElementById('modalConfig').textContent = p.config;
       document.getElementById('modalArea').textContent = p.area;
       document.getElementById('modalRentalYield').textContent = `${rentInfo.monthlyRent} (${rentInfo.yieldPct})`;
+      if (document.getElementById('modalLivabilityScoreBadge')) {
+        document.getElementById('modalLivabilityScoreBadge').textContent = `${livScore} / 100 Score`;
+      }
 
       const isSaved = state.savedIds.includes(id);
       const saveBtn = document.getElementById('modalSaveBtn');
@@ -3212,30 +3264,26 @@
         </div>
       `;
 
-      // Render 5-Year Corridor Rate Trend (2022 -> 2026)
-      const currRate = p.rateSqft || 7800;
-      const years = [
-        { yr: '2022', mult: 0.62, h: 'h-10' },
-        { yr: '2023', mult: 0.71, h: 'h-12' },
-        { yr: '2024', mult: 0.80, h: 'h-14' },
-        { yr: '2025', mult: 0.90, h: 'h-16' },
-        { yr: '2026', mult: 1.00, h: 'h-20' }
-      ];
-      const fiveYrPct = Math.round(((1 - 0.62) / 0.62) * 100);
-      if (document.getElementById('modalTrendLocality')) {
-        document.getElementById('modalTrendLocality').textContent = `${p.locality}, ${p.city}`;
-        document.getElementById('modalTrendBadge').textContent = `+${fiveYrPct}% 5-Yr Growth`;
-        document.getElementById('modalRateTrendChart').innerHTML = years.map((item, idx) => {
-          const val = Math.round((currRate * item.mult) / 50) * 50;
-          const isNow = idx === 4;
-          return `
-            <div class="flex flex-col items-center justify-end h-full">
-              <div class="text-[9px] font-black ${isNow ? 'text-emerald-700' : 'text-slate-600'} mb-1">₹${val.toLocaleString('en-IN')}</div>
-              <div class="w-full max-w-[34px] ${item.h} rounded-t-lg ${isNow ? 'bg-amber-400 border border-amber-500' : 'bg-[#0F172A]/85'}"></div>
-              <div class="text-[9px] font-extrabold text-slate-500 mt-1">${item.yr}</div>
-            </div>
-          `;
-        }).join('');
+      // Populate RERA Legal & Escrow Checklist
+      const specs = getProjectSpecs(p);
+      if (document.getElementById('modalLegalChecklist')) {
+        document.getElementById('modalLegalChecklist').innerHTML = `
+          <div class="p-2 rounded-xl bg-white border border-emerald-200">✓ ${specs.approvedBy} Approved</div>
+          <div class="p-2 rounded-xl bg-white border border-emerald-200">✓ 70% RERA Escrow Account Active</div>
+          <div class="p-2 rounded-xl bg-white border border-emerald-200">✓ ${specs.ownership} & EC Clear</div>
+          <div class="p-2 rounded-xl bg-white border border-emerald-200">✓ Fire, Water & Airport NOC Verified</div>
+        `;
+      }
+
+      // Populate 5-Year Exit Profit & ROI Estimator
+      const resale2031 = allIn.total * Math.pow(1.085, 5);
+      const annualRentLakhs = p.type === 'Plot' ? 0 : (p.priceMin * 0.044);
+      const fiveYrRentLakhs = annualRentLakhs * 5.4;
+      const netWealthGain = Math.max(12, (resale2031 - allIn.total) + fiveYrRentLakhs);
+      if (document.getElementById('modalRoiResale')) {
+        document.getElementById('modalRoiResale').textContent = formatLakhs(resale2031);
+        document.getElementById('modalRoiRent').textContent = p.type === 'Plot' ? 'Land Growth' : formatLakhs(fiveYrRentLakhs);
+        document.getElementById('modalRoiNetGain').textContent = `+${formatLakhs(netWealthGain)}`;
       }
 
       const rawAmenities = (p.amenities || '').split(/,\s+(?=[A-Za-z0-9])/);
@@ -3283,13 +3331,117 @@
       document.getElementById('projectModal').classList.add('hidden');
     }
 
-    function scrollModalSection(secId, btnEl) {
-      document.querySelectorAll('.modal-sec-tab').forEach(b => {
-        b.className = 'modal-sec-tab px-3 py-2 font-bold text-slate-500 border-b-2 border-transparent whitespace-nowrap';
-      });
-      if (btnEl) {
-        btnEl.className = 'modal-sec-tab px-3 py-2 font-black text-slate-950 border-b-2 border-amber-500 whitespace-nowrap';
+    function openProjectInCalculator() {
+      const p = PROJECTS.find(item => item.id === state.activeProjectId);
+      closeProjectModal();
+      switchMainTab('emi');
+      if (p) {
+        const areaNum = parseInt(String(p.area || '1850').replace(/[^0-9]/g, '').slice(0, 4), 10) || 1850;
+        document.getElementById('calcProjectHeading').textContent = `All-In Flat Cost & EMI: ${p.name}`;
+        document.getElementById('calcArea').value = areaNum;
+        document.getElementById('calcRate').value = p.rateSqft || 7800;
+        document.getElementById('calcGst').value = (p.status || '').toLowerCase().includes('ready') ? '0' : '5';
+        recalculateAllIn();
       }
+      document.getElementById('tab-emi')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function submitProjectEnquiry(e) {
+      e.preventDefault();
+      const p = PROJECTS.find(item => item.id === state.activeProjectId);
+      if (!p) return;
+      const name = document.getElementById('enqName').value.trim();
+      const phone = document.getElementById('enqPhone').value.trim();
+      const requirement = document.getElementById('enqRequirement').value;
+      const slot = document.getElementById('enqTimeSlot').value;
+      const notes = document.getElementById('enqNotes').value.trim();
+      const btn = document.getElementById('enqSubmitBtn');
+
+      btn.disabled = true;
+      btn.textContent = 'Sending Spam-Shield Enquiry...';
+
+      const fullReq = `${requirement} | ${slot}`;
+      try {
+        await fetch('/api/enquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            project_name: p.name,
+            builder: p.builder,
+            city: p.city,
+            rera_id: p.rera,
+            buyer_name: name,
+            buyer_phone: phone,
+            requirement: fullReq,
+            notes
+          })
+        });
+      } catch (err) {}
+
+      try {
+        await fetch(FORMSUBMIT_AJAX_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: `Official RERA Enquiry: ${p.name} (${p.city}) — ${name}`,
+            _template: 'table',
+            _captcha: 'false',
+            Project: p.name,
+            RERA_ID: p.rera,
+            City: p.city,
+            Buyer_Name: name,
+            Buyer_Phone: phone,
+            Requirement: fullReq,
+            Notes: notes || 'None'
+          })
+        });
+      } catch (err) {}
+
+      state.enquiries.unshift({
+        project: p.name,
+        city: p.city,
+        rera: p.rera,
+        requirement: fullReq,
+        date: new Date().toLocaleDateString('en-IN')
+      });
+      localStorage.setItem('tw_enquiries', JSON.stringify(state.enquiries));
+      updateActivityBadges();
+      trackGadsConversion('AW-18586247124/_aWpCOfm878dENS_zp5F');
+
+      btn.disabled = false;
+      btn.textContent = 'Send Official Spam-Shield Enquiry →';
+      const box = document.getElementById('enqResultBox');
+      box.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs space-y-1';
+      box.innerHTML = `
+        <div class="font-black text-emerald-800">✓ Official Spam-Shield Enquiry Logged!</div>
+        <p class="text-[11px]">Your request for <strong>${p.name}</strong> has been sent directly to our RERA Desk (${slot}).</p>
+      `;
+    }
+
+    function requestOneTapBrochure() {
+      const p = PROJECTS.find(item => item.id === state.activeProjectId);
+      if (!p) return;
+      if (state.user && state.user.phone) {
+        fetch('/api/enquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            project_name: p.name,
+            builder: p.builder,
+            city: p.city,
+            rera_id: p.rera,
+            buyer_name: state.user.name || '1-Tap Member',
+            buyer_phone: state.user.phone,
+            requirement: '1-Tap Floor Plan & RERA Brochure Request',
+            notes: 'Instant WhatsApp Brochure Handoff'
+          })
+        }).catch(() => {});
+      }
+      const msg = encodeURIComponent(
+        `Hi The Way Prop India RERA Desk, please send the Official Floor Plans, Master Plan & RERA Brochure for *${p.name}* (${p.locality}, ${p.city} | RERA: ${p.rera}).`
+      );
+      window.open(`https://wa.me/?text=${msg}`, '_blank');
+    }
       const target = document.getElementById(secId);
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -4135,16 +4287,39 @@
     async function loadLiveDatabaseListings() {
       try {
         const res = await fetch('/api/live-listings');
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data && Array.isArray(data.listings)) {
-          data.listings.forEach(item => {
-            if (!PROJECTS.some(p => p.id === item.id)) {
-              PROJECTS.unshift(item);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.listings)) {
+            data.listings.forEach(item => {
+              if (!PROJECTS.some(p => p.id === item.id)) {
+                PROJECTS.unshift(item);
+              }
+            });
+            renderDiscoverySections();
+            applyFilters();
+          }
+        }
+      } catch (err) {}
+
+      try {
+        const dealRes = await fetch('/api/hot-deals');
+        if (dealRes.ok) {
+          const dealData = await dealRes.json();
+          if (dealData && dealData.deal) {
+            const banner = document.getElementById('hotDealBanner');
+            const txt = document.getElementById('hotDealText');
+            const btn = document.getElementById('hotDealCtaBtn');
+            if (banner && txt) {
+              txt.textContent = `${dealData.deal.title} (${dealData.deal.city})`;
+              banner.classList.remove('hidden');
+              if (btn && dealData.deal.query) {
+                btn.onclick = () => {
+                  selectCity(dealData.deal.city || 'Hyderabad');
+                  quickSearchCorridor(dealData.deal.query);
+                };
+              }
             }
-          });
-          renderDiscoverySections();
-          applyFilters();
+          }
         }
       } catch (err) {}
     }

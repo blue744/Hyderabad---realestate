@@ -111,6 +111,17 @@ def init_db() -> None:
                 )
                 """
             )
+            db.execute(
+                """
+                CREATE TABLE IF NOT EXISTS hot_deals (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    title TEXT,
+                    city TEXT,
+                    query TEXT,
+                    created_at TEXT
+                )
+                """
+            )
     except Exception as exc:
         print(f"[DB Warning] init_db fallback notice: {exc}")
 
@@ -811,16 +822,45 @@ def api_login():
         return jsonify({"ok": False, "error": str(exc)}), 500
 
 
+@app.route("/api/hot-deals")
+def api_hot_deals():
+    try:
+        with get_db() as db:
+            row = db.execute("SELECT * FROM hot_deals ORDER BY id DESC LIMIT 1").fetchone()
+        if row:
+            return jsonify({"deal": {"id": row["id"], "title": row["title"], "city": row["city"], "query": row["query"]}})
+    except Exception:
+        pass
+    return jsonify({"deal": None})
+
+
 # =============================================================================
 # ADMIN CRM DASHBOARD & CSV EXPORT
 # =============================================================================
-@app.route("/admin")
+@app.route("/admin", methods=["GET", "POST"])
 @requires_auth
 def admin_dashboard():
+    if request.method == "POST":
+        action = (request.form.get("action") or "").strip()
+        with get_db() as db:
+            if action == "add_deal":
+                title = (request.form.get("deal_title") or "").strip()
+                city = (request.form.get("deal_city") or "Hyderabad").strip()
+                query = (request.form.get("deal_query") or "").strip()
+                if title:
+                    db.execute(
+                        "INSERT INTO hot_deals (title, city, query, created_at) VALUES (?, ?, ?, ?)",
+                        (title, city, query, datetime.now().strftime("%Y-%m-%d %H:%M")),
+                    )
+            elif action == "clear_deals":
+                db.execute("DELETE FROM hot_deals")
+        return redirect("/admin")
+
     with get_db() as db:
         enquiries = db.execute("SELECT * FROM enquiries ORDER BY id DESC").fetchall()
         listings = db.execute("SELECT * FROM live_listings ORDER BY id DESC").fetchall()
         members = db.execute("SELECT * FROM members ORDER BY id DESC").fetchall()
+        active_deal = db.execute("SELECT * FROM hot_deals ORDER BY id DESC LIMIT 1").fetchone()
 
     html = """
     <!DOCTYPE html>
@@ -843,6 +883,37 @@ def admin_dashboard():
             <a href="/admin/export.csv" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black">Download CSV Leads ↓</a>
             <a href="/" class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">View Site →</a>
           </div>
+        </div>
+
+        <!-- LIVE HOT BUILDER DEAL BANNER MANAGER -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-black">Publish Live "Hot Builder Offer" Banner on Homepage</h2>
+            {% if active_deal %}
+            <form method="POST">
+              <input type="hidden" name="action" value="clear_deals" />
+              <button type="submit" class="px-3 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-black">Remove Active Banner</button>
+            </form>
+            {% endif %}
+          </div>
+          {% if active_deal %}
+          <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs font-bold text-amber-950">
+            Live Now: {{ active_deal.title }} ({{ active_deal.city }})
+          </div>
+          {% endif %}
+          <form method="POST" class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+            <input type="hidden" name="action" value="add_deal" />
+            <input name="deal_title" required placeholder="Offer text (e.g. No Pre-EMI Till Possession on Tellapur 3 BHK)" class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold" />
+            <select name="deal_city" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-bold">
+              <option>Hyderabad</option>
+              <option>Bengaluru</option>
+              <option>Mumbai</option>
+              <option>Chennai</option>
+              <option>Delhi NCR</option>
+              <option>Pune</option>
+            </select>
+            <button type="submit" class="py-2 px-4 rounded-xl bg-[#0F172A] text-amber-400 font-black">Publish Banner Live →</button>
+          </form>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-4 overflow-x-auto">
@@ -904,7 +975,7 @@ def admin_dashboard():
     </body>
     </html>
     """
-    resp = Response(render_template_string(html, enquiries=enquiries, listings=listings, members=members))
+    resp = Response(render_template_string(html, enquiries=enquiries, listings=listings, members=members, active_deal=active_deal))
     resp.headers["X-Robots-Tag"] = "noindex, nofollow"
     return resp
 
