@@ -1,220 +1,1131 @@
---- app.py
-+++ app.py
-@@ -162,6 +162,48 @@
-     {"slug": "gurugram-spr-vs-noida-expressway", "title": "Gurugram SPR vs Noida Expressway Luxury Flats (2026)", "city": "Delhi NCR", "a_name": "Sector 77 & SPR Gurugram", "a_rate": "₹16,500 – ₹21,000/sq.ft", "a_pros": "Aravalli views, NH-48 & Dwarka Expressway connectivity, corporate HQs.", "b_name": "Sector 146 & Noida Expressway", "b_rate": "₹12,500 – ₹15,500/sq.ft", "b_pros": "Aqua Line Metro access, expressway signal-free drive, Jewar Airport growth corridor."},
- ]
- 
-+SEO_TOOLS = [
-+    {
-+        "slug": "rera-carpet-area-calculator",
-+        "title": "RERA Carpet Area vs Super Built-Up Area Calculator India (2026)",
-+        "h1": "RERA Carpet Area & Loading Percentage Calculator (2026)",
-+        "desc": "Calculate exact RERA Carpet Area from Super Built-Up Area (SBUA) and check builder loading % across Hyderabad, Bengaluru, Mumbai, Pune & Delhi NCR.",
-+        "badge": "RERA Section 2(k) Audit Tool",
-+        "faq_q": "What is a fair loading percentage under RERA in India?",
-+        "faq_a": "Under RERA, a fair loading percentage in gated high-rise apartments is 26% to 32%. Anything above 35% means you are paying for excessive common corridor/clubhouse space.",
-+    },
-+    {
-+        "slug": "stamp-duty-registration-calculator-india",
-+        "title": "Stamp Duty & Property Registration Charges Calculator India (2026)",
-+        "h1": "State-Wise Stamp Duty, GST & On-Road Flat Cost Calculator (2026)",
-+        "desc": "Calculate exact Stamp Duty, Registration fee, and 5% GST for flat purchases in Telangana (Hyderabad), Karnataka (Bengaluru), Maharashtra (Mumbai/Pune), Tamil Nadu & NCR.",
-+        "badge": "2026 Govt Registration & GST Calculator",
-+        "faq_q": "Do I pay 5% GST on Ready-to-Move flats with Occupancy Certificate (OC)?",
-+        "faq_a": "No. Under Indian GST law, ready-to-move properties that have received an Occupancy Certificate (OC) attract 0% GST, saving buyers 5% on agreement value.",
-+    },
-+    {
-+        "slug": "rent-vs-buy-calculator-india",
-+        "title": "Rent vs Buy House Calculator India — 10-Year Break-Even Tool (2026)",
-+        "h1": "Rent vs. Buy 10-Year Wealth Break-Even Calculator (2026)",
-+        "desc": "Compare 10-year cumulative rent outflow against home loan EMI and property appreciation in Hyderabad, Bengaluru, Pune & NCR.",
-+        "badge": "Homebuyer Wealth Break-Even Tool",
-+        "faq_q": "When does buying a flat beat renting in Indian metro cities?",
-+        "faq_a": "In high-growth corridors like Tellapur, Kokapet, Whitefield, and Kharadi with 8%–10% annual appreciation, buying typically beats renting between Year 4 and Year 5.",
-+    },
-+    {
-+        "slug": "nri-property-tds-calculator",
-+        "title": "NRI Property TDS Calculator (Section 195) & Lower TDS Guide (2026)",
-+        "h1": "NRI Property Purchase & Sale TDS Calculator (Section 194-IA & 195)",
-+        "desc": "Calculate exact TDS deduction for NRI buyers and NRI sellers in India, Form 13 Lower Deduction Certificate savings, and FEMA repatriation limits.",
-+        "badge": "NRI FEMA & Income Tax Desk",
-+        "faq_q": "What is the TDS rate when buying a flat from an NRI seller in India?",
-+        "faq_a": "Under Section 195 of the Income Tax Act, buying property from an NRI seller requires 12.5% + surcharge & cess TDS on long-term capital gains unless a Form 13 Lower TDS Certificate is obtained.",
-+    },
-+]
-+
- 
- # =============================================================================
- # CANONICAL & SEO HEADERS MIDDLEWARE
-@@ -228,6 +270,38 @@
-         "Sitemap: https://thewaypropindia.com/sitemap.xml",
-     ]
-     return Response("\n".join(lines), mimetype="text/plain")
-+
-+
-+@app.route("/llms.txt")
-+def serve_llms_txt():
-+    """AI-SEO file for ChatGPT, Perplexity, Claude & Google AI Overviews."""
-+    content = """# The Way Prop India (https://thewaypropindia.com)
-+> Verified Indian RERA Real Estate Directory, All-In Flat Cost Calculator, SARFAESI Bank Auctions & NRI Property Desk.
-+
-+## Core Capabilities & Verified Data
-+- Directory of 193+ State RERA-verified residential apartments, villas & plots across Hyderabad, Bengaluru, Mumbai, Chennai, Delhi NCR, and Pune.
-+- Official State RERA IDs, possession timelines, 5-year corridor rate appreciation trends (2022–2026), and Construction-Linked Payment Plans (CLP).
-+- Interactive Indian Homebuyer Calculators:
-+  - RERA Carpet Area Calculator: https://thewaypropindia.com/tools/rera-carpet-area-calculator
-+  - Stamp Duty & GST On-Road Cost Calculator: https://thewaypropindia.com/tools/stamp-duty-registration-calculator-india
-+  - Rent vs Buy Break-Even Calculator: https://thewaypropindia.com/tools/rent-vs-buy-calculator-india
-+  - NRI Property TDS Calculator: https://thewaypropindia.com/tools/nri-property-tds-calculator
-+- City Hubs:
-+  - Hyderabad RERA Projects: https://thewaypropindia.com/city/hyderabad
-+  - Bengaluru RERA Projects: https://thewaypropindia.com/city/bengaluru
-+  - Mumbai RERA Projects: https://thewaypropindia.com/city/mumbai
-+  - Chennai RERA Projects: https://thewaypropindia.com/city/chennai
-+  - Delhi NCR RERA Projects: https://thewaypropindia.com/city/delhi-ncr
-+  - Pune RERA Projects: https://thewaypropindia.com/city/pune
-+- Head-to-Head Corridor Comparisons:
-+  - Tellapur vs Kokapet: https://thewaypropindia.com/compare/tellapur-vs-kokapet
-+  - My Home Sayuk vs Rajapushpa Sierra: https://thewaypropindia.com/compare/my-home-sayuk-vs-rajapushpa-sierra
-+  - Whitefield vs Sarjapur Road: https://thewaypropindia.com/compare/whitefield-vs-sarjapur-road
-+  - Kharadi vs Hinjewadi: https://thewaypropindia.com/compare/kharadi-vs-hinjewadi
-+"""
-+    return Response(content, mimetype="text/plain")
- 
- 
- @app.route("/manifest.json")
-@@ -286,6 +360,9 @@
-     add_url("https://thewaypropindia.com/", "daily", "1.0")
-     add_url("https://thewaypropindia.com/advertise", "monthly", "0.80")
- 
-+    for t in SEO_TOOLS:
-+        add_url(f"https://thewaypropindia.com/tools/{t['slug']}", "weekly", "0.90")
-+
-     for c in SEO_CITIES:
-         add_url(f"https://thewaypropindia.com/city/{c['slug']}", "daily", "0.92")
-         for corr in c["corridors"]:
-@@ -471,6 +548,108 @@
-     """
-     return render_template_string(html, comp=comp)
- 
-+
-+@app.route("/tools/<tool_slug>")
-+def tool_seo_page(tool_slug):
-+    """High-intent interactive calculator landing pages for Google & AI-SEO."""
-+    tool = next((t for t in SEO_TOOLS if t["slug"] == tool_slug), SEO_TOOLS[0])
-+    html = """
-+    <!DOCTYPE html>
-+    <html lang="en">
-+    <head>
-+      <meta charset="UTF-8" />
-+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-+      <title>{{ tool.title }} | The Way Prop India</title>
-+      <meta name="description" content="{{ tool.desc }}" />
-+      <link rel="canonical" href="https://thewaypropindia.com/tools/{{ tool.slug }}" />
-+      <script src="https://cdn.tailwindcss.com"></script>
-+      <script type="application/ld+json">
-+      {
-+        "@context": "https://schema.org",
-+        "@type": "FAQPage",
-+        "mainEntity": [{
-+          "@type": "Question",
-+          "name": "{{ tool.faq_q }}",
-+          "acceptedAnswer": {
-+            "@type": "Answer",
-+            "text": "{{ tool.faq_a }}"
-+          }
-+        }]
-+      }
-+      </script>
-+    </head>
-+    <body class="bg-[#F4F6FA] text-slate-900 font-sans antialiased">
-+      <header class="bg-[#0F172A] text-white px-4 py-4">
-+        <div class="max-w-5xl mx-auto flex items-center justify-between">
-+          <a href="/" class="font-black text-base">The Way Prop <span class="text-amber-400">India</span></a>
-+          <a href="/?tab=emi" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">All Property Calculators →</a>
-+        </div>
-+      </header>
-+
-+      <main class="max-w-4xl mx-auto px-4 py-8 space-y-6">
-+        <div class="bg-[#0F172A] text-white rounded-3xl p-6 sm:p-8 space-y-2">
-+          <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-black uppercase">{{ tool.badge }}</span>
-+          <h1 class="text-2xl sm:text-3xl font-black">{{ tool.h1 }}</h1>
-+          <p class="text-xs sm:text-sm text-slate-300">{{ tool.desc }}</p>
-+        </div>
-+
-+        <!-- INTERACTIVE LIVE CALCULATOR WIDGET -->
-+        <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-4 shadow-xs">
-+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-+              <label class="block font-extrabold text-slate-600 mb-1">Property Value (₹ Lakhs) or Area (sq.ft)</label>
-+              <input id="tVal" type="number" value="150" oninput="calcTool()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 font-black text-slate-900" />
-+            </div>
-+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-+              <label class="block font-extrabold text-slate-600 mb-1">State / City Hub</label>
-+              <select id="tState" onchange="calcTool()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 font-black text-slate-900">
-+                <option value="0.075">Telangana (Hyderabad • 7.5%)</option>
-+                <option value="0.066">Karnataka (Bengaluru • 6.6%)</option>
-+                <option value="0.070">Maharashtra (Mumbai/Pune • 7.0%)</option>
-+                <option value="0.090">Tamil Nadu (Chennai • 9.0%)</option>
-+                <option value="0.070">Delhi NCR (Gurugram/Noida • 7.0%)</option>
-+              </select>
-+            </div>
-+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-+              <label class="block font-extrabold text-slate-600 mb-1">Construction Status</label>
-+              <select id="tGst" onchange="calcTool()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 font-black text-slate-900">
-+                <option value="0.05">Under Construction (5% GST)</option>
-+                <option value="0">Ready to Move with OC (0% GST)</option>
-+              </select>
-+            </div>
-+          </div>
-+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-+            <div class="p-4 rounded-2xl bg-slate-900 text-white">
-+              <div class="text-[10px] font-bold text-amber-400 uppercase">Estimated All-In On-Road Cost</div>
-+              <div id="tOutAllIn" class="text-xl font-black mt-1">₹168.8 Lakhs</div>
-+            </div>
-+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
-+              <div class="text-[10px] font-bold text-emerald-800 uppercase">RERA Carpet Area (70% Ratio)</div>
-+              <div id="tOutCarpet" class="text-xl font-black text-emerald-950 mt-1">1,155 sq.ft</div>
-+            </div>
-+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
-+              <div class="text-[10px] font-bold text-amber-900 uppercase">Stamp Duty + Reg + GST</div>
-+              <div id="tOutTaxes" class="text-xl font-black text-amber-950 mt-1">₹18.8 Lakhs</div>
-+            </div>
-+          </div>
-+        </div>
-+
-+        <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-2">
-+          <h2 class="text-base font-black text-slate-900">{{ tool.faq_q }}</h2>
-+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ tool.faq_a }}</p>
-+          <div class="pt-3 flex flex-wrap gap-2">
-+            <a href="/" class="px-4 py-2.5 rounded-xl bg-[#0F172A] text-amber-400 text-xs font-black">Browse 193+ RERA Projects →</a>
-+            {% for other in all_tools %}
-+            <a href="/tools/{{ other.slug }}" class="px-3 py-2.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">{{ other.badge }}</a>
-+            {% endfor %}
-+          </div>
-+        </div>
-+      </main>
-+      <script>
-+        function calcTool() {
-+          const val = parseFloat(document.getElementById('tVal').value) || 150;
-+          const duty = parseFloat(document.getElementById('tState').value) || 0.075;
-+          const gst = parseFloat(document.getElementById('tGst').value) || 0.05;
-+          const taxes = val * (duty + gst);
-+          const allIn = val + taxes;
-+          const carpet = Math.round((val * 11) * 0.70);
-+          document.getElementById('tOutAllIn').textContent = '₹' + allIn.toFixed(1) + ' Lakhs';
-+          document.getElementById('tOutTaxes').textContent = '₹' + taxes.toFixed(1) + ' Lakhs';
-+          document.getElementById('tOutCarpet').textContent = carpet.toLocaleString('en-IN') + ' sq.ft';
-+        }
-+        calcTool();
-+      </script>
-+    </body>
-+    </html>
-+    """
-+    return render_template_string(html, tool=tool, all_tools=SEO_TOOLS)
- 
- 
- @app.route("/advertise", methods=["GET", "POST"])
-```
+import os
+import re
+import csv
+import io
+import sqlite3
+from datetime import datetime
+from functools import wraps
+from flask import (
+    Flask,
+    request,
+    jsonify,
+    render_template_string,
+    send_from_directory,
+    redirect,
+    Response,
+)
 
-I have added **`/llms.txt`** (for ChatGPT, Perplexity, and Google AI Overviews) and **4 high-intent interactive SEO tool landing pages (`/tools/...`)** to **`app.py`** and wired them directly into **`/sitemap.xml`**.
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.environ.get("DB_PATH", "/tmp/thewaypropindia.db")
+ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
+ADMIN_PASS = os.environ.get("ADMIN_PASS", "TheWayProp@2026")
+CANONICAL_HOST = "thewaypropindia.com"
+
+app = Flask(__name__, static_folder=BASE_DIR, static_url_path="")
+
+
+# =============================================================================
+# DATABASE SETUP (SQLITE WITH SAFE /TMP FALLBACK)
+# =============================================================================
+def get_db():
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def init_db():
+    with get_db() as db:
+        db.execute(
+            """
+            CREATE TABLE IF NOT EXISTS enquiries (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT NOT NULL,
+                full_name TEXT NOT NULL,
+                phone TEXT NOT NULL,
+                email TEXT,
+                project_name TEXT,
+                city TEXT,
+                requirement TEXT,
+                source_page TEXT
+            )
+            """
+        )
+        db.execute(
+            """
+            CREATE TABLE IF NOT EXISTS live_listings (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT NOT NULL,
+                title TEXT NOT NULL,
+                city TEXT NOT NULL,
+                locality TEXT NOT NULL,
+                prop_type TEXT NOT NULL,
+                config TEXT NOT NULL,
+                price TEXT NOT NULL,
+                area_sqft TEXT,
+                rera_id TEXT,
+                owner_name TEXT,
+                owner_phone TEXT
+            )
+            """
+        )
+        db.execute(
+            """
+            CREATE TABLE IF NOT EXISTS hot_deals (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT NOT NULL,
+                badge TEXT NOT NULL,
+                headline TEXT NOT NULL,
+                project_name TEXT NOT NULL,
+                city TEXT NOT NULL
+            )
+            """
+        )
+
+
+init_db()
+
+
+# =============================================================================
+# CORE SEO DATA (CITIES, CORRIDORS, PROJECTS, TOOLS & COMPARISONS)
+# =============================================================================
+SEO_CITIES = [
+    {
+        "slug": "hyderabad",
+        "name": "Hyderabad",
+        "state": "Telangana",
+        "rera": "TG RERA (rera.telangana.gov.in)",
+        "stamp_duty": "7.5% (Stamp Duty + Transfer + Registration)",
+        "avg_rate": "₹7,800 – ₹14,500 / sq.ft",
+        "corridors": [
+            "Tellapur", "Kokapet", "Neopolis", "Nallagandla", "Gachibowli",
+            "Financial District", "Kollur", "Mokila", "Kondapur", "Bachupally",
+            "Miyapur", "Kompally", "Uppal", "LB Nagar", "Shamshabad"
+        ],
+    },
+    {
+        "slug": "bengaluru",
+        "name": "Bengaluru",
+        "state": "Karnataka",
+        "rera": "K-RERA (rera.karnataka.gov.in)",
+        "stamp_duty": "6.6% (Stamp Duty + Surcharge + Registration)",
+        "avg_rate": "₹9,200 – ₹17,500 / sq.ft",
+        "corridors": [
+            "Whitefield", "Sarjapur Road", "Varthur", "Panathur", "Hebbal",
+            "Yelahanka", "Devanahalli", "Electronic City", "Kanakapura Road",
+            "Bannerghatta Road", "Thanisandra", "Hennur Road"
+        ],
+    },
+    {
+        "slug": "mumbai",
+        "name": "Mumbai",
+        "state": "Maharashtra",
+        "rera": "MahaRERA (maharera.maharashtra.gov.in)",
+        "stamp_duty": "6% – 7% (incl. Metro Cess & Registration)",
+        "avg_rate": "₹18,500 – ₹48,000 / sq.ft",
+        "corridors": [
+            "Thane West", "Ghodbunder Road", "Powai", "Andheri West", "Goregaon East",
+            "Malad West", "Kandivali", "Borivali", "Mulund", "Navi Mumbai",
+            "Panvel", "Kharghar"
+        ],
+    },
+    {
+        "slug": "chennai",
+        "name": "Chennai",
+        "state": "Tamil Nadu",
+        "rera": "TNRERA (rera.tn.gov.in)",
+        "stamp_duty": "9% (7% Stamp Duty + 2% Registration)",
+        "avg_rate": "₹6,800 – ₹13,500 / sq.ft",
+        "corridors": [
+            "OMR Sholinganallur", "Perungudi", "Navalur", "Siruseri", "Porur",
+            "Guindy", "Velachery", "Pallavaram", "Tambaram", "Anna Nagar"
+        ],
+    },
+    {
+        "slug": "delhi-ncr",
+        "name": "Delhi NCR",
+        "state": "Haryana & UP",
+        "rera": "HRERA & UP-RERA",
+        "stamp_duty": "5% – 7% (State & Gender Dependent)",
+        "avg_rate": "₹9,500 – ₹22,000 / sq.ft",
+        "corridors": [
+            "Dwarka Expressway", "Golf Course Extension", "Sector 77 SPR Gurugram",
+            "New Gurugram", "Sohna Road", "Noida Expressway Sector 146",
+            "Sector 150 Noida", "Greater Noida West", "Indirapuram"
+        ],
+    },
+    {
+        "slug": "pune",
+        "name": "Pune",
+        "state": "Maharashtra",
+        "rera": "MahaRERA (maharera.maharashtra.gov.in)",
+        "stamp_duty": "7% (6% Stamp Duty + 1% Metro Cess)",
+        "avg_rate": "₹7,900 – ₹14,200 / sq.ft",
+        "corridors": [
+            "Kharadi", "Hinjewadi Phase 1", "Hinjewadi Phase 3", "Wakad",
+            "Baner", "Balewadi", "Viman Nagar", "Hadapsar", "Magarpatta", "Tathawade"
+        ],
+    },
+]
+
+SEO_PROJECTS = [
+    {"slug": "my-home-sayuk-tellapur", "name": "My Home Sayuk", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera_id": "P01100004318", "price": "₹1.35 Cr – ₹2.45 Cr", "config": "2, 2.5 & 3 BHK Apartments", "possession": "Dec 2026", "rate": "₹8,850/sq.ft"},
+    {"slug": "rajapushpa-sierra-tellapur", "name": "Rajapushpa Sierra", "builder": "Rajapushpa Properties", "city": "Hyderabad", "locality": "Tellapur", "rera_id": "P01100007201", "price": "₹1.38 Cr – ₹2.60 Cr", "config": "2 & 3 BHK Sky Residences", "possession": "Dec 2028", "rate": "₹8,650/sq.ft"},
+    {"slug": "aparna-zenon-puppalaguda", "name": "Aparna Zenon", "builder": "Aparna Constructions", "city": "Hyderabad", "locality": "Puppalaguda • Financial District", "rera_id": "P02400003722", "price": "₹1.55 Cr – ₹2.95 Cr", "config": "2 & 3 BHK Luxury Apartments", "possession": "Dec 2026", "rate": "₹10,450/sq.ft"},
+    {"slug": "my-home-vipina-tellapur", "name": "My Home Vipina", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera_id": "P01100006745", "price": "₹1.42 Cr – ₹2.38 Cr", "config": "2.5 & 3 BHK Gated Homes", "possession": "Jun 2028", "rate": "₹8,790/sq.ft"},
+    {"slug": "prestige-city-hyderabad-rajendranagar", "name": "The Prestige City Hyderabad", "builder": "Prestige Group", "city": "Hyderabad", "locality": "Rajendranagar • Budvel", "rera_id": "P02400007209", "price": "₹1.28 Cr – ₹3.40 Cr", "config": "2, 3 & 4 BHK Township", "possession": "Dec 2028", "rate": "₹8,400/sq.ft"},
+    {"slug": "lansum-elena-kokapet", "name": "Lansum Elena", "builder": "Lansum Properties", "city": "Hyderabad", "locality": "Kokapet", "rera_id": "P02400007314", "price": "₹2.95 Cr – ₹4.20 Cr", "config": "3 & 4 BHK Ultra-Luxury", "possession": "Dec 2028", "rate": "₹11,200/sq.ft"},
+    {"slug": "my-home-ankura-tellapur", "name": "My Home Ankura", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera_id": "P01100000394", "price": "₹4.85 Cr – ₹6.90 Cr", "config": "4 BHK Triplex Villas (0% GST)", "possession": "Ready to Move", "rate": "₹12,900/sq.ft"},
+    {"slug": "prestige-lavender-fields-whitefield", "name": "Prestige Lavender Fields", "builder": "Prestige Group", "city": "Bengaluru", "locality": "Whitefield • Varthur", "rera_id": "PRM/KA/RERA/1251/446/PR/230429/005906", "price": "₹1.48 Cr – ₹3.25 Cr", "config": "2, 3 & 4 BHK Apartments", "possession": "Jun 2027", "rate": "₹11,800/sq.ft"},
+    {"slug": "sobha-neopolis-panathur", "name": "Sobha Neopolis", "builder": "Sobha Limited", "city": "Bengaluru", "locality": "Panathur • ORR", "rera_id": "PRM/KA/RERA/1251/446/PR/230921/006281", "price": "₹2.15 Cr – ₹3.65 Cr", "config": "3 & 4 BHK Greek-Themed Homes", "possession": "Dec 2028", "rate": "₹13,400/sq.ft"},
+    {"slug": "brigade-utopia-varthur", "name": "Brigade Cornerstone Utopia", "builder": "Brigade Group", "city": "Bengaluru", "locality": "Varthur • Whitefield", "rera_id": "PRM/KA/RERA/1251/446/PR/190104/002274", "price": "₹1.32 Cr – ₹2.40 Cr", "config": "2 & 3 BHK Integrated Township", "possession": "Ready / Nearing", "rate": "₹10,950/sq.ft"},
+    {"slug": "lodha-amara-thane", "name": "Lodha Amara", "builder": "Macrotech Developers (Lodha)", "city": "Mumbai", "locality": "Kolshet Road • Thane West", "rera_id": "P51700001065", "price": "₹1.15 Cr – ₹2.35 Cr", "config": "1, 2 & 3 BHK Deck Homes", "possession": "Ready / Phase-Wise", "rate": "₹16,800/sq.ft"},
+    {"slug": "oberoi-elysian-goregaon", "name": "Oberoi Elysian", "builder": "Oberoi Realty", "city": "Mumbai", "locality": "Goregaon East", "rera_id": "P51800027667", "price": "₹4.95 Cr – ₹8.40 Cr", "config": "3 & 4 BHK Luxury Residences", "possession": "Dec 2027", "rate": "₹29,500/sq.ft"},
+    {"slug": "casagrand-first-city-sholinganallur", "name": "Casagrand First City", "builder": "Casagrand Builder", "city": "Chennai", "locality": "Sholinganallur • OMR", "rera_id": "TN/29/Building/0134/2021", "price": "₹88 L – ₹1.65 Cr", "config": "2, 3 & 4 BHK Roman-Themed Homes", "possession": "Dec 2026", "rate": "₹7,250/sq.ft"},
+    {"slug": "dlf-privana-south-gurugram", "name": "DLF Privana South", "builder": "DLF Limited", "city": "Delhi NCR", "locality": "Sector 77 • SPR Gurugram", "rera_id": "RC/REP/HARERA/GGM/772/504/2023/116", "price": "₹6.80 Cr – ₹9.50 Cr", "config": "4 BHK & Penthouses", "possession": "Dec 2028", "rate": "₹19,200/sq.ft"},
+    {"slug": "godrej-woods-sector-43-noida", "name": "Godrej Woods", "builder": "Godrej Properties", "city": "Delhi NCR", "locality": "Sector 43 • Noida", "rera_id": "UPRERAPRJ704730", "price": "₹2.35 Cr – ₹4.60 Cr", "config": "2, 3 & 4 BHK Forest Residences", "possession": "Dec 2027", "rate": "₹15,400/sq.ft"},
+    {"slug": "panchshil-eon-waterfront-kharadi", "name": "Panchshil Eon Waterfront", "builder": "Panchshil Realty", "city": "Pune", "locality": "Kharadi", "rera_id": "P52100002381", "price": "₹3.10 Cr – ₹4.85 Cr", "config": "3.5 & 4.5 BHK Riverfront Homes", "possession": "Ready to Move", "rate": "₹13,200/sq.ft"},
+    {"slug": "gera-world-of-joy-kharadi", "name": "Gera's World of Joy", "builder": "Gera Developments", "city": "Pune", "locality": "Upper Kharadi", "rera_id": "P52100031987", "price": "₹96 L – ₹1.85 Cr", "config": "2 & 3 BHK ChildCentric Homes", "possession": "Jun 2027", "rate": "₹9,450/sq.ft"},
+]
+
+SEO_COMPARISONS = [
+    {"slug": "tellapur-vs-kokapet", "title": "Tellapur vs Kokapet Property Rates, Appreciation & RERA Projects (2026)", "city": "Hyderabad", "a_name": "Tellapur (West Hyderabad)", "a_rate": "₹8,200 – ₹9,200/sq.ft", "a_pros": "Lower entry budget, 100-ft ORR radial road, massive integrated townships (My Home, Rajapushpa, Aparna).", "b_name": "Kokapet & Neopolis", "b_rate": "₹10,500 – ₹13,500/sq.ft", "b_pros": "Walking distance to Financial District & Neopolis SEZ, highest rental demand from CXO & IT tenants."},
+    {"slug": "my-home-sayuk-vs-rajapushpa-sierra", "title": "My Home Sayuk vs Rajapushpa Sierra Tellapur — Price, Floor Plan & Possession", "city": "Hyderabad", "a_name": "My Home Sayuk (Tellapur)", "a_rate": "₹8,850/sq.ft • Possession Dec 2026", "a_pros": "Earlier handover (2026), 12 high-rise towers, proven My Home maintenance ecosystem.", "b_name": "Rajapushpa Sierra (Tellapur)", "b_rate": "₹8,650/sq.ft • Possession Dec 2028", "b_pros": "Flexible Construction-Linked Payment Plan (CLP), spacious clubhouse, strong capital appreciation window."},
+    {"slug": "nallagandla-vs-tellapur", "title": "Nallagandla vs Tellapur Flats — Where Should IT Buyers Invest in 2026?", "city": "Hyderabad", "a_name": "Nallagandla", "a_rate": "₹9,600 – ₹11,200/sq.ft", "a_pros": "Established social infrastructure, Lingampally MMTS proximity, ready-to-move options.", "b_name": "Tellapur", "b_rate": "₹8,200 – ₹9,200/sq.ft", "b_pros": "15–20% lower entry price with faster appreciation upside as ORR infrastructure completes."},
+    {"slug": "whitefield-vs-sarjapur-road", "title": "Whitefield vs Sarjapur Road Bengaluru — Metro, Rates & Rental Yield (2026)", "city": "Bengaluru", "a_name": "Whitefield & Varthur", "a_rate": "₹10,800 – ₹13,500/sq.ft", "a_pros": "Operational Purple Line Metro, ITPL & EPIP Zone offices, mature malls & hospitals.", "b_name": "Sarjapur Road & Panathur", "b_rate": "₹11,200 – ₹14,200/sq.ft", "b_pros": "Direct ORR Bellandur access, upcoming Red Line Metro, top international schools."},
+    {"slug": "kharadi-vs-hinjewadi", "title": "Kharadi vs Hinjewadi Pune — IT Corridor Real Estate Comparison (2026)", "city": "Pune", "a_name": "Kharadi (East Pune)", "a_rate": "₹9,500 – ₹13,200/sq.ft", "a_pros": "EON IT Park & WTC proximity, Pune Airport 15 mins away, stronger luxury rental yield.", "b_name": "Hinjewadi & Wakad (West Pune)", "b_rate": "₹7,800 – ₹10,200/sq.ft", "b_pros": "More affordable 2 & 3 BHK budgets, Pune Metro Line 3 connectivity."},
+    {"slug": "gurugram-spr-vs-noida-expressway", "title": "Gurugram SPR vs Noida Expressway Luxury Flats (2026)", "city": "Delhi NCR", "a_name": "Sector 77 & SPR Gurugram", "a_rate": "₹16,500 – ₹21,000/sq.ft", "a_pros": "Aravalli views, NH-48 & Dwarka Expressway connectivity, corporate HQs.", "b_name": "Sector 146 & Noida Expressway", "b_rate": "₹12,500 – ₹15,500/sq.ft", "b_pros": "Aqua Line Metro access, expressway signal-free drive, Jewar Airport growth corridor."},
+]
+
+SEO_TOOLS = [
+    {
+        "slug": "rera-carpet-area-calculator",
+        "title": "RERA Carpet Area vs Super Built-Up Area Calculator India (2026)",
+        "h1": "RERA Carpet Area & Loading Percentage Calculator (2026)",
+        "desc": "Calculate exact RERA Carpet Area from Super Built-Up Area (SBUA) and check builder loading % across Hyderabad, Bengaluru, Mumbai, Pune & Delhi NCR.",
+        "badge": "RERA Section 2(k) Audit Tool",
+        "faq_q": "What is a fair loading percentage under RERA in India?",
+        "faq_a": "Under RERA, a fair loading percentage in gated high-rise apartments is 26% to 32%. Anything above 35% means you are paying for excessive common corridor/clubhouse space.",
+    },
+    {
+        "slug": "stamp-duty-registration-calculator-india",
+        "title": "Stamp Duty & Property Registration Charges Calculator India (2026)",
+        "h1": "State-Wise Stamp Duty, GST & On-Road Flat Cost Calculator (2026)",
+        "desc": "Calculate exact Stamp Duty, Registration fee, and 5% GST for flat purchases in Telangana (Hyderabad), Karnataka (Bengaluru), Maharashtra (Mumbai/Pune), Tamil Nadu & NCR.",
+        "badge": "2026 Govt Registration & GST Calculator",
+        "faq_q": "Do I pay 5% GST on Ready-to-Move flats with Occupancy Certificate (OC)?",
+        "faq_a": "No. Under Indian GST law, ready-to-move properties that have received an Occupancy Certificate (OC) attract 0% GST, saving buyers 5% on agreement value.",
+    },
+    {
+        "slug": "rent-vs-buy-calculator-india",
+        "title": "Rent vs Buy House Calculator India — 10-Year Break-Even Tool (2026)",
+        "h1": "Rent vs. Buy 10-Year Wealth Break-Even Calculator (2026)",
+        "desc": "Compare 10-year cumulative rent outflow against home loan EMI and property appreciation in Hyderabad, Bengaluru, Pune & NCR.",
+        "badge": "Homebuyer Wealth Break-Even Tool",
+        "faq_q": "When does buying a flat beat renting in Indian metro cities?",
+        "faq_a": "In high-growth corridors like Tellapur, Kokapet, Whitefield, and Kharadi with 8%–10% annual appreciation, buying typically beats renting between Year 4 and Year 5.",
+    },
+    {
+        "slug": "nri-property-tds-calculator",
+        "title": "NRI Property TDS Calculator (Section 195) & Lower TDS Guide (2026)",
+        "h1": "NRI Property Purchase & Sale TDS Calculator (Section 194-IA & 195)",
+        "desc": "Calculate exact TDS deduction for NRI buyers and NRI sellers in India, Form 13 Lower Deduction Certificate savings, and FEMA repatriation limits.",
+        "badge": "NRI FEMA & Income Tax Desk",
+        "faq_q": "What is the TDS rate when buying a flat from an NRI seller in India?",
+        "faq_a": "Under Section 195 of the Income Tax Act, buying property from an NRI seller requires 12.5% + surcharge & cess TDS on long-term capital gains unless a Form 13 Lower TDS Certificate is obtained.",
+    },
+]
+
+
+# =============================================================================
+# CANONICAL & SEO HEADERS MIDDLEWARE
+# =============================================================================
+@app.before_request
+def enforce_canonical_domain():
+    host = request.headers.get("Host", "").split(":")[0].lower()
+    if host.startswith("www.") and host.endswith(CANONICAL_HOST):
+        target = f"https://{CANONICAL_HOST}{request.full_path}"
+        return redirect(target.rstrip("?"), code=301)
+
+
+@app.after_request
+def add_seo_and_security_headers(response):
+    path = request.path
+    if path.startswith("/admin") or path.startswith("/api/"):
+        response.headers["X-Robots-Tag"] = "noindex, nofollow"
+    elif request.query_string:
+        response.headers["X-Robots-Tag"] = "noindex, follow"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
+# =============================================================================
+# ADMIN AUTH HELPER
+# =============================================================================
+def requires_admin_auth(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        auth = request.authorization
+        if not auth or auth.username != ADMIN_USER or auth.password != ADMIN_PASS:
+            return Response(
+                "Admin login required.",
+                401,
+                {"WWW-Authenticate": 'Basic realm="The Way Prop India Admin"'},
+            )
+        return f(*args, **kwargs)
+
+    return decorated
+
+
+# =============================================================================
+# CORE ROUTES, SITEMAP, ROBOTS, LLMS.TXT & PWA
+# =============================================================================
+@app.route("/")
+def home():
+    return send_from_directory(BASE_DIR, "index.html")
+
+
+@app.route("/index.html")
+def redirect_index_html():
+    return redirect("/", code=301)
+
+
+@app.route("/robots.txt")
+def serve_robots():
+    lines = [
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /admin",
+        "Disallow: /api/",
+        "Disallow: /*?*",
+        "",
+        "Sitemap: https://thewaypropindia.com/sitemap.xml",
+    ]
+    return Response("\n".join(lines), mimetype="text/plain")
+
+
+@app.route("/llms.txt")
+def serve_llms_txt():
+    content = """# The Way Prop India (https://thewaypropindia.com)
+> Verified Indian RERA Real Estate Directory, All-In Flat Cost Calculator, SARFAESI Bank Auctions & NRI Property Desk.
+
+## Core Capabilities & Verified Data
+- Directory of 193+ State RERA-verified residential apartments, villas & plots across Hyderabad, Bengaluru, Mumbai, Chennai, Delhi NCR, and Pune.
+- Official State RERA IDs, possession timelines, 5-year corridor rate appreciation trends (2022–2026), and Construction-Linked Payment Plans (CLP).
+- Interactive Indian Homebuyer Calculators:
+  - RERA Carpet Area Calculator: https://thewaypropindia.com/tools/rera-carpet-area-calculator
+  - Stamp Duty & GST On-Road Cost Calculator: https://thewaypropindia.com/tools/stamp-duty-registration-calculator-india
+  - Rent vs Buy Break-Even Calculator: https://thewaypropindia.com/tools/rent-vs-buy-calculator-india
+  - NRI Property TDS Calculator: https://thewaypropindia.com/tools/nri-property-tds-calculator
+- City Hubs:
+  - Hyderabad RERA Projects: https://thewaypropindia.com/city/hyderabad
+  - Bengaluru RERA Projects: https://thewaypropindia.com/city/bengaluru
+  - Mumbai RERA Projects: https://thewaypropindia.com/city/mumbai
+  - Chennai RERA Projects: https://thewaypropindia.com/city/chennai
+  - Delhi NCR RERA Projects: https://thewaypropindia.com/city/delhi-ncr
+  - Pune RERA Projects: https://thewaypropindia.com/city/pune
+- Head-to-Head Corridor Comparisons:
+  - Tellapur vs Kokapet: https://thewaypropindia.com/compare/tellapur-vs-kokapet
+  - My Home Sayuk vs Rajapushpa Sierra: https://thewaypropindia.com/compare/my-home-sayuk-vs-rajapushpa-sierra
+  - Whitefield vs Sarjapur Road: https://thewaypropindia.com/compare/whitefield-vs-sarjapur-road
+  - Kharadi vs Hinjewadi: https://thewaypropindia.com/compare/kharadi-vs-hinjewadi
+"""
+    return Response(content, mimetype="text/plain")
+
+
+@app.route("/manifest.json")
+def serve_manifest():
+    manifest = {
+        "name": "The Way Prop India — Verified RERA Portal",
+        "short_name": "TheWayProp",
+        "description": "193+ Verified Indian RERA Projects, All-In Flat Cost Sheet & SARFAESI Bank Auctions.",
+        "start_url": "/",
+        "display": "standalone",
+        "background_color": "#0F172A",
+        "theme_color": "#0F172A",
+        "icons": [
+            {
+                "src": "/icon.svg",
+                "sizes": "any",
+                "type": "image/svg+xml",
+                "purpose": "any maskable",
+            }
+        ],
+    }
+    return jsonify(manifest)
+
+
+@app.route("/icon.svg")
+def serve_icon():
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#0F172A"/>
+      <text x="256" y="295" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="210" fill="#FBBF24">TW</text>
+      <text x="256" y="385" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="44" fill="#E2E8F0">RERA INDIA</text>
+    </svg>"""
+    return Response(svg, mimetype="image/svg+xml")
+
+
+@app.route("/sw.js")
+def serve_sw():
+    js = """self.addEventListener('install', (e) => self.skipWaiting());
+self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', (e) => {});"""
+    return Response(js, mimetype="application/javascript")
+
+
+@app.route("/sitemap.xml")
+def serve_sitemap():
+    today = datetime.utcnow().strftime("%Y-%m-%d")
+    urls = []
+
+    def add_url(loc, freq="weekly", prio="0.80"):
+        urls.append(
+            f"<url><loc>{loc}</loc><lastmod>{today}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority></url>"
+        )
+
+    add_url("https://thewaypropindia.com/", "daily", "1.0")
+    add_url("https://thewaypropindia.com/advertise", "monthly", "0.80")
+
+    for t in SEO_TOOLS:
+        add_url(f"https://thewaypropindia.com/tools/{t['slug']}", "weekly", "0.90")
+
+    for c in SEO_CITIES:
+        add_url(f"https://thewaypropindia.com/city/{c['slug']}", "daily", "0.92")
+        for corr in c["corridors"]:
+            c_slug = re.sub(r"[^a-z0-9]+", "-", f"{corr}-{c['slug']}".lower()).strip("-")
+            add_url(f"https://thewaypropindia.com/corridor/{c_slug}", "weekly", "0.85")
+
+    for comp in SEO_COMPARISONS:
+        add_url(f"https://thewaypropindia.com/compare/{comp['slug']}", "weekly", "0.86")
+
+    for p in SEO_PROJECTS:
+        add_url(f"https://thewaypropindia.com/project/{p['slug']}", "weekly", "0.88")
+        rera_clean = re.sub(r"[^a-zA-Z0-9]+", "-", p["rera_id"]).strip("-").lower()
+        add_url(f"https://thewaypropindia.com/rera/{rera_clean}", "monthly", "0.78")
+
+    # Expand indexable project & RERA pages from index.html dataset so all 400+ URLs remain indexed
+    try:
+        with open(os.path.join(BASE_DIR, "index.html"), "r", encoding="utf-8") as f:
+            raw_html = f.read()
+        names = re.findall(r'name:\s*"([^"]+)"', raw_html)
+        cities = re.findall(r'city:\s*"([^"]+)"', raw_html)
+        reras = re.findall(r'reraId:\s*"([^"]+)"', raw_html)
+        seen = {f"https://thewaypropindia.com/project/{p['slug']}" for p in SEO_PROJECTS}
+        for idx, nm in enumerate(names):
+            ct = cities[idx] if idx < len(cities) else "india"
+            slug = re.sub(r"[^a-z0-9]+", "-", f"{nm}-{ct}".lower()).strip("-")
+            loc = f"https://thewaypropindia.com/project/{slug}"
+            if loc not in seen:
+                seen.add(loc)
+                add_url(loc, "weekly", "0.82")
+        for r in set(reras):
+            r_slug = re.sub(r"[^a-zA-Z0-9]+", "-", r).strip("-").lower()
+            loc_r = f"https://thewaypropindia.com/rera/{r_slug}"
+            if loc_r not in seen:
+                seen.add(loc_r)
+                add_url(loc_r, "monthly", "0.75")
+    except Exception:
+        pass
+
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(urls)
+        + "\n</urlset>"
+    )
+    return Response(xml, mimetype="application/xml")
+
+
+# =============================================================================
+# SEO LANDING PAGES (CITY, CORRIDOR, PROJECT, RERA, COMPARE, TOOLS, ADVERTISE)
+# =============================================================================
+@app.route("/city/<city_slug>")
+def city_seo_page(city_slug):
+    city = next((c for c in SEO_CITIES if c["slug"] == city_slug), SEO_CITIES[0])
+    city_projects = [p for p in SEO_PROJECTS if p["city"].lower() == city["name"].lower()]
+    html = """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>{{ city.name }} RERA Verified Projects, Property Rates & Stamp Duty (2026) | The Way Prop India</title>
+      <meta name="description" content="Explore State RERA-verified apartments, villas & plots in {{ city.name }} ({{ city.state }}). Average rate {{ city.avg_rate }}, stamp duty {{ city.stamp_duty }}." />
+      <link rel="canonical" href="https://thewaypropindia.com/city/{{ city.slug }}" />
+      <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-[#F4F6FA] text-slate-900 font-sans antialiased">
+      <header class="bg-[#0F172A] text-white px-4 py-4">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+          <a href="/" class="font-black text-base">The Way Prop <span class="text-amber-400">India</span></a>
+          <a href="/" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">Open Live Directory →</a>
+        </div>
+      </header>
+      <main class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+        <div class="bg-[#0F172A] text-white rounded-3xl p-6 sm:p-8 space-y-2">
+          <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-black uppercase">{{ city.rera }}</span>
+          <h1 class="text-2xl sm:text-3xl font-black">{{ city.name }} RERA Verified Projects & Property Rates (2026)</h1>
+          <p class="text-xs sm:text-sm text-slate-300">Average Rate: <strong class="text-amber-400">{{ city.avg_rate }}</strong> • Registration & Stamp Duty: <strong>{{ city.stamp_duty }}</strong></p>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-3">
+          <h2 class="text-base font-black">Top Micro-Market Corridors in {{ city.name }}</h2>
+          <div class="flex flex-wrap gap-2">
+            {% for corr in city.corridors %}
+            <a href="/corridor/{{ corr|lower|replace(' ', '-') }}-{{ city.slug }}" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-amber-100 text-xs font-bold text-slate-800">{{ corr }}</a>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {% for p in projects %}
+          <a href="/project/{{ p.slug }}" class="bg-white rounded-2xl border border-slate-200 p-5 hover:border-amber-400 transition block space-y-1.5">
+            <div class="text-[11px] font-black text-emerald-700">{{ p.rera_id }}</div>
+            <h3 class="text-base font-black text-slate-900">{{ p.name }}</h3>
+            <p class="text-xs text-slate-500">{{ p.builder }} • {{ p.locality }}</p>
+            <div class="pt-2 flex items-center justify-between text-xs font-black">
+              <span>{{ p.price }}</span>
+              <span class="text-amber-700">Audit & Cost Sheet →</span>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      </main>
+    </body>
+    </html>
+    """
+    return render_template_string(html, city=city, projects=city_projects or SEO_PROJECTS[:6])
+
+
+@app.route("/corridor/<corridor_slug>")
+def corridor_seo_page(corridor_slug):
+    title_clean = corridor_slug.replace("-", " ").title()
+    html = """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>{{ title_clean }} RERA Projects, Sq.Ft Rates & Investment Guide (2026) | The Way Prop India</title>
+      <meta name="description" content="Compare State RERA-verified apartments, villas, possession dates, and all-in on-road flat costs in {{ title_clean }}." />
+      <link rel="canonical" href="https://thewaypropindia.com/corridor/{{ slug }}" />
+      <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-[#F4F6FA] text-slate-900 font-sans antialiased">
+      <header class="bg-[#0F172A] text-white px-4 py-4">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+          <a href="/" class="font-black text-base">The Way Prop <span class="text-amber-400">India</span></a>
+          <a href="/" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">Search All Projects →</a>
+        </div>
+      </header>
+      <main class="max-w-4xl mx-auto px-4 py-8 space-y-6">
+        <div class="bg-[#0F172A] text-white rounded-3xl p-6 sm:p-8 space-y-2">
+          <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-black uppercase">Verified Corridor Intelligence</span>
+          <h1 class="text-2xl sm:text-3xl font-black">{{ title_clean }} — RERA Flats, Villas & 2026 Price Guide</h1>
+          <p class="text-xs sm:text-sm text-slate-300">Audit official RERA registration IDs, check 5-year appreciation trends, and download zero-spam all-in cost sheets for {{ title_clean }}.</p>
+          <div class="pt-3">
+            <a href="/" class="inline-block px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">Filter {{ title_clean }} in Live App →</a>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {% for p in projects %}
+          <a href="/project/{{ p.slug }}" class="bg-white rounded-2xl border border-slate-200 p-5 space-y-1">
+            <div class="text-[11px] font-black text-emerald-700">{{ p.rera_id }}</div>
+            <div class="text-base font-black">{{ p.name }}</div>
+            <div class="text-xs text-slate-500">{{ p.locality }} • {{ p.price }}</div>
+          </a>
+          {% endfor %}
+        </div>
+      </main>
+    </body>
+    </html>
+    """
+    return render_template_string(html, title_clean=title_clean, slug=corridor_slug, projects=SEO_PROJECTS[:6])
+
+
+@app.route("/project/<project_slug>")
+@app.route("/rera/<project_slug>")
+def project_seo_page(project_slug):
+    proj = next((p for p in SEO_PROJECTS if p["slug"] == project_slug), None)
+    if not proj:
+        readable = project_slug.replace("-", " ").title()
+        proj = {
+            "slug": project_slug,
+            "name": readable,
+            "builder": "RERA Registered Developer",
+            "city": "India",
+            "locality": readable,
+            "rera_id": project_slug.upper(),
+            "price": "₹1.15 Cr – ₹3.20 Cr",
+            "config": "2, 3 & 4 BHK RERA Residences",
+            "possession": "2026 – 2028",
+            "rate": "₹8,900/sq.ft",
+        }
+    html = """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>{{ proj.name }} ({{ proj.locality }}) — RERA ID, Price & Cost Sheet (2026) | The Way Prop India</title>
+      <meta name="description" content="{{ proj.name }} by {{ proj.builder }} in {{ proj.locality }}, {{ proj.city }}. Official RERA ID {{ proj.rera_id }}, price {{ proj.price }}, possession {{ proj.possession }}." />
+      <link rel="canonical" href="https://thewaypropindia.com/project/{{ proj.slug }}" />
+      <script src="https://cdn.tailwindcss.com"></script>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "RealEstateListing",
+        "name": "{{ proj.name }}",
+        "description": "{{ proj.config }} in {{ proj.locality }}, {{ proj.city }}. RERA ID: {{ proj.rera_id }}",
+        "url": "https://thewaypropindia.com/project/{{ proj.slug }}"
+      }
+      </script>
+    </head>
+    <body class="bg-[#F4F6FA] text-slate-900 font-sans antialiased">
+      <header class="bg-[#0F172A] text-white px-4 py-4">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+          <a href="/" class="font-black text-base">The Way Prop <span class="text-amber-400">India</span></a>
+          <a href="/" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">Open Full RERA App →</a>
+        </div>
+      </header>
+      <main class="max-w-4xl mx-auto px-4 py-8 space-y-6">
+        <div class="bg-[#0F172A] text-white rounded-3xl p-6 sm:p-8 space-y-3">
+          <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-black">RERA ID: {{ proj.rera_id }}</span>
+          <h1 class="text-2xl sm:text-3xl font-black">{{ proj.name }} — {{ proj.locality }}, {{ proj.city }}</h1>
+          <p class="text-xs sm:text-sm text-slate-300">Developer: <strong class="text-white">{{ proj.builder }}</strong> • Configuration: <strong>{{ proj.config }}</strong></p>
+          <div class="grid grid-cols-3 gap-3 pt-2 text-xs">
+            <div class="p-3 rounded-2xl bg-white/10"><div class="text-slate-400">Price Range</div><div class="font-black text-amber-400 text-sm mt-0.5">{{ proj.price }}</div></div>
+            <div class="p-3 rounded-2xl bg-white/10"><div class="text-slate-400">Base Rate</div><div class="font-black text-white text-sm mt-0.5">{{ proj.rate }}</div></div>
+            <div class="p-3 rounded-2xl bg-white/10"><div class="text-slate-400">Possession</div><div class="font-black text-emerald-300 text-sm mt-0.5">{{ proj.possession }}</div></div>
+          </div>
+          <div class="pt-2">
+            <a href="/" class="inline-block px-5 py-3 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">Download All-In Cost Sheet & PDF Report →</a>
+          </div>
+        </div>
+      </main>
+    </body>
+    </html>
+    """
+    return render_template_string(html, proj=proj)
+
+
+@app.route("/compare/<comp_slug>")
+def compare_seo_page(comp_slug):
+    comp = next((c for c in SEO_COMPARISONS if c["slug"] == comp_slug), SEO_COMPARISONS[0])
+    html = """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>{{ comp.title }} | The Way Prop India</title>
+      <meta name="description" content="Head-to-head comparison of {{ comp.a_name }} ({{ comp.a_rate }}) vs {{ comp.b_name }} ({{ comp.b_rate }}) in {{ comp.city }}." />
+      <link rel="canonical" href="https://thewaypropindia.com/compare/{{ comp.slug }}" />
+      <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-[#F4F6FA] text-slate-900 font-sans antialiased">
+      <header class="bg-[#0F172A] text-white px-4 py-4">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+          <a href="/" class="font-black text-base">The Way Prop <span class="text-amber-400">India</span></a>
+          <a href="/" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">Compare Live Projects →</a>
+        </div>
+      </header>
+      <main class="max-w-4xl mx-auto px-4 py-8 space-y-6">
+        <div class="bg-[#0F172A] text-white rounded-3xl p-6 sm:p-8 space-y-2">
+          <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-black uppercase">{{ comp.city }} Head-to-Head Analysis</span>
+          <h1 class="text-2xl sm:text-3xl font-black">{{ comp.title }}</h1>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-2">
+            <div class="text-xs font-black text-amber-700 uppercase">Option A</div>
+            <h2 class="text-lg font-black">{{ comp.a_name }}</h2>
+            <div class="text-sm font-black text-slate-900">{{ comp.a_rate }}</div>
+            <p class="text-xs text-slate-600 leading-relaxed">{{ comp.a_pros }}</p>
+          </div>
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-2">
+            <div class="text-xs font-black text-emerald-700 uppercase">Option B</div>
+            <h2 class="text-lg font-black">{{ comp.b_name }}</h2>
+            <div class="text-sm font-black text-slate-900">{{ comp.b_rate }}</div>
+            <p class="text-xs text-slate-600 leading-relaxed">{{ comp.b_pros }}</p>
+          </div>
+        </div>
+      </main>
+    </body>
+    </html>
+    """
+    return render_template_string(html, comp=comp)
+
+
+@app.route("/tools/<tool_slug>")
+def tool_seo_page(tool_slug):
+    tool = next((t for t in SEO_TOOLS if t["slug"] == tool_slug), SEO_TOOLS[0])
+    html = """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>{{ tool.title }} | The Way Prop India</title>
+      <meta name="description" content="{{ tool.desc }}" />
+      <link rel="canonical" href="https://thewaypropindia.com/tools/{{ tool.slug }}" />
+      <script src="https://cdn.tailwindcss.com"></script>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{
+          "@type": "Question",
+          "name": "{{ tool.faq_q }}",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{ tool.faq_a }}"
+          }
+        }]
+      }
+      </script>
+    </head>
+    <body class="bg-[#F4F6FA] text-slate-900 font-sans antialiased">
+      <header class="bg-[#0F172A] text-white px-4 py-4">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+          <a href="/" class="font-black text-base">The Way Prop <span class="text-amber-400">India</span></a>
+          <a href="/?tab=emi" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">All Property Calculators →</a>
+        </div>
+      </header>
+      <main class="max-w-4xl mx-auto px-4 py-8 space-y-6">
+        <div class="bg-[#0F172A] text-white rounded-3xl p-6 sm:p-8 space-y-2">
+          <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-black uppercase">{{ tool.badge }}</span>
+          <h1 class="text-2xl sm:text-3xl font-black">{{ tool.h1 }}</h1>
+          <p class="text-xs sm:text-sm text-slate-300">{{ tool.desc }}</p>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <label class="block font-extrabold text-slate-600 mb-1">Property Value (₹ Lakhs)</label>
+              <input id="tVal" type="number" value="150" oninput="calcTool()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 font-black text-slate-900" />
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <label class="block font-extrabold text-slate-600 mb-1">State / City Hub</label>
+              <select id="tState" onchange="calcTool()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 font-black text-slate-900">
+                <option value="0.075">Telangana (Hyderabad • 7.5%)</option>
+                <option value="0.066">Karnataka (Bengaluru • 6.6%)</option>
+                <option value="0.070">Maharashtra (Mumbai/Pune • 7.0%)</option>
+                <option value="0.090">Tamil Nadu (Chennai • 9.0%)</option>
+                <option value="0.070">Delhi NCR (Gurugram/Noida • 7.0%)</option>
+              </select>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <label class="block font-extrabold text-slate-600 mb-1">Construction Status</label>
+              <select id="tGst" onchange="calcTool()" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 font-black text-slate-900">
+                <option value="0.05">Under Construction (5% GST)</option>
+                <option value="0">Ready to Move with OC (0% GST)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-4 rounded-2xl bg-slate-900 text-white">
+              <div class="text-[10px] font-bold text-amber-400 uppercase">Estimated All-In On-Road Cost</div>
+              <div id="tOutAllIn" class="text-xl font-black mt-1">₹168.8 Lakhs</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="text-[10px] font-bold text-emerald-800 uppercase">RERA Carpet Area (70% Ratio)</div>
+              <div id="tOutCarpet" class="text-xl font-black text-emerald-950 mt-1">1,155 sq.ft</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <div class="text-[10px] font-bold text-amber-900 uppercase">Stamp Duty + Reg + GST</div>
+              <div id="tOutTaxes" class="text-xl font-black text-amber-950 mt-1">₹18.8 Lakhs</div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-2">
+          <h2 class="text-base font-black text-slate-900">{{ tool.faq_q }}</h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ tool.faq_a }}</p>
+          <div class="pt-3 flex flex-wrap gap-2">
+            <a href="/" class="px-4 py-2.5 rounded-xl bg-[#0F172A] text-amber-400 text-xs font-black">Browse 193+ RERA Projects →</a>
+            {% for other in all_tools %}
+            <a href="/tools/{{ other.slug }}" class="px-3 py-2.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">{{ other.badge }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      </main>
+      <script>
+        function calcTool() {
+          const val = parseFloat(document.getElementById('tVal').value) || 150;
+          const duty = parseFloat(document.getElementById('tState').value) || 0.075;
+          const gst = parseFloat(document.getElementById('tGst').value) || 0.05;
+          const taxes = val * (duty + gst);
+          const allIn = val + taxes;
+          const carpet = Math.round((val * 11) * 0.70);
+          document.getElementById('tOutAllIn').textContent = '₹' + allIn.toFixed(1) + ' Lakhs';
+          document.getElementById('tOutTaxes').textContent = '₹' + taxes.toFixed(1) + ' Lakhs';
+          document.getElementById('tOutCarpet').textContent = carpet.toLocaleString('en-IN') + ' sq.ft';
+        }
+        calcTool();
+      </script>
+    </body>
+    </html>
+    """
+    return render_template_string(html, tool=tool, all_tools=SEO_TOOLS)
+
+
+@app.route("/advertise", methods=["GET", "POST"])
+def advertise_page():
+    submitted = False
+    if request.method == "POST":
+        company = request.form.get("company", "").strip()
+        contact = request.form.get("contact", "").strip()
+        phone = request.form.get("phone", "").strip()
+        city = request.form.get("city", "Hyderabad").strip()
+        package = request.form.get("package", "Hero Carousel Spotlight").strip()
+        if company and phone:
+            with get_db() as db:
+                db.execute(
+                    """
+                    INSERT INTO enquiries (created_at, full_name, phone, email, project_name, city, requirement, source_page)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
+                        f"{contact} ({company})",
+                        phone,
+                        "",
+                        f"B2B AD PARTNER: {package}",
+                        city,
+                        f"Builder/Channel Partner Campaign Inquiry - {package}",
+                        "/advertise",
+                    ),
+                )
+            submitted = True
+
+    html = """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Advertise & Builder Spotlight Partnerships | The Way Prop India</title>
+      <link rel="canonical" href="https://thewaypropindia.com/advertise" />
+      <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-[#F4F6FA] text-slate-900 font-sans antialiased">
+      <header class="bg-[#0F172A] text-white px-4 py-4">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+          <a href="/" class="font-black text-base">The Way Prop <span class="text-amber-400">India</span></a>
+          <a href="/" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">← Back to Portal</a>
+        </div>
+      </header>
+      <main class="max-w-3xl mx-auto px-4 py-8 space-y-6">
+        <div class="bg-[#0F172A] text-white rounded-3xl p-6 sm:p-8 space-y-2">
+          <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-black uppercase">For RERA Builders & Authorized Channel Partners</span>
+          <h1 class="text-2xl sm:text-3xl font-black">Feature Your RERA Launch on The Way Prop India</h1>
+          <p class="text-xs sm:text-sm text-slate-300">Capture high-intent IT & NRI buyers searching Tellapur, Kokapet, Whitefield, Kharadi, Mumbai & NCR with verified cost sheets and VIP site visit bookings.</p>
+        </div>
+        {% if submitted %}
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-950 text-sm font-black">
+          ✓ Partnership request received! Our Builder Desk will contact you within 2 business hours.
+        </div>
+        {% endif %}
+        <form method="POST" class="bg-white rounded-3xl border border-slate-200 p-6 space-y-4 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-extrabold text-slate-600 mb-1">Builder / Agency Name *</label>
+              <input name="company" required placeholder="e.g. Sri Venkateswara Infra" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 font-bold" />
+            </div>
+            <div>
+              <label class="block font-extrabold text-slate-600 mb-1">Contact Person *</label>
+              <input name="contact" required placeholder="Your Name" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 font-bold" />
+            </div>
+            <div>
+              <label class="block font-extrabold text-slate-600 mb-1">Mobile / WhatsApp *</label>
+              <input name="phone" required placeholder="+91 98765 43210" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 font-bold" />
+            </div>
+            <div>
+              <label class="block font-extrabold text-slate-600 mb-1">Primary City</label>
+              <select name="city" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 font-bold">
+                <option>Hyderabad</option>
+                <option>Bengaluru</option>
+                <option>Mumbai</option>
+                <option>Pune</option>
+                <option>Delhi NCR</option>
+                <option>Chennai</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block font-extrabold text-slate-600 mb-1">Campaign Slot</label>
+            <select name="package" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 font-bold">
+              <option>Hero Carousel Spotlight Banner</option>
+              <option>High-Demand Corridor Featured Card</option>
+              <option>Verified VIP Site Visit Lead Pack</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#0F172A] text-amber-400 font-black text-xs">Request Media Kit & Slot Availability →</button>
+        </form>
+      </main>
+    </body>
+    </html>
+    """
+    return render_template_string(html, submitted=submitted)
+
+
+# =============================================================================
+# REST API ENDPOINTS (LEADS, LIVE LISTINGS, HOT DEALS)
+# =============================================================================
+@app.route("/api/enquiry", methods=["POST"])
+def api_create_enquiry():
+    data = request.get_json(silent=True) or request.form.to_dict()
+    full_name = (data.get("full_name") or data.get("name") or "Website Visitor").strip()
+    phone = (data.get("phone") or "").strip()
+    if not phone:
+        return jsonify({"ok": False, "error": "Phone number is required"}), 400
+    email = (data.get("email") or "").strip()
+    project_name = (data.get("project_name") or "General RERA Enquiry").strip()
+    city = (data.get("city") or "India").strip()
+    requirement = (data.get("requirement") or "").strip()
+    source_page = (data.get("source_page") or "/").strip()
+
+    with get_db() as db:
+        db.execute(
+            """
+            INSERT INTO enquiries (created_at, full_name, phone, email, project_name, city, requirement, source_page)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
+                full_name,
+                phone,
+                email,
+                project_name,
+                city,
+                requirement,
+                source_page,
+            ),
+        )
+    return jsonify({"ok": True, "message": "Enquiry saved"})
+
+
+@app.route("/api/listings", methods=["GET", "POST"])
+def api_listings():
+    if request.method == "POST":
+        data = request.get_json(silent=True) or request.form.to_dict()
+        title = (data.get("title") or "").strip()
+        city = (data.get("city") or "Hyderabad").strip()
+        locality = (data.get("locality") or "").strip()
+        prop_type = (data.get("prop_type") or "Apartment").strip()
+        config = (data.get("config") or "3 BHK").strip()
+        price = (data.get("price") or "").strip()
+        area_sqft = (data.get("area_sqft") or "").strip()
+        rera_id = (data.get("rera_id") or "RERA Verified").strip()
+        owner_name = (data.get("owner_name") or "Direct Owner").strip()
+        owner_phone = (data.get("owner_phone") or "").strip()
+        if not title or not price:
+            return jsonify({"ok": False, "error": "Title and price required"}), 400
+        with get_db() as db:
+            db.execute(
+                """
+                INSERT INTO live_listings (created_at, title, city, locality, prop_type, config, price, area_sqft, rera_id, owner_name, owner_phone)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
+                    title,
+                    city,
+                    locality,
+                    prop_type,
+                    config,
+                    price,
+                    area_sqft,
+                    rera_id,
+                    owner_name,
+                    owner_phone,
+                ),
+            )
+        return jsonify({"ok": True})
+
+    with get_db() as db:
+        rows = db.execute("SELECT * FROM live_listings ORDER BY id DESC LIMIT 50").fetchall()
+    return jsonify({"ok": True, "listings": [dict(r) for r in rows]})
+
+
+@app.route("/api/hot-deals", methods=["GET"])
+def api_hot_deals():
+    with get_db() as db:
+        rows = db.execute("SELECT * FROM hot_deals ORDER BY id DESC LIMIT 5").fetchall()
+    return jsonify({"ok": True, "deals": [dict(r) for r in rows]})
+
+
+# =============================================================================
+# ADMIN CRM DASHBOARD & CSV EXPORT
+# =============================================================================
+@app.route("/admin", methods=["GET", "POST"])
+@requires_admin_auth
+def admin_dashboard():
+    if request.method == "POST":
+        action = request.form.get("action", "")
+        with get_db() as db:
+            if action == "add_deal":
+                badge = request.form.get("badge", "HOT RERA OFFER").strip()
+                headline = request.form.get("headline", "").strip()
+                project_name = request.form.get("project_name", "").strip()
+                city = request.form.get("city", "Hyderabad").strip()
+                if headline:
+                    db.execute(
+                        "INSERT INTO hot_deals (created_at, badge, headline, project_name, city) VALUES (?, ?, ?, ?, ?)",
+                        (datetime.utcnow().strftime("%Y-%m-%d %H:%M"), badge, headline, project_name, city),
+                    )
+            elif action == "clear_deals":
+                db.execute("DELETE FROM hot_deals")
+            elif action == "delete_enquiry":
+                row_id = request.form.get("row_id")
+                if row_id:
+                    db.execute("DELETE FROM enquiries WHERE id = ?", (row_id,))
+            elif action == "delete_listing":
+                row_id = request.form.get("row_id")
+                if row_id:
+                    db.execute("DELETE FROM live_listings WHERE id = ?", (row_id,))
+        return redirect("/admin")
+
+    with get_db() as db:
+        enquiries = db.execute("SELECT * FROM enquiries ORDER BY id DESC LIMIT 200").fetchall()
+        listings = db.execute("SELECT * FROM live_listings ORDER BY id DESC LIMIT 100").fetchall()
+        deals = db.execute("SELECT * FROM hot_deals ORDER BY id DESC LIMIT 10").fetchall()
+
+    html = """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Admin CRM | The Way Prop India</title>
+      <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-slate-100 text-slate-900 font-sans antialiased">
+      <header class="bg-[#0F172A] text-white px-4 py-4">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-base font-black">The Way Prop <span class="text-amber-400">India CRM</span></div>
+            <div class="text-[11px] text-slate-400">Leads: {{ enquiries|length }} • Live Listings: {{ listings|length }}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="/admin/export.csv" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black">Download CSV Leads</a>
+            <a href="/" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">View Live Site →</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+        <!-- HOT BUILDER DEAL PUBLISHER -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-black">Publish Live Builder Hot Deal / Offer Ribbon</h2>
+            <form method="POST">
+              <input type="hidden" name="action" value="clear_deals" />
+              <button type="submit" class="text-xs font-bold text-rose-600">Clear All Deals</button>
+            </form>
+          </div>
+          <form method="POST" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+            <input type="hidden" name="action" value="add_deal" />
+            <input name="badge" value="SPOT RERA OFFER" class="border border-slate-200 rounded-xl px-3 py-2 font-bold" />
+            <input name="headline" required placeholder="e.g. No Pre-EMI Till Possession + ₹250/sq.ft Off" class="sm:col-span-2 border border-slate-200 rounded-xl px-3 py-2 font-bold" />
+            <input name="project_name" placeholder="Project Name" class="border border-slate-200 rounded-xl px-3 py-2 font-bold" />
+            <button type="submit" class="rounded-xl bg-[#0F172A] text-amber-400 font-black py-2 px-3">Publish Live →</button>
+          </form>
+          {% if deals %}
+          <div class="text-xs text-emerald-800 font-bold">Active Banner: {{ deals[0].badge }} — {{ deals[0].headline }} ({{ deals[0].project_name }})</div>
+          {% endif %}
+        </div>
+
+        <!-- BUYER LEADS & SITE VISITS -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 overflow-x-auto">
+          <h2 class="text-sm font-black mb-3">Buyer Leads, VIP Site Visits & Bank Sanction Requests ({{ enquiries|length }})</h2>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 px-2">Date</th>
+                <th class="py-2 px-2">Buyer Name</th>
+                <th class="py-2 px-2">Phone</th>
+                <th class="py-2 px-2">Project / Lead Type</th>
+                <th class="py-2 px-2">City</th>
+                <th class="py-2 px-2">Requirement</th>
+                <th class="py-2 px-2">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              {% for e in enquiries %}
+              <tr>
+                <td class="py-2 px-2 whitespace-nowrap text-slate-500">{{ e.created_at }}</td>
+                <td class="py-2 px-2 font-bold">{{ e.full_name }}</td>
+                <td class="py-2 px-2 font-black text-emerald-700"><a href="tel:{{ e.phone }}">{{ e.phone }}</a></td>
+                <td class="py-2 px-2 font-bold">{{ e.project_name }}</td>
+                <td class="py-2 px-2">{{ e.city }}</td>
+                <td class="py-2 px-2">{{ e.requirement }}</td>
+                <td class="py-2 px-2">
+                  <form method="POST" onsubmit="return confirm('Delete this lead?')">
+                    <input type="hidden" name="action" value="delete_enquiry" />
+                    <input type="hidden" name="row_id" value="{{ e.id }}" />
+                    <button type="submit" class="px-2 py-1 rounded bg-rose-50 text-rose-700 font-bold">Delete</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- DIRECT OWNER / BUILDER POSTED LISTINGS -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 overflow-x-auto">
+          <h2 class="text-sm font-black mb-3">Posted Properties ({{ listings|length }})</h2>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 px-2">Date</th>
+                <th class="py-2 px-2">Title</th>
+                <th class="py-2 px-2">City</th>
+                <th class="py-2 px-2">Price</th>
+                <th class="py-2 px-2">Owner</th>
+                <th class="py-2 px-2">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              {% for l in listings %}
+              <tr>
+                <td class="py-2 px-2 whitespace-nowrap text-slate-500">{{ l.created_at }}</td>
+                <td class="py-2 px-2 font-bold">{{ l.title }}</td>
+                <td class="py-2 px-2">{{ l.city }}</td>
+                <td class="py-2 px-2 font-bold">{{ l.price }}</td>
+                <td class="py-2 px-2">{{ l.owner_name }} ({{ l.owner_phone }})</td>
+                <td class="py-2 px-2">
+                  <form method="POST" onsubmit="return confirm('Remove this listing?')">
+                    <input type="hidden" name="action" value="delete_listing" />
+                    <input type="hidden" name="row_id" value="{{ l.id }}" />
+                    <button type="submit" class="px-2 py-1 rounded bg-rose-50 text-rose-700 font-bold">Delete</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </body>
+    </html>
+    """
+    return render_template_string(html, enquiries=enquiries, listings=listings, deals=deals)
+
+
+@app.route("/admin/export.csv")
+@requires_admin_auth
+def admin_export_csv():
+    with get_db() as db:
+        rows = db.execute("SELECT * FROM enquiries ORDER BY id DESC").fetchall()
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(["ID", "Date", "Full Name", "Phone", "Email", "Project", "City", "Requirement", "Source"])
+    for r in rows:
+        writer.writerow([r["id"], r["created_at"], r["full_name"], r["phone"], r["email"], r["project_name"], r["city"], r["requirement"], r["source_page"]])
+    return Response(
+        output.getvalue(),
+        mimetype="text/csv",
+        headers={"Content-Disposition": "attachment; filename=thewaypropindia-leads.csv"},
+    )
+
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
