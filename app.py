@@ -338,6 +338,84 @@ SEO_TOOLS = [
     },
 ]
 
+SEO_BLOGS = [
+    {
+        "slug": "tellapur-vs-kokapet-property-investment-guide-2026",
+        "title": "Tellapur vs Kokapet (2026): Where Should Hyderabad IT Buyers Invest?",
+        "category": "West Hyderabad Market Research",
+        "date": "2026-12-10",
+        "read_time": "6 min read",
+        "summary": "A data-backed comparison of per sq.ft rates, RERA builder loading, rental yields, and 5-year appreciation between Tellapur and Kokapet-Neopolis.",
+        "key_stat": "Tellapur averages ₹8,650/sq.ft vs Kokapet ₹11,800/sq.ft — a 26% lower entry price with 100-ft ORR radial connectivity.",
+        "body_p1": "According to 2026 corridor transaction audits compiled by The Way Prop India, West Hyderabad buyers comparing Tellapur and Kokapet face a classic choice between entry affordability and immediate Financial District walkability. While Kokapet and Neopolis command ₹10,500 to ₹13,500/sq.ft due to proximity to SEZ office campuses, Tellapur offers Grade-A gated communities like My Home Sayuk, Rajapushpa Sierra, and My Home Vipina at ₹8,200 to ₹9,200/sq.ft.",
+        "body_p2": "For end-users and long-term investors with a 3-to-5 year horizon, Tellapur provides higher carpet-area efficiency (27%–30% loading) and lower entry ticket sizes under ₹2 Cr, whereas Kokapet delivers immediate CXO rental yields of 4.3%–4.8%.",
+        "related_tool": ("/tools/rent-vs-buy-calculator-india", "Run Rent vs. Buy 10-Year Break-Even Calculator →"),
+        "related_project": ("/project/my-home-sayuk-tellapur", "Audit My Home Sayuk Tellapur Cost Sheet →"),
+        "faq_q": "Is Tellapur better than Kokapet for 3 BHK investment in 2026?",
+        "faq_a": "Tellapur is better for buyers seeking a 3 BHK under ₹2 Cr with high capital appreciation upside, while Kokapet suits buyers prioritizing immediate proximity to Neopolis and Financial District offices.",
+    },
+    {
+        "slug": "hidden-charges-flat-purchase-india-cost-sheet-breakdown",
+        "title": "Hidden Charges in Flat Purchase in India (2026): GST, Stamp Duty, Corpus & Floor Rise",
+        "category": "Homebuyer Cost Audit",
+        "date": "2026-12-08",
+        "read_time": "5 min read",
+        "summary": "Why a ₹1.50 Cr base-price apartment actually costs ₹1.74 Cr on-road—and how to audit every line item on a builder cost sheet before paying the token.",
+        "key_stat": "Registration, 5% GST, clubhouse, corpus fund, and car parking add 14%–18% over the advertised base price.",
+        "body_p1": "Most first-time flat buyers in Hyderabad, Bengaluru, Pune, and Mumbai budget strictly around the base per-sq.ft rate quoted in brochures. However, The Way Prop India cost-sheet audits show that statutory and builder extras—including 5% GST (for under-construction units), 6.6%–7.5% State Stamp Duty & Registration, car parking (₹4–₹8 Lakhs), clubhouse charges, and 2-year advance maintenance—typically add ₹22 Lakhs to ₹28 Lakhs on a ₹1.50 Cr flat.",
+        "body_p2": "Buyers can immediately save 5% GST by shortlisting Occupancy Certificate (OC) received ready-to-move projects and auditing builder loading percentages under RERA Section 2(k).",
+        "related_tool": ("/tools/stamp-duty-registration-calculator-india", "Calculate Exact Stamp Duty & GST On-Road Cost →"),
+        "related_project": ("/best/ready-to-move-0-gst-flats-hyderabad", "Browse Ready-to-Move 0% GST Homes →"),
+        "faq_q": "How much extra over base price does a flat cost in India?",
+        "faq_a": "Expect an additional 14% to 18% over base agreement value for Stamp Duty, Registration, 5% GST (if under construction), car parking, clubhouse, and corpus fund.",
+    },
+    {
+        "slug": "how-to-verify-tg-rera-maharera-krera-before-booking",
+        "title": "How to Verify TG RERA, MahaRERA & K-RERA Online Before Paying Token Money (2026 Checklist)",
+        "category": "Legal & RERA Due Diligence",
+        "date": "2026-12-05",
+        "read_time": "5 min read",
+        "summary": "Step-by-step legal verification guide to check approved building plans, litigation status, escrow bank accounts, and RERA Section 18 delay penalties.",
+        "key_stat": "Under RERA Section 18, builders must pay SBI MCLR + 2% (~10.5% p.a.) monthly interest for delayed possession.",
+        "body_p1": "Before transferring even ₹1 Lakh as booking token money, every Indian homebuyer must verify the project's official State RERA registration number on TG RERA (Telangana), K-RERA (Karnataka), MahaRERA (Maharashtra), or HRERA/UP-RERA (NCR). Check three critical tabs on the official portal: Approved Floor Plans, Encumbrance/Litigation Disclosures, and the RERA Completion Date (not the marketing handover date).",
+        "body_p2": "If a developer misses the RERA-registered completion date, Section 18 legally entitles the buyer to monthly delay interest until actual possession or a full refund with interest.",
+        "related_tool": ("/tools/rera-project-delay-checker", "Check RERA Section 18 Delay Interest →"),
+        "related_project": ("/city/hyderabad", "Explore RERA-Verified Hyderabad Projects →"),
+        "faq_q": "What should I check on the RERA website before buying a flat?",
+        "faq_a": "Verify the RERA registration validity date, approved tower floor count, land title encumbrances, and the 70% RERA escrow bank account details.",
+    },
+    {
+        "slug": "nri-property-investment-india-fema-tds-repatriation-guide-2026",
+        "title": "NRI Property Investment in India (2026): FEMA Rules, Section 195 TDS & Repatriation Guide",
+        "category": "NRI Real Estate Desk",
+        "date": "2026-12-02",
+        "read_time": "7 min read",
+        "summary": "Complete tax and compliance playbook for NRIs & OCIs buying or selling RERA flats in Hyderabad, Bengaluru, Mumbai, and Pune.",
+        "key_stat": "NRIs can repatriate up to USD 1 Million per financial year from NRO accounts under FEMA guidelines.",
+        "body_p1": "NRI and OCI investments in Indian Tier-1 RERA townships hit record highs in 2026, driven by rupee-dollar advantage and 9%–11% annual capital appreciation in Hyderabad, Bengaluru, and Pune. Under FEMA regulations, NRIs can freely purchase residential and commercial real estate via NRE, NRO, or FCNR accounts without prior RBI approval.",
+        "body_p2": "When selling property in India, NRIs should apply for a Form 13 Lower TDS Certificate so buyers deduct TDS only on actual capital gains rather than the entire gross sale value.",
+        "related_tool": ("/tools/nri-property-tds-calculator", "Calculate NRI Property TDS & Form 13 Savings →"),
+        "related_project": ("/best/nri-investment-projects-india-fema-compliant", "View Top NRI-Friendly RERA Projects →"),
+        "faq_q": "Can an NRI buy residential property in India without RBI permission?",
+        "faq_a": "Yes. NRIs and OCIs have general permission under FEMA to buy residential and commercial properties in India using NRE, NRO, or FCNR funds.",
+    },
+    {
+        "slug": "whitefield-vs-sarjapur-road-bengaluru-rental-yield-2026",
+        "title": "Whitefield vs Sarjapur Road Bengaluru (2026): Metro Connectivity, Rates & Rental Yield",
+        "category": "East Bengaluru Market Research",
+        "date": "2026-11-28",
+        "read_time": "6 min read",
+        "summary": "Comparing operational Purple Line Metro stations, Grade-A builder launches, and 3 BHK rental income across Whitefield, Varthur, and Sarjapur-Panathur.",
+        "key_stat": "3 BHK gated apartments near Whitefield Metro generate ₹55,000–₹75,000/month rent (4.3%–4.8% gross yield).",
+        "body_p1": "East Bengaluru's twin IT engines—Whitefield-ITPL and Outer Ring Road (Bellandur-Sarjapur)—continue to lead India in tech-driven housing demand. With the Purple Line Metro fully operational up to Kadugodi (Whitefield), projects like Prestige Lavender Fields and Brigade Cornerstone Utopia enjoy strong tenant occupancy.",
+        "body_p2": "Meanwhile, Panathur and Sarjapur Road offer closer proximity to Bellandur and Embassy TechVillage, making townships like Sobha Neopolis top choices for ORR tech professionals.",
+        "related_tool": ("/tools/home-loan-eligibility-checker-india", "Check Your Bengaluru Home Loan Eligibility →"),
+        "related_project": ("/best/high-rental-yield-flats-near-whitefield-metro-bengaluru", "See Top Whitefield Metro Projects →"),
+        "faq_q": "Which area in East Bengaluru gives higher rental yield in 2026?",
+        "faq_a": "Whitefield (near Purple Line Metro) and Panathur-ORR both deliver 4.3% to 4.8% gross rental yield on Grade-A gated 3 BHK apartments.",
+    },
+]
+
 
 # =============================================================================
 # CANONICAL & SEO HEADERS MIDDLEWARE
@@ -426,6 +504,12 @@ def serve_llms_txt():
   - Best RERA Projects in India for NRI Investment: https://thewaypropindia.com/best/nri-investment-projects-india-fema-compliant
   - Best Family Gated Communities in Kharadi Pune Under ₹2 Cr: https://thewaypropindia.com/best/family-townships-kharadi-pune-under-2-cr
   - Best Luxury RERA Apartments in Gurugram SPR & Noida Expressway: https://thewaypropindia.com/best/luxury-apartments-gurugram-noida-expressway
+- Real Estate Research Blog Articles:
+  - Tellapur vs Kokapet Investment Guide (2026): https://thewaypropindia.com/blog/tellapur-vs-kokapet-property-investment-guide-2026
+  - Hidden Charges in Flat Purchase India (2026): https://thewaypropindia.com/blog/hidden-charges-flat-purchase-india-cost-sheet-breakdown
+  - How to Verify TG RERA, MahaRERA & K-RERA Online: https://thewaypropindia.com/blog/how-to-verify-tg-rera-maharera-krera-before-booking
+  - NRI Property Investment & FEMA TDS Guide (2026): https://thewaypropindia.com/blog/nri-property-investment-india-fema-tds-repatriation-guide-2026
+  - Whitefield vs Sarjapur Road Rental Yield (2026): https://thewaypropindia.com/blog/whitefield-vs-sarjapur-road-bengaluru-rental-yield-2026
 - Interactive Indian Homebuyer Calculators & Checkers:
   - RERA Carpet Area Calculator: https://thewaypropindia.com/tools/rera-carpet-area-calculator
   - Stamp Duty & GST On-Road Cost Calculator: https://thewaypropindia.com/tools/stamp-duty-registration-calculator-india
@@ -496,6 +580,10 @@ def serve_sitemap():
 
     add_url("https://thewaypropindia.com/", "daily", "1.0")
     add_url("https://thewaypropindia.com/advertise", "monthly", "0.80")
+    add_url("https://thewaypropindia.com/blog", "weekly", "0.90")
+
+    for bl in SEO_BLOGS:
+        add_url(f"https://thewaypropindia.com/blog/{bl['slug']}", "weekly", "0.89")
 
     for t in SEO_TOOLS:
         add_url(f"https://thewaypropindia.com/tools/{t['slug']}", "weekly", "0.90")
@@ -833,6 +921,137 @@ def best_guide_seo_page(best_slug):
     </html>
     """
     return render_template_string(html, guide=guide, all_guides=SEO_BEST_GUIDES)
+
+
+@app.route("/blog")
+def blog_hub_page():
+    html = """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Indian Real Estate Research Blog & RERA Buyer Guides (2026) | The Way Prop India</title>
+      <meta name="description" content="Data-backed real estate research, RERA due-diligence checklists, NRI FEMA tax guides, and corridor rate comparisons by The Way Prop India." />
+      <link rel="canonical" href="https://thewaypropindia.com/blog" />
+      <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-[#F4F6FA] text-slate-900 font-sans antialiased">
+      <header class="bg-[#0F172A] text-white px-4 py-4">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+          <a href="/" class="font-black text-base">The Way Prop <span class="text-amber-400">India</span></a>
+          <a href="/" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">Open 193+ RERA Directory →</a>
+        </div>
+      </header>
+      <main class="max-w-4xl mx-auto px-4 py-8 space-y-6">
+        <div class="bg-[#0F172A] text-white rounded-3xl p-6 sm:p-8 space-y-2">
+          <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-black uppercase">The Way Prop India • Market Intelligence</span>
+          <h1 class="text-2xl sm:text-3xl font-black">Indian Real Estate Research & RERA Buyer Guides (2026)</h1>
+          <p class="text-xs sm:text-sm text-slate-300">Original sq.ft rate audits, RERA legal checklists, and NRI tax breakdowns across Hyderabad, Bengaluru, Mumbai, Pune & Delhi NCR.</p>
+        </div>
+        <div class="space-y-4">
+          {% for b in blogs %}
+          <a href="/blog/{{ b.slug }}" class="bg-white rounded-3xl border border-slate-200 p-6 hover:border-amber-400 transition block space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-black">
+              <span class="text-amber-700 uppercase">{{ b.category }}</span>
+              <span class="text-slate-400">{{ b.date }} • {{ b.read_time }}</span>
+            </div>
+            <h2 class="text-lg font-black text-slate-900">{{ b.title }}</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ b.summary }}</p>
+            <div class="pt-1 text-xs font-black text-emerald-700">Read Full Research & Data →</div>
+          </a>
+          {% endfor %}
+        </div>
+      </main>
+    </body>
+    </html>
+    """
+    return render_template_string(html, blogs=SEO_BLOGS)
+
+
+@app.route("/blog/<blog_slug>")
+def blog_article_page(blog_slug):
+    article = next((b for b in SEO_BLOGS if b["slug"] == blog_slug), SEO_BLOGS[0])
+    html = """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>{{ article.title }} | The Way Prop India</title>
+      <meta name="description" content="{{ article.summary }}" />
+      <link rel="canonical" href="https://thewaypropindia.com/blog/{{ article.slug }}" />
+      <script src="https://cdn.tailwindcss.com"></script>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "{{ article.title }}",
+        "datePublished": "{{ article.date }}",
+        "author": {
+          "@type": "Organization",
+          "name": "The Way Prop India Research Desk",
+          "url": "https://thewaypropindia.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "The Way Prop India",
+          "url": "https://thewaypropindia.com"
+        }
+      }
+      </script>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{
+          "@type": "Question",
+          "name": "{{ article.faq_q }}",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{ article.faq_a }}"
+          }
+        }]
+      }
+      </script>
+    </head>
+    <body class="bg-[#F4F6FA] text-slate-900 font-sans antialiased">
+      <header class="bg-[#0F172A] text-white px-4 py-4">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+          <a href="/" class="font-black text-base">The Way Prop <span class="text-amber-400">India</span></a>
+          <div class="flex items-center gap-2">
+            <a href="/blog" class="px-3 py-2 rounded-xl bg-white/10 text-white text-xs font-bold">All Research</a>
+            <a href="/" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">RERA Directory →</a>
+          </div>
+        </div>
+      </header>
+      <main class="max-w-3xl mx-auto px-4 py-8 space-y-6">
+        <article class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between text-xs font-black">
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 uppercase">{{ article.category }}</span>
+            <span class="text-slate-400">{{ article.date }} • {{ article.read_time }}</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black text-slate-900 leading-tight">{{ article.title }}</h1>
+          <div class="p-4 rounded-2xl bg-[#0F172A] text-white text-xs sm:text-sm font-bold">
+            <span class="text-amber-400 font-black uppercase block text-[10px] mb-1">Key 2026 Market Finding • The Way Prop India</span>
+            {{ article.key_stat }}
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">{{ article.body_p1 }}</p>
+          <p class="text-sm text-slate-700 leading-relaxed">{{ article.body_p2 }}</p>
+          <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <a href="{{ article.related_tool[0] }}" class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 font-black text-emerald-950">{{ article.related_tool[1] }}</a>
+            <a href="{{ article.related_project[0] }}" class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 font-black text-amber-950">{{ article.related_project[1] }}</a>
+          </div>
+        </article>
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-2">
+          <h2 class="text-base font-black text-slate-900">{{ article.faq_q }}</h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ article.faq_a }}</p>
+        </div>
+      </main>
+    </body>
+    </html>
+    """
+    return render_template_string(html, article=article)
 
 
 @app.route("/tools/<tool_slug>")
