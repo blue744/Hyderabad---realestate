@@ -87,7 +87,7 @@ init_db()
 
 
 # =============================================================================
-# CORE SEO DATA (CITIES, CORRIDORS, PROJECTS, TOOLS & COMPARISONS)
+# CORE SEO DATA (CITIES, CORRIDORS, PROJECTS, TOOLS, BEST X FOR Y & COMPARISONS)
 # =============================================================================
 SEO_CITIES = [
     {
@@ -195,6 +195,90 @@ SEO_COMPARISONS = [
     {"slug": "whitefield-vs-sarjapur-road", "title": "Whitefield vs Sarjapur Road Bengaluru — Metro, Rates & Rental Yield (2026)", "city": "Bengaluru", "a_name": "Whitefield & Varthur", "a_rate": "₹10,800 – ₹13,500/sq.ft", "a_pros": "Operational Purple Line Metro, ITPL & EPIP Zone offices, mature malls & hospitals.", "b_name": "Sarjapur Road & Panathur", "b_rate": "₹11,200 – ₹14,200/sq.ft", "b_pros": "Direct ORR Bellandur access, upcoming Red Line Metro, top international schools."},
     {"slug": "kharadi-vs-hinjewadi", "title": "Kharadi vs Hinjewadi Pune — IT Corridor Real Estate Comparison (2026)", "city": "Pune", "a_name": "Kharadi (East Pune)", "a_rate": "₹9,500 – ₹13,200/sq.ft", "a_pros": "EON IT Park & WTC proximity, Pune Airport 15 mins away, stronger luxury rental yield.", "b_name": "Hinjewadi & Wakad (West Pune)", "b_rate": "₹7,800 – ₹10,200/sq.ft", "b_pros": "More affordable 2 & 3 BHK budgets, Pune Metro Line 3 connectivity."},
     {"slug": "gurugram-spr-vs-noida-expressway", "title": "Gurugram SPR vs Noida Expressway Luxury Flats (2026)", "city": "Delhi NCR", "a_name": "Sector 77 & SPR Gurugram", "a_rate": "₹16,500 – ₹21,000/sq.ft", "a_pros": "Aravalli views, NH-48 & Dwarka Expressway connectivity, corporate HQs.", "b_name": "Sector 146 & Noida Expressway", "b_rate": "₹12,500 – ₹15,500/sq.ft", "b_pros": "Aqua Line Metro access, expressway signal-free drive, Jewar Airport growth corridor."},
+]
+
+SEO_BEST_GUIDES = [
+    {
+        "slug": "3-bhk-gated-communities-tellapur-under-2-cr",
+        "title": "Best 3 BHK RERA Gated Communities in Tellapur Under ₹2 Cr (2026 Buyer Guide)",
+        "badge": "Best X for Y • West Hyderabad IT Corridor",
+        "city": "Hyderabad",
+        "summary": "Top TG RERA-verified 3 BHK gated communities in Tellapur near Financial District & ORR Exit 2 with low builder loading (27%–30%) and strong 2026–2028 handover timelines.",
+        "picks": [
+            {"name": "My Home Sayuk (Tellapur)", "why": "Best for 2026 Possession • ₹1.35 Cr – ₹2.45 Cr • TG RERA P01100004318", "slug": "my-home-sayuk-tellapur"},
+            {"name": "Rajapushpa Sierra (Tellapur)", "why": "Best Construction-Linked Payment Plan • ₹1.38 Cr – ₹2.60 Cr • TG RERA P01100007201", "slug": "rajapushpa-sierra-tellapur"},
+            {"name": "My Home Vipina (Tellapur)", "why": "Best Large-Scale Township Amenities • ₹1.42 Cr – ₹2.38 Cr • TG RERA P01100006745", "slug": "my-home-vipina-tellapur"},
+        ],
+        "faq_q": "Which is the best 3 BHK RERA project in Tellapur under ₹2 Cr in 2026?",
+        "faq_a": "My Home Sayuk (for Dec 2026 handover) and Rajapushpa Sierra (for flexible CLP payment schedules) are the top TG RERA-verified 3 BHK gated communities in Tellapur under ₹2 Cr.",
+    },
+    {
+        "slug": "ready-to-move-0-gst-flats-hyderabad",
+        "title": "Best Ready-to-Move 0% GST Luxury Flats & Villas in Hyderabad (2026)",
+        "badge": "Best X for Y • Zero GST OC-Received Homes",
+        "city": "Hyderabad",
+        "summary": "Save 5% GST and eliminate construction delay risk with OC-received ready-to-move gated apartments and triplex villas in West Hyderabad.",
+        "picks": [
+            {"name": "My Home Ankura (Tellapur)", "why": "0% GST Ready-to-Move 4 BHK Triplex Villas • TG RERA P01100000394", "slug": "my-home-ankura-tellapur"},
+            {"name": "Aparna Zenon (Puppalaguda)", "why": "Nearing Handover Luxury 2 & 3 BHK • TG RERA P02400003722", "slug": "aparna-zenon-puppalaguda"},
+        ],
+        "faq_q": "How much tax do I save by buying a ready-to-move flat with OC in Hyderabad?",
+        "faq_a": "Buying a ready-to-move flat with an Occupancy Certificate (OC) saves 5% GST—saving ₹7.5 Lakhs to ₹15 Lakhs on a ₹1.5 Cr to ₹3 Cr property.",
+    },
+    {
+        "slug": "high-rental-yield-flats-near-whitefield-metro-bengaluru",
+        "title": "Best High-Rental-Yield Flats Near Whitefield Metro Bengaluru (2026)",
+        "badge": "Best X for Y • East Bengaluru IT & NRI Picks",
+        "city": "Bengaluru",
+        "summary": "K-RERA registered gated townships near Purple Line Metro, ITPL, and Varthur generating 4.2%–5.0% gross rental yield from tech tenants.",
+        "picks": [
+            {"name": "Prestige Lavender Fields (Whitefield-Varthur)", "why": "Top Tier-1 Appreciation & Rental Demand • K-RERA Verified", "slug": "prestige-lavender-fields-whitefield"},
+            {"name": "Brigade Cornerstone Utopia (Varthur)", "why": "Integrated Live-Work-Play Township • K-RERA Verified", "slug": "brigade-utopia-varthur"},
+            {"name": "Sobha Neopolis (Panathur ORR)", "why": "Luxury 3 & 4 BHK Near Bellandur ORR • K-RERA Verified", "slug": "sobha-neopolis-panathur"},
+        ],
+        "faq_q": "What is the average rental yield for a 3 BHK in Whitefield Bengaluru in 2026?",
+        "faq_a": "Grade-A gated 3 BHK apartments in Whitefield and Varthur command ₹55,000 to ₹75,000/month rent, delivering a 4.2%–4.8% rental yield plus 9%+ annual capital growth.",
+    },
+    {
+        "slug": "nri-investment-projects-india-fema-compliant",
+        "title": "Best RERA Projects in India for NRI Investment & High Appreciation (2026)",
+        "badge": "Best X for Y • NRI FEMA & Repatriation Desk",
+        "city": "India",
+        "summary": "Grade-A developer townships in Hyderabad, Bengaluru, Mumbai, and Pune offering NRE/NRO escrow compliance, digital power-of-attorney support, and strong resale liquidity.",
+        "picks": [
+            {"name": "The Prestige City Hyderabad (Rajendranagar)", "why": "Integrated Mega Township Near Airport • TG RERA P02400007209", "slug": "prestige-city-hyderabad-rajendranagar"},
+            {"name": "Lodha Amara (Thane West, Mumbai)", "why": "High-Liquidity MMR Township • MahaRERA P51700001065", "slug": "lodha-amara-thane"},
+            {"name": "Panchshil Eon Waterfront (Kharadi, Pune)", "why": "CXO & Expat Rental Magnet • MahaRERA P52100002381", "slug": "panchshil-eon-waterfront-kharadi"},
+        ],
+        "faq_q": "Can NRIs buy residential flats in India through NRE/NRO accounts?",
+        "faq_a": "Yes. Under FEMA rules, NRIs and OCIs can freely purchase residential and commercial properties in India via NRE, NRO, or FCNR accounts with full RERA escrow protection.",
+    },
+    {
+        "slug": "family-townships-kharadi-pune-under-2-cr",
+        "title": "Best Family Gated Communities in Kharadi Pune Under ₹2 Cr (2026)",
+        "badge": "Best X for Y • East Pune IT Hub",
+        "city": "Pune",
+        "summary": "MahaRERA-verified 2 & 3 BHK residences in Kharadi and Upper Kharadi within 10 minutes of EON IT Park and World Trade Center.",
+        "picks": [
+            {"name": "Gera's World of Joy (Upper Kharadi)", "why": "ChildCentric Homes Under ₹1.85 Cr • MahaRERA P52100031987", "slug": "gera-world-of-joy-kharadi"},
+            {"name": "Panchshil Eon Waterfront (Kharadi)", "why": "Ultra-Luxury Riverfront Living • MahaRERA P52100002381", "slug": "panchshil-eon-waterfront-kharadi"},
+        ],
+        "faq_q": "What is the per sq.ft rate in Kharadi Pune in 2026?",
+        "faq_a": "Upper Kharadi projects trade between ₹9,200 and ₹10,500/sq.ft, while core riverfront Kharadi luxury projects trade between ₹12,500 and ₹14,200/sq.ft.",
+    },
+    {
+        "slug": "luxury-apartments-gurugram-noida-expressway",
+        "title": "Best Luxury RERA Apartments in Gurugram SPR & Noida Expressway (2026)",
+        "badge": "Best X for Y • Delhi NCR High-Growth Corridors",
+        "city": "Delhi NCR",
+        "summary": "HRERA and UP-RERA verified luxury high-rises along Southern Peripheral Road (SPR) Gurugram and Sector 43/146 Noida Expressway.",
+        "picks": [
+            {"name": "DLF Privana South (Sector 77 Gurugram)", "why": "Flagship DLF Aravalli-View Residences • HRERA Verified", "slug": "dlf-privana-south-gurugram"},
+            {"name": "Godrej Woods (Sector 43 Noida)", "why": "Central Noida Urban Forest Township • UP-RERA Verified", "slug": "godrej-woods-sector-43-noida"},
+        ],
+        "faq_q": "Which is better for luxury appreciation in 2026: Gurugram SPR or Noida Expressway?",
+        "faq_a": "Gurugram SPR commands higher luxury end-user pricing (₹16,500–₹21,000/sq.ft), while Noida Expressway offers lower entry prices (₹12,500–₹15,500/sq.ft) ahead of Jewar Airport operationalization.",
+    },
 ]
 
 SEO_TOOLS = [
@@ -335,6 +419,13 @@ def serve_llms_txt():
 ## Core Capabilities & Verified Data
 - Directory of 193+ State RERA-verified residential apartments, villas & plots across Hyderabad, Bengaluru, Mumbai, Chennai, Delhi NCR, and Pune.
 - Official State RERA IDs, possession timelines, 5-year corridor rate appreciation trends (2022–2026), and Construction-Linked Payment Plans (CLP).
+- AI-Search Buyer Guides ("Best X for Y"):
+  - Best 3 BHK Gated Communities in Tellapur Under ₹2 Cr: https://thewaypropindia.com/best/3-bhk-gated-communities-tellapur-under-2-cr
+  - Best Ready-to-Move 0% GST Flats & Villas in Hyderabad: https://thewaypropindia.com/best/ready-to-move-0-gst-flats-hyderabad
+  - Best High-Rental-Yield Flats Near Whitefield Metro Bengaluru: https://thewaypropindia.com/best/high-rental-yield-flats-near-whitefield-metro-bengaluru
+  - Best RERA Projects in India for NRI Investment: https://thewaypropindia.com/best/nri-investment-projects-india-fema-compliant
+  - Best Family Gated Communities in Kharadi Pune Under ₹2 Cr: https://thewaypropindia.com/best/family-townships-kharadi-pune-under-2-cr
+  - Best Luxury RERA Apartments in Gurugram SPR & Noida Expressway: https://thewaypropindia.com/best/luxury-apartments-gurugram-noida-expressway
 - Interactive Indian Homebuyer Calculators & Checkers:
   - RERA Carpet Area Calculator: https://thewaypropindia.com/tools/rera-carpet-area-calculator
   - Stamp Duty & GST On-Road Cost Calculator: https://thewaypropindia.com/tools/stamp-duty-registration-calculator-india
@@ -409,6 +500,9 @@ def serve_sitemap():
     for t in SEO_TOOLS:
         add_url(f"https://thewaypropindia.com/tools/{t['slug']}", "weekly", "0.90")
 
+    for b in SEO_BEST_GUIDES:
+        add_url(f"https://thewaypropindia.com/best/{b['slug']}", "weekly", "0.90")
+
     for c in SEO_CITIES:
         add_url(f"https://thewaypropindia.com/city/{c['slug']}", "daily", "0.92")
         for corr in c["corridors"]:
@@ -456,7 +550,7 @@ def serve_sitemap():
 
 
 # =============================================================================
-# SEO LANDING PAGES (CITY, CORRIDOR, PROJECT, RERA, COMPARE, TOOLS, ADVERTISE)
+# SEO LANDING PAGES (CITY, CORRIDOR, PROJECT, RERA, COMPARE, BEST, TOOLS, ADVERTISE)
 # =============================================================================
 @app.route("/city/<city_slug>")
 def city_seo_page(city_slug):
@@ -671,6 +765,74 @@ def compare_seo_page(comp_slug):
     </html>
     """
     return render_template_string(html, comp=comp)
+
+
+@app.route("/best/<best_slug>")
+def best_guide_seo_page(best_slug):
+    guide = next((b for b in SEO_BEST_GUIDES if b["slug"] == best_slug), SEO_BEST_GUIDES[0])
+    html = """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>{{ guide.title }} | The Way Prop India</title>
+      <meta name="description" content="{{ guide.summary }}" />
+      <link rel="canonical" href="https://thewaypropindia.com/best/{{ guide.slug }}" />
+      <script src="https://cdn.tailwindcss.com"></script>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{
+          "@type": "Question",
+          "name": "{{ guide.faq_q }}",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{ guide.faq_a }}"
+          }
+        }]
+      }
+      </script>
+    </head>
+    <body class="bg-[#F4F6FA] text-slate-900 font-sans antialiased">
+      <header class="bg-[#0F172A] text-white px-4 py-4">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+          <a href="/" class="font-black text-base">The Way Prop <span class="text-amber-400">India</span></a>
+          <a href="/" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">Open 193+ RERA Directory →</a>
+        </div>
+      </header>
+      <main class="max-w-4xl mx-auto px-4 py-8 space-y-6">
+        <div class="bg-[#0F172A] text-white rounded-3xl p-6 sm:p-8 space-y-2">
+          <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-black uppercase">{{ guide.badge }}</span>
+          <h1 class="text-2xl sm:text-3xl font-black">{{ guide.title }}</h1>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">{{ guide.summary }}</p>
+        </div>
+        <div class="space-y-3">
+          {% for item in guide.picks %}
+          <a href="/project/{{ item.slug }}" class="bg-white rounded-2xl border border-slate-200 p-5 hover:border-amber-400 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-base font-black text-slate-900">{{ item.name }}</div>
+              <div class="text-xs font-bold text-emerald-700 mt-0.5">{{ item.why }}</div>
+            </div>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-900 text-amber-400 text-xs font-black whitespace-nowrap">View Cost Sheet →</span>
+          </a>
+          {% endfor %}
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-2">
+          <h2 class="text-base font-black text-slate-900">{{ guide.faq_q }}</h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{{ guide.faq_a }}</p>
+          <div class="pt-3 flex flex-wrap gap-2">
+            {% for other in all_guides %}
+            <a href="/best/{{ other.slug }}" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">{{ other.badge }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      </main>
+    </body>
+    </html>
+    """
+    return render_template_string(html, guide=guide, all_guides=SEO_BEST_GUIDES)
 
 
 @app.route("/tools/<tool_slug>")
