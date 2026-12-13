@@ -1,5 +1,5 @@
 {
-  "updatedAt": "Dec 12, 2026",
+  "updatedAt": "Dec 13, 2026",
   "projects": [
     {
       "id": "my-home-apas",
@@ -6832,21 +6832,21 @@
         "4"
       ],
       "bhkLabel": "3 & 4 BHK",
-      "areaLabel": "1,114 - 2,336 sq.ft (Carpet)",
-      "defaultSqft": 2500,
-      "rateSqft": 19960,
-      "minCr": 4.99,
-      "maxCr": 5.5,
+      "areaLabel": "1,739 - 2,809 sq.ft (Carpet)",
+      "defaultSqft": 1739,
+      "rateSqft": 25450,
+      "minCr": 4.43,
+      "maxCr": 7.73,
       "photo": "https://www.lntsector86gurgaon.com/images/aravista/lnt-aravista-lounge-area.webp",
       "photos": [
         "https://www.lntsector86gurgaon.com/images/aravista/lnt-aravista-lounge-area.webp",
         "https://propertiesingurgaon.com/wp-content/uploads/2026/11/lT-Aravista-Sector-86.jpg",
         "https://www.homeworxindia.com/images-gurgaon/projects/lntaravista/banner.webp"
       ],
-      "note": "Listed on HRERA Gurugram Nov 26, 2026 (Phase 1: 444 apartments across a 20-acre parcel with 9.5 acres open space); indicative 3 BHK pricing starts ₹4.99–₹5.50 Cr onwards (4 BHK price on request).",
+      "note": "Officially launched Dec 11–12, 2026 under Haryana RERA (Phase 1: ~450 residences across 3 G+37 towers on a 20-acre Sector 86 parcel with 9.5 acres open space); RERA completion Dec 2032 (developer-proposed possession Mar 2033). 3 & 4 BHK units priced ₹4.43 Cr–₹7.73 Cr.",
       "clubhouse": {
-        "size": "~3.6 Lakh sq.ft Amenity Space / Dual Clubs",
-        "details": "Features The Central Social Club and The Arena sports club with temperature-controlled indoor pool, patisserie, salon, business centre, library, banquet, restaurant, gym, spa, and guest rooms."
+        "size": "1.25 Lakh sq.ft Clubhouse (3.6 Lakh sq.ft Amenity Zone)",
+        "details": "Resort-style central club and sports arena within a WATG-designed 9.5-acre open landscape, featuring lawn tennis courts, swimming pool, rock climbing wall, amphitheatre, and dance studio."
       },
       "amenities": [
         "Dual Social & Sports Clubs",
@@ -8024,20 +8024,20 @@
         "4"
       ],
       "bhkLabel": "2, 3 & 4 BHK",
-      "areaLabel": "700 - 1,500 sq.ft (Carpet)",
+      "areaLabel": "709 - 1,525 sq.ft (RERA Carpet)",
       "defaultSqft": 1050,
       "rateSqft": 24000,
       "minCr": 1.62,
-      "maxCr": 3.6,
+      "maxCr": 3.65,
       "photo": "https://asraarealty.com/wp-content/uploads/2026/12/prestige-falcon-city-thane-maharera-pr1331012602910-1600-768x432.webp",
       "photos": [
         "https://asraarealty.com/wp-content/uploads/2026/12/prestige-falcon-city-thane-maharera-pr1331012602910-1600-768x432.webp",
         "https://newprojects.99acres.com/projects/projectHighlightStory/c6vnxiu_1796636310_897794825_med.jpg"
       ],
-      "note": "13.57-acre Thane West flagship (1,229 units across 4 towers of 49 floors in Phase 1; ~₹6,000 Cr township GDV), officially launching Dec 10, 2026 with ~50% open space near Majiwada & Eastern Express Highway.",
+      "note": "Officially launched Dec 12, 2026 (Phase 1 GDV ₹2,500+ Cr within the ₹6,000 Cr 14-acre Kolshet-Balkum Rd township): 1,229 homes across 4 towers of 49 floors starting at ₹1.62 Cr, with ~5 acres of landscaped greens and an 80,000 sq.ft Falcon Club.",
       "clubhouse": {
-        "size": "75,000 sq.ft 7-Level Clubhouse",
-        "details": "Seven-level lifestyle clubhouse with swimming pool, gymnasium, mini theatre, rooftop lounge, crèche, indoor games, and sports courts across 50+ amenities."
+        "size": "80,000 sq.ft Falcon Club",
+        "details": "Multi-level clubhouse with 60+ lifestyle amenities including lap & lagoon pools, multi-sport arena (7+ indoor/outdoor courts), gymnasium, mini theatre, spa, library, business centre, and Forum Walk retail."
       },
       "amenities": [
         "75,000 sq.ft Clubhouse",
@@ -8185,9 +8185,172 @@
         "24/7 Smart Security"
       ],
       "sourceUrl": "https://www.99acres.com/brigade-icon-mount-road-chennai-central-npxid-r429179"
+    },
+    {
+      "id": "sri-dhanvi-mangala-manchirevula-narsingi",
+      "city": "Hyderabad",
+      "name": "Sri Dhanvi Mangala",
+      "propertyType": "Apartment",
+      "locality": "Manchirevula, Narsingi",
+      "zone": "West",
+      "builder": "Sri Dhanvi Infra",
+      "rera": "P02400011441",
+      "reraPortalUrl": "https://rerait.telangana.gov.in/",
+      "status": "New Launch",
+      "startDate": "Dec 2026",
+      "endDate": "Dec 2028",
+      "endYear": 2028,
+      "endSort": 202812,
+      "bhks": [
+        "2",
+        "3"
+      ],
+      "bhkLabel": "2 & 3 BHK",
+      "areaLabel": "1,270 - 2,120 sq.ft (SBA)",
+      "defaultSqft": 1270,
+      "rateSqft": 7100,
+      "minCr": 0.9,
+      "maxCr": 1.51,
+      "photo": "https://newprojects.99acres.com/projects/projectHighlightStory/90ojwji_1795591945_888611441_med.jpg",
+      "photos": [
+        "https://newprojects.99acres.com/projects/projectHighlightStory/90ojwji_1795591945_888611441_med.jpg",
+        "https://static.squareyards.com/resources/images/hyderabad/project-image/sri-dhanvi-mangala-project-project-large-image1-9759-opt-b5e9438f-c7b3-4bf7-821d-e6c97a3a82e5.jpg?aio=w-540;h-350;crop;"
+      ],
+      "note": "Boutique GHMC-approved & TG-RERA registered (P02400011441) 30-unit apartment community on 0.25 acres in Manchirevula, Narsingi (Sy. Nos. 115 & 118), offering 2 & 3 BHK homes with RERA completion by Dec 23, 2028.",
+      "clubhouse": {
+        "size": "Boutique Community Amenity Zone",
+        "details": "Compact 30-home single-tower community featuring a landscaped central park, tot lot, treated water supply, power backup, and 24/7 CCTV security."
+      },
+      "amenities": [
+        "Landscaped Central Park",
+        "Children's Tot Lot",
+        "Treated Water Supply",
+        "Power Backup",
+        "Power Substation",
+        "24/7 CCTV Security",
+        "Intercom",
+        "Lift Access"
+      ],
+      "sourceUrl": "https://www.99acres.com/sri-dhanvi-mangala-manchirevulu-hyderabad-npxid-r476248"
+    },
+    {
+      "id": "casagrand-parque-medchal-hyderabad",
+      "city": "Hyderabad",
+      "name": "Casagrand Parque",
+      "propertyType": "Villa",
+      "locality": "Kistapur, Medchal",
+      "zone": "North",
+      "builder": "Casagrand",
+      "rera": "P02200011456",
+      "reraPortalUrl": "https://rerait.telangana.gov.in/",
+      "status": "New Launch",
+      "startDate": "Dec 2026",
+      "endDate": "Aug 2029",
+      "endYear": 2029,
+      "endSort": 202908,
+      "bhks": [
+        "4",
+        "5"
+      ],
+      "bhkLabel": "4 & 5 BHK Villas",
+      "areaLabel": "3,089 - 3,810 sq.ft (SBA)",
+      "defaultSqft": 3089,
+      "rateSqft": 9500,
+      "minCr": 2.95,
+      "maxCr": 3.62,
+      "photo": "https://newprojects.99acres.com/projects/projectHighlightStory/29zmucj_1795591985_888612115_med.jpg",
+      "photos": [
+        "https://newprojects.99acres.com/projects/projectHighlightStory/29zmucj_1795591985_888612115_med.jpg",
+        "https://img.staticmb.com/mbimages/project/Photo_h310_w462/2026/12/10/Project-Photo-8-Casagrand-Parque--Hyderabad-5463227_410_1440_310_462.jpg"
+      ],
+      "note": "HMDA-approved & TG-RERA registered (P02200011456) gated community of 62 luxury villas across 4.82–5 acres at Kistapur, Medchal (10 mins from ORR Exit 6), with 550+ sq.ft private gardens and RERA validity until Aug 24, 2029 (indicative price on request).",
+      "clubhouse": {
+        "size": "9,000 sq.ft Clubhouse",
+        "details": "Features 30+ lifestyle amenities, indoor recreation, landscaped parks, tot lot, rainwater harvesting, sewage treatment plant, and 24/7 gated security."
+      },
+      "amenities": [
+        "9,000 sq.ft Clubhouse",
+        "550+ sq.ft Private Gardens",
+        "Landscaped Park & Tot Lot",
+        "Rainwater Harvesting",
+        "24x7 Water Supply",
+        "Sewage Treatment Plant",
+        "Gated Security"
+      ],
+      "sourceUrl": "https://www.99acres.com/casagrand-parque-medchal-secunderabad-npxid-r476245"
     }
   ],
   "news": [
+    {
+      "id": "news-cbre-hyderabad-megaregion-1lcr-dec2026",
+      "date": "Dec 13, 2026",
+      "city": "Hyderabad",
+      "category": "Infrastructure & Growth",
+      "title": "CBRE Report: ₹1 Lakh Cr+ Infra Push to Drive Hyderabad Megaregion Growth by 2047",
+      "summary": "CBRE South Asia's Bharat@2047 report projects ₹1L Cr+ infrastructure investments—led by the 340-km RRR, Bharat Future City, and regional rail—to expand housing into North, North-West & South corridors alongside 515+ GCCs.",
+      "sourceName": "RealtynMore",
+      "url": "https://realtynmore.com/over-rs-1-lakh-crore-in-infrastructure-investments/"
+    },
+    {
+      "id": "news-hydraa-khajaguda-250cr-park-dec2026",
+      "date": "Dec 12, 2026",
+      "city": "Hyderabad",
+      "category": "Regulatory & Legal",
+      "title": "HYDRAA Secures 1-Acre Park Land Worth ₹250 Cr in Khajaguda",
+      "summary": "HYDRAA reclaimed and began levelling 1 acre of HUDA-approved layout park land worth ₹250 crore in Khajaguda (Chaitanya & Viveka Enclave, Serilingampally), clearing 200+ truckloads of waste.",
+      "sourceName": "The Hindu",
+      "url": "https://www.thehindu.com/news/national/telangana/hydraa-secures-one-acre-park-land-worth-250-crore-in-khajaguda/article71807768.ece"
+    },
+    {
+      "id": "news-central-hyderabad-redevelopment-dec2026",
+      "date": "Dec 12, 2026",
+      "city": "Hyderabad",
+      "category": "Market & Prices",
+      "title": "Central Hyderabad Sees High-Rise Redevelopment Wave in Begumpet, Panjagutta & Somajiguda",
+      "summary": "With vacant core land scarce, developers are redeveloping old apartments and houses across Begumpet, Panjagutta, Somajiguda, Kavadiguda & RTC X Roads into 30+ floor towers.",
+      "sourceName": "Sakshi",
+      "url": "https://www.sakshi.com/telugu-news/business/real-estate-redevelopment-old-buildings-skyscrapers-hyderabad-2985512"
+    },
+    {
+      "id": "news-prestige-falcon-city-thane-launch-dec2026",
+      "date": "Dec 12, 2026",
+      "city": "Mumbai",
+      "category": "New Launch",
+      "title": "Prestige Estates Launches Phase 1 of 'Prestige Falcon City' Thane; Targets ₹2,500 Cr Revenue",
+      "summary": "Prestige Group launched Phase 1 of its 14-acre Kolshet-Balkum Rd township in Central Thane, offering 1,229 apartments (2, 3 & 4 BHK, 709–1,525 sq.ft carpet) starting at ₹1.62 Cr.",
+      "sourceName": "Business Standard",
+      "url": "https://www.business-standard.com/companies/news/prestige-estates-launches-project-in-mmr-targets-2-500-cr-revenue-126121200323_1.html"
+    },
+    {
+      "id": "news-lnt-aravista-gurugram-launch-dec2026",
+      "date": "Dec 12, 2026",
+      "city": "Delhi-NCR",
+      "category": "New Launch",
+      "title": "L&T Realty Enters Gurugram With 20-Acre Luxury Project 'Aravista' in Sector 86",
+      "summary": "L&T Realty entered Gurugram's housing market with Aravista in Sector 86, offering H-RERA registered 3, 4 & 5 BHK luxury residences (Phase 1 possession proposed by March 2033).",
+      "sourceName": "The Realty Today",
+      "url": "https://therealtytoday.com/news/residential/lt-realty-enters-gurugram-housing-market-with-20-acre-luxury-project-aravista"
+    },
+    {
+      "id": "news-nlmc-chennai-prayagraj-auction-dec2026",
+      "date": "Dec 12, 2026",
+      "city": "Chennai",
+      "category": "Auctions & Monetisation",
+      "title": "NLMC Auctions 12 Flats in Chennai & Prayagraj at 31% Premium (100% Clearance)",
+      "summary": "NLMC sold all 12 residential flats across Chennai (Kilpauk flat fetched ₹2.06 Cr, +22% above ₹1.69 Cr reserve) and Prayagraj for ₹9.82 Cr total vs ₹7.47 Cr reserve.",
+      "sourceName": "ANI",
+      "url": "https://www.aninews.in/news/business/nlmc-auctions-12-flats-in-chennai-prayagraj-for-rs-982-crore-fetches-31-premium20261212114100/"
+    },
+    {
+      "id": "news-delhi-hc-sarfaesi-sale-cert-dec2026",
+      "date": "Dec 12, 2026",
+      "city": "National",
+      "category": "Regulatory & Legal",
+      "title": "Delhi HC: Banks Cannot Cancel SARFAESI Auction After Issuing Sale Certificate & Possession",
+      "summary": "In Tasleem v. Bank of Baroda, the Delhi High Court ruled that once a bank issues the Sale Certificate and delivers possession, it cannot reopen the auction; Rule 9(2) borrower consent applies only below reserve price.",
+      "sourceName": "The Bar Bulletin",
+      "url": "https://thebarbulletin.com/delhi-hc-bank-cannot-cancel-sarfaesi-auction-sale-certificate/"
+    },
     {
       "id": "news-pune-71pct-cheaper-mumbai-anarock-dec2026",
       "date": "Dec 12, 2026",
