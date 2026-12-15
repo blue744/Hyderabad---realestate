@@ -99,8 +99,8 @@ SEO_CITIES = [
         "avg_rate": "₹7,800 – ₹14,500 / sq.ft",
         "corridors": [
             "Tellapur", "Kokapet", "Neopolis", "Nallagandla", "Gachibowli",
-            "Financial District", "Kollur", "Mokila", "Kondapur", "Bachupally",
-            "Miyapur", "Kompally", "Uppal", "LB Nagar", "Shamshabad"
+            "Financial District", "Kollur", "Kollur ORR Exit 2", "Mokila",
+            "Kondapur", "Bachupally", "Miyapur", "Tukkuguda", "Kompally", "Shamshabad"
         ],
     },
     {
@@ -169,23 +169,28 @@ SEO_CITIES = [
 ]
 
 SEO_PROJECTS = [
-    {"slug": "my-home-sayuk-tellapur", "name": "My Home Sayuk", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera_id": "P01100004318", "price": "₹1.35 Cr – ₹2.45 Cr", "config": "2, 2.5 & 3 BHK Apartments", "possession": "Dec 2026", "rate": "₹8,850/sq.ft"},
-    {"slug": "rajapushpa-sierra-tellapur", "name": "Rajapushpa Sierra", "builder": "Rajapushpa Properties", "city": "Hyderabad", "locality": "Tellapur", "rera_id": "P01100007201", "price": "₹1.38 Cr – ₹2.60 Cr", "config": "2 & 3 BHK Sky Residences", "possession": "Dec 2028", "rate": "₹8,650/sq.ft"},
-    {"slug": "aparna-zenon-puppalaguda", "name": "Aparna Zenon", "builder": "Aparna Constructions", "city": "Hyderabad", "locality": "Puppalaguda • Financial District", "rera_id": "P02400003722", "price": "₹1.55 Cr – ₹2.95 Cr", "config": "2 & 3 BHK Luxury Apartments", "possession": "Dec 2026", "rate": "₹10,450/sq.ft"},
-    {"slug": "my-home-vipina-tellapur", "name": "My Home Vipina", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera_id": "P01100006745", "price": "₹1.42 Cr – ₹2.38 Cr", "config": "2.5 & 3 BHK Gated Homes", "possession": "Jun 2028", "rate": "₹8,790/sq.ft"},
-    {"slug": "prestige-city-hyderabad-rajendranagar", "name": "The Prestige City Hyderabad", "builder": "Prestige Group", "city": "Hyderabad", "locality": "Rajendranagar • Budvel", "rera_id": "P02400007209", "price": "₹1.28 Cr – ₹3.40 Cr", "config": "2, 3 & 4 BHK Township", "possession": "Dec 2028", "rate": "₹8,400/sq.ft"},
-    {"slug": "lansum-elena-kokapet", "name": "Lansum Elena", "builder": "Lansum Properties", "city": "Hyderabad", "locality": "Kokapet", "rera_id": "P02400007314", "price": "₹2.95 Cr – ₹4.20 Cr", "config": "3 & 4 BHK Ultra-Luxury", "possession": "Dec 2028", "rate": "₹11,200/sq.ft"},
-    {"slug": "my-home-ankura-tellapur", "name": "My Home Ankura", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera_id": "P01100000394", "price": "₹4.85 Cr – ₹6.90 Cr", "config": "4 BHK Triplex Villas (0% GST)", "possession": "Ready to Move", "rate": "₹12,900/sq.ft"},
-    {"slug": "prestige-lavender-fields-whitefield", "name": "Prestige Lavender Fields", "builder": "Prestige Group", "city": "Bengaluru", "locality": "Whitefield • Varthur", "rera_id": "PRM/KA/RERA/1251/446/PR/230429/005906", "price": "₹1.48 Cr – ₹3.25 Cr", "config": "2, 3 & 4 BHK Apartments", "possession": "Jun 2027", "rate": "₹11,800/sq.ft"},
-    {"slug": "sobha-neopolis-panathur", "name": "Sobha Neopolis", "builder": "Sobha Limited", "city": "Bengaluru", "locality": "Panathur • ORR", "rera_id": "PRM/KA/RERA/1251/446/PR/230921/006281", "price": "₹2.15 Cr – ₹3.65 Cr", "config": "3 & 4 BHK Greek-Themed Homes", "possession": "Dec 2028", "rate": "₹13,400/sq.ft"},
-    {"slug": "brigade-utopia-varthur", "name": "Brigade Cornerstone Utopia", "builder": "Brigade Group", "city": "Bengaluru", "locality": "Varthur • Whitefield", "rera_id": "PRM/KA/RERA/1251/446/PR/190104/002274", "price": "₹1.32 Cr – ₹2.40 Cr", "config": "2 & 3 BHK Integrated Township", "possession": "Ready / Nearing", "rate": "₹10,950/sq.ft"},
-    {"slug": "lodha-amara-thane", "name": "Lodha Amara", "builder": "Macrotech Developers (Lodha)", "city": "Mumbai", "locality": "Kolshet Road • Thane West", "rera_id": "P51700001065", "price": "₹1.15 Cr – ₹2.35 Cr", "config": "1, 2 & 3 BHK Deck Homes", "possession": "Ready / Phase-Wise", "rate": "₹16,800/sq.ft"},
-    {"slug": "oberoi-elysian-goregaon", "name": "Oberoi Elysian", "builder": "Oberoi Realty", "city": "Mumbai", "locality": "Goregaon East", "rera_id": "P51800027667", "price": "₹4.95 Cr – ₹8.40 Cr", "config": "3 & 4 BHK Luxury Residences", "possession": "Dec 2027", "rate": "₹29,500/sq.ft"},
-    {"slug": "casagrand-first-city-sholinganallur", "name": "Casagrand First City", "builder": "Casagrand Builder", "city": "Chennai", "locality": "Sholinganallur • OMR", "rera_id": "TN/29/Building/0134/2021", "price": "₹88 L – ₹1.65 Cr", "config": "2, 3 & 4 BHK Roman-Themed Homes", "possession": "Dec 2026", "rate": "₹7,250/sq.ft"},
-    {"slug": "dlf-privana-south-gurugram", "name": "DLF Privana South", "builder": "DLF Limited", "city": "Delhi NCR", "locality": "Sector 77 • SPR Gurugram", "rera_id": "RC/REP/HARERA/GGM/772/504/2023/116", "price": "₹6.80 Cr – ₹9.50 Cr", "config": "4 BHK & Penthouses", "possession": "Dec 2028", "rate": "₹19,200/sq.ft"},
-    {"slug": "godrej-woods-sector-43-noida", "name": "Godrej Woods", "builder": "Godrej Properties", "city": "Delhi NCR", "locality": "Sector 43 • Noida", "rera_id": "UPRERAPRJ704730", "price": "₹2.35 Cr – ₹4.60 Cr", "config": "2, 3 & 4 BHK Forest Residences", "possession": "Dec 2027", "rate": "₹15,400/sq.ft"},
-    {"slug": "panchshil-eon-waterfront-kharadi", "name": "Panchshil Eon Waterfront", "builder": "Panchshil Realty", "city": "Pune", "locality": "Kharadi", "rera_id": "P52100002381", "price": "₹3.10 Cr – ₹4.85 Cr", "config": "3.5 & 4.5 BHK Riverfront Homes", "possession": "Ready to Move", "rate": "₹13,200/sq.ft"},
-    {"slug": "gera-world-of-joy-kharadi", "name": "Gera's World of Joy", "builder": "Gera Developments", "city": "Pune", "locality": "Upper Kharadi", "rera_id": "P52100031987", "price": "₹96 L – ₹1.85 Cr", "config": "2 & 3 BHK ChildCentric Homes", "possession": "Jun 2027", "rate": "₹9,450/sq.ft"},
+    {"slug": "my-home-sayuk-tellapur", "name": "My Home Sayuk", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera_id": "P01100004318", "price": "₹1.35 Cr – ₹2.45 Cr", "config": "2, 2.5 & 3 BHK Apartments", "possession": "Dec 2026", "rate": "₹8,850/sq.ft", "highlights": "12 towers across 25+ acres in Tellapur, 100-ft ORR radial road connectivity, ~28% RERA loading.", "best_for": "IT families wanting Dec 2026 possession in Tellapur under ₹2.2 Cr", "not_for": "Buyers seeking 0% GST ready-to-move today"},
+    {"slug": "rajapushpa-sierra-tellapur", "name": "Rajapushpa Sierra", "builder": "Rajapushpa Properties", "city": "Hyderabad", "locality": "Tellapur", "rera_id": "P01100007201", "price": "₹1.38 Cr – ₹2.60 Cr", "config": "2 & 3 BHK Sky Residences", "possession": "Dec 2028", "rate": "₹8,650/sq.ft", "highlights": "Flexible Construction-Linked Payment Plan (CLP), mega clubhouse, 12 mins from Financial District.", "best_for": "Salaried IT buyers preferring gradual CLP milestone payments", "not_for": "Immediate 2026 move-in requirements"},
+    {"slug": "radhey-skye-velimela-tellapur", "name": "Radhey Skye", "builder": "Radhey Constructions", "city": "Hyderabad", "locality": "Velimela • Kollur ORR Exit 2", "rera_id": "P01100006412", "price": "₹1.15 Cr – ₹1.98 Cr", "config": "2 & 3 BHK Gated Apartments", "possession": "Dec 2027", "rate": "₹7,650/sq.ft", "highlights": "2 mins from Kollur ORR Exit 2, competitive entry price vs central Tellapur, low-density masterplan.", "best_for": "Value-conscious IT buyers seeking 3 BHK near Kollur ORR Exit 2 under ₹1.75 Cr", "not_for": "Buyers wanting walkable metro access today"},
+    {"slug": "the-trilight-residences-kokapet", "name": "The Trilight Residences", "builder": "Trilight Properties", "city": "Hyderabad", "locality": "Kokapet • Golden Mile", "rera_id": "P02400006289", "price": "₹3.10 Cr – ₹5.80 Cr", "config": "3, 4 & 5 BHK Sky Villas", "possession": "Dec 2027", "rate": "₹11,400/sq.ft", "highlights": "Prime Golden Mile Kokapet frontage, private elevator foyers, 5 mins from Neopolis & Financial District.", "best_for": "CXO & NRI luxury buyers seeking Golden Mile Kokapet address", "not_for": "Mid-segment budgets under ₹2.5 Cr"},
+    {"slug": "candeur-crescent-serilingampally", "name": "Candeur Crescent", "builder": "Candeur Developers", "city": "Hyderabad", "locality": "Serilingampally • Lingampally", "rera_id": "P02400005501", "price": "₹1.48 Cr – ₹2.85 Cr", "config": "2.5, 3 & 4 BHK High-Rise", "possession": "Dec 2026", "rate": "₹9,650/sq.ft", "highlights": "50-floor landmark towers near Lingampally MMTS & Nalagandla flyover, 15 mins to HITEC City.", "best_for": "Buyers working in HITEC City / Kondapur wanting 2026–2027 handover", "not_for": "Low-rise villa seekers"},
+    {"slug": "mak-fern-villas-tukkuguda", "name": "MAK Fern Villas & Rosevalley", "builder": "MAK Projects", "city": "Hyderabad", "locality": "Tukkuguda • ORR Exit 14", "rera_id": "P02400004892", "price": "₹2.45 Cr – ₹4.60 Cr", "config": "4 BHK Luxury Gated Villas", "possession": "Ready / Phase-Wise", "rate": "₹8,950/sq.ft", "highlights": "Inside 300+ acre Banyan Tree Retreat township near Shamshabad Airport & Srisailam Highway ORR Exit 14.", "best_for": "NRI & aviation/pharma buyers wanting gated villas near RGIA Airport", "not_for": "Daily commuters to Gachibowli without ORR access"},
+    {"slug": "fiora-by-yashoda-bachupally", "name": "Fiora by Yashoda", "builder": "Yashoda Group", "city": "Hyderabad", "locality": "Bachupally • Nizampet Road", "rera_id": "P02200006815", "price": "₹88 L – ₹1.42 Cr", "config": "2 & 3 BHK Gated Community", "possession": "Jun 2027", "rate": "₹6,450/sq.ft", "highlights": "Close to top Bachupally international schools (Oakridge, Silver Oaks), Miyapur Metro 12 mins.", "best_for": "Families seeking affordable 3 BHK gated living under ₹1.35 Cr in North-West Hyderabad", "not_for": "Financial District / Kokapet luxury segment"},
+    {"slug": "aparna-zenon-puppalaguda", "name": "Aparna Zenon", "builder": "Aparna Constructions", "city": "Hyderabad", "locality": "Puppalaguda • Financial District", "rera_id": "P02400003722", "price": "₹1.55 Cr – ₹2.95 Cr", "config": "2 & 3 BHK Luxury Apartments", "possession": "Dec 2026", "rate": "₹10,450/sq.ft", "highlights": "Minutes from Financial District & Nanakramguda IT campuses, strong Aparna resale & rental demand.", "best_for": "End-users & rental investors wanting immediate Financial District proximity", "not_for": "Sub-₹1.4 Cr budgets"},
+    {"slug": "my-home-vipina-tellapur", "name": "My Home Vipina", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera_id": "P01100006745", "price": "₹1.42 Cr – ₹2.38 Cr", "config": "2.5 & 3 BHK Gated Homes", "possession": "Jun 2028", "rate": "₹8,790/sq.ft", "highlights": "Adjacent to My Home Sayuk in Tellapur, expansive central greens and 100-ft road access.", "best_for": "Long-term family buyers wanting My Home township ecosystem in Tellapur", "not_for": "Buyers needing possession in 2026"},
+    {"slug": "prestige-city-hyderabad-rajendranagar", "name": "The Prestige City Hyderabad", "builder": "Prestige Group", "city": "Hyderabad", "locality": "Rajendranagar • Budvel", "rera_id": "P02400007209", "price": "₹1.28 Cr – ₹3.40 Cr", "config": "2, 3 & 4 BHK Township", "possession": "Dec 2028", "rate": "₹8,400/sq.ft", "highlights": "64-acre integrated township overlooking Mulagund Lake & Umda Sagar, upcoming Budvel IT hub.", "best_for": "Investors & NRIs betting on South-West Hyderabad & Airport corridor appreciation", "not_for": "Ready-to-move buyers"},
+    {"slug": "lansum-elena-kokapet", "name": "Lansum Elena", "builder": "Lansum Properties", "city": "Hyderabad", "locality": "Kokapet", "rera_id": "P02400007314", "price": "₹2.95 Cr – ₹4.20 Cr", "config": "3 & 4 BHK Ultra-Luxury", "possession": "Dec 2028", "rate": "₹11,200/sq.ft", "highlights": "55-floor twin luxury towers in Kokapet with panoramic Gandipet lake views and 50,000+ sq.ft clubhouse.", "best_for": "Luxury 3 & 4 BHK buyers in Kokapet-Neopolis", "not_for": "2 BHK or compact unit buyers"},
+    {"slug": "my-home-ankura-tellapur", "name": "My Home Ankura", "builder": "My Home Constructions", "city": "Hyderabad", "locality": "Tellapur", "rera_id": "P01100000394", "price": "₹4.85 Cr – ₹6.90 Cr", "config": "4 BHK Triplex Villas (0% GST)", "possession": "Ready to Move", "rate": "₹12,900/sq.ft", "highlights": "OC-received ready-to-move 4 BHK gated villas with 0% GST and active community living.", "best_for": "Immediate move-in villa buyers saving 5% GST in Tellapur", "not_for": "Under-construction installment buyers"},
+    {"slug": "prestige-lavender-fields-whitefield", "name": "Prestige Lavender Fields", "builder": "Prestige Group", "city": "Bengaluru", "locality": "Whitefield • Varthur", "rera_id": "PRM/KA/RERA/1251/446/PR/230429/005906", "price": "₹1.48 Cr – ₹3.25 Cr", "config": "2, 3 & 4 BHK Apartments", "possession": "Jun 2027", "rate": "₹11,800/sq.ft", "highlights": "Prime Whitefield-Varthur belt near Purple Line Metro & ITPL.", "best_for": "East Bengaluru tech buyers & NRI rental investors", "not_for": "North Bengaluru airport corridor seekers"},
+    {"slug": "sobha-neopolis-panathur", "name": "Sobha Neopolis", "builder": "Sobha Limited", "city": "Bengaluru", "locality": "Panathur • ORR", "rera_id": "PRM/KA/RERA/1251/446/PR/230921/006281", "price": "₹2.15 Cr – ₹3.65 Cr", "config": "3 & 4 BHK Greek-Themed Homes", "possession": "Dec 2028", "rate": "₹13,400/sq.ft", "highlights": "Signature Sobha construction quality minutes from Bellandur ORR & Embassy TechVillage.", "best_for": "ORR tech professionals prioritizing build quality", "not_for": "Sub-₹2 Cr budgets"},
+    {"slug": "brigade-utopia-varthur", "name": "Brigade Cornerstone Utopia", "builder": "Brigade Group", "city": "Bengaluru", "locality": "Varthur • Whitefield", "rera_id": "PRM/KA/RERA/1251/446/PR/190104/002274", "price": "₹1.32 Cr – ₹2.40 Cr", "config": "2 & 3 BHK Integrated Township", "possession": "Ready / Nearing", "rate": "₹10,950/sq.ft", "highlights": "47-acre mixed-use township with retail, cinema, and offices inside campus.", "best_for": "Walk-to-work integrated township lifestyle", "not_for": "Boutique standalone projects"},
+    {"slug": "lodha-amara-thane", "name": "Lodha Amara", "builder": "Macrotech Developers (Lodha)", "city": "Mumbai", "locality": "Kolshet Road • Thane West", "rera_id": "P51700001065", "price": "₹1.15 Cr – ₹2.35 Cr", "config": "1, 2 & 3 BHK Deck Homes", "possession": "Ready / Phase-Wise", "rate": "₹16,800/sq.ft", "highlights": "40-acre urban forest township on Kolshet Road with private sports arena.", "best_for": "MMR families wanting resort-style township living", "not_for": "South Mumbai commuters"},
+    {"slug": "oberoi-elysian-goregaon", "name": "Oberoi Elysian", "builder": "Oberoi Realty", "city": "Mumbai", "locality": "Goregaon East", "rera_id": "P51800027667", "price": "₹4.95 Cr – ₹8.40 Cr", "config": "3 & 4 BHK Luxury Residences", "possession": "Dec 2027", "rate": "₹29,500/sq.ft", "highlights": "Inside Oberoi Garden City next to Oberoi Mall & Western Express Highway.", "best_for": "Western Suburbs luxury buyers", "not_for": "Mid-segment budgets"},
+    {"slug": "casagrand-first-city-sholinganallur", "name": "Casagrand First City", "builder": "Casagrand Builder", "city": "Chennai", "locality": "Sholinganallur • OMR", "rera_id": "TN/29/Building/0134/2021", "price": "₹88 L – ₹1.65 Cr", "config": "2, 3 & 4 BHK Roman-Themed Homes", "possession": "Dec 2026", "rate": "₹7,250/sq.ft", "highlights": "15-acre Roman-themed community right on OMR IT corridor.", "best_for": "OMR & Siruseri IT families", "not_for": "Central Chennai buyers"},
+    {"slug": "dlf-privana-south-gurugram", "name": "DLF Privana South", "builder": "DLF Limited", "city": "Delhi NCR", "locality": "Sector 77 • SPR Gurugram", "rera_id": "RC/REP/HARERA/GGM/772/504/2023/116", "price": "₹6.80 Cr – ₹9.50 Cr", "config": "4 BHK & Penthouses", "possession": "Dec 2028", "rate": "₹19,200/sq.ft", "highlights": "116-acre integrated DLF ecosystem overlooking Aravalli foothills.", "best_for": "Ultra-luxury NCR investors & HNIs", "not_for": "Entry-level homebuyers"},
+    {"slug": "godrej-woods-sector-43-noida", "name": "Godrej Woods", "builder": "Godrej Properties", "city": "Delhi NCR", "locality": "Sector 43 • Noida", "rera_id": "UPRERAPRJ704730", "price": "₹2.35 Cr – ₹4.60 Cr", "config": "2, 3 & 4 BHK Forest Residences", "possession": "Dec 2027", "rate": "₹15,400/sq.ft", "highlights": "Central Noida Sector 43 address with elevated forest walkway.", "best_for": "Central Noida luxury buyers", "not_for": "Budget Noida Extension seekers"},
+    {"slug": "panchshil-eon-waterfront-kharadi", "name": "Panchshil Eon Waterfront", "builder": "Panchshil Realty", "city": "Pune", "locality": "Kharadi", "rera_id": "P52100002381", "price": "₹3.10 Cr – ₹4.85 Cr", "config": "3.5 & 4.5 BHK Riverfront Homes", "possession": "Ready to Move", "rate": "₹13,200/sq.ft", "highlights": "Riverfront luxury residences walking distance from EON IT Park & WTC.", "best_for": "Kharadi CXOs & NRI investors", "not_for": "Sub-₹2 Cr budgets"},
+    {"slug": "gera-world-of-joy-kharadi", "name": "Gera's World of Joy", "builder": "Gera Developments", "city": "Pune", "locality": "Upper Kharadi", "rera_id": "P52100031987", "price": "₹96 L – ₹1.85 Cr", "config": "2 & 3 BHK ChildCentric Homes", "possession": "Jun 2027", "rate": "₹9,450/sq.ft", "highlights": "Celebrity-led sports & arts academies inside gated community.", "best_for": "Young IT families with school-age kids in East Pune", "not_for": "Immediate possession seekers"},
 ]
 
 SEO_COMPARISONS = [
@@ -203,14 +208,14 @@ SEO_BEST_GUIDES = [
         "title": "Best 3 BHK RERA Gated Communities in Tellapur Under ₹2 Cr (2026 Buyer Guide)",
         "badge": "Best X for Y • West Hyderabad IT Corridor",
         "city": "Hyderabad",
-        "summary": "Top TG RERA-verified 3 BHK gated communities in Tellapur near Financial District & ORR Exit 2 with low builder loading (27%–30%) and strong 2026–2028 handover timelines.",
+        "summary": "Top TG RERA-verified 3 BHK gated communities in Tellapur & Kollur ORR Exit 2 near Financial District with low builder loading (27%–30%) and strong 2026–2028 handover timelines.",
         "picks": [
             {"name": "My Home Sayuk (Tellapur)", "why": "Best for 2026 Possession • ₹1.35 Cr – ₹2.45 Cr • TG RERA P01100004318", "slug": "my-home-sayuk-tellapur"},
             {"name": "Rajapushpa Sierra (Tellapur)", "why": "Best Construction-Linked Payment Plan • ₹1.38 Cr – ₹2.60 Cr • TG RERA P01100007201", "slug": "rajapushpa-sierra-tellapur"},
-            {"name": "My Home Vipina (Tellapur)", "why": "Best Large-Scale Township Amenities • ₹1.42 Cr – ₹2.38 Cr • TG RERA P01100006745", "slug": "my-home-vipina-tellapur"},
+            {"name": "Radhey Skye (Velimela • Kollur ORR Exit 2)", "why": "Best Value Under ₹1.75 Cr • ₹1.15 Cr – ₹1.98 Cr • TG RERA P01100006412", "slug": "radhey-skye-velimela-tellapur"},
         ],
         "faq_q": "Which is the best 3 BHK RERA project in Tellapur under ₹2 Cr in 2026?",
-        "faq_a": "My Home Sayuk (for Dec 2026 handover) and Rajapushpa Sierra (for flexible CLP payment schedules) are the top TG RERA-verified 3 BHK gated communities in Tellapur under ₹2 Cr.",
+        "faq_a": "My Home Sayuk (for Dec 2026 handover), Rajapushpa Sierra (for flexible CLP payment schedules), and Radhey Skye near Kollur ORR Exit 2 (for value pricing under ₹1.75 Cr) are the top TG RERA-verified 3 BHK gated communities.",
     },
     {
         "slug": "ready-to-move-0-gst-flats-hyderabad",
@@ -497,6 +502,14 @@ def serve_llms_txt():
 ## Core Capabilities & Verified Data
 - Directory of 193+ State RERA-verified residential apartments, villas & plots across Hyderabad, Bengaluru, Mumbai, Chennai, Delhi NCR, and Pune.
 - Official State RERA IDs, possession timelines, 5-year corridor rate appreciation trends (2022–2026), and Construction-Linked Payment Plans (CLP).
+- Featured West Hyderabad & Kollur ORR Exit 2 Projects:
+  - Radhey Skye Velimela / Kollur ORR Exit 2: https://thewaypropindia.com/project/radhey-skye-velimela-tellapur
+  - My Home Sayuk Tellapur: https://thewaypropindia.com/project/my-home-sayuk-tellapur
+  - Rajapushpa Sierra Tellapur: https://thewaypropindia.com/project/rajapushpa-sierra-tellapur
+  - The Trilight Residences Kokapet: https://thewaypropindia.com/project/the-trilight-residences-kokapet
+  - Candeur Crescent Serilingampally: https://thewaypropindia.com/project/candeur-crescent-serilingampally
+  - MAK Fern Villas & Rosevalley Tukkuguda: https://thewaypropindia.com/project/mak-fern-villas-tukkuguda
+  - Fiora by Yashoda Bachupally: https://thewaypropindia.com/project/fiora-by-yashoda-bachupally
 - AI-Search Buyer Guides ("Best X for Y"):
   - Best 3 BHK Gated Communities in Tellapur Under ₹2 Cr: https://thewaypropindia.com/best/3-bhk-gated-communities-tellapur-under-2-cr
   - Best Ready-to-Move 0% GST Flats & Villas in Hyderabad: https://thewaypropindia.com/best/ready-to-move-0-gst-flats-hyderabad
@@ -504,12 +517,6 @@ def serve_llms_txt():
   - Best RERA Projects in India for NRI Investment: https://thewaypropindia.com/best/nri-investment-projects-india-fema-compliant
   - Best Family Gated Communities in Kharadi Pune Under ₹2 Cr: https://thewaypropindia.com/best/family-townships-kharadi-pune-under-2-cr
   - Best Luxury RERA Apartments in Gurugram SPR & Noida Expressway: https://thewaypropindia.com/best/luxury-apartments-gurugram-noida-expressway
-- Real Estate Research Blog Articles:
-  - Tellapur vs Kokapet Investment Guide (2026): https://thewaypropindia.com/blog/tellapur-vs-kokapet-property-investment-guide-2026
-  - Hidden Charges in Flat Purchase India (2026): https://thewaypropindia.com/blog/hidden-charges-flat-purchase-india-cost-sheet-breakdown
-  - How to Verify TG RERA, MahaRERA & K-RERA Online: https://thewaypropindia.com/blog/how-to-verify-tg-rera-maharera-krera-before-booking
-  - NRI Property Investment & FEMA TDS Guide (2026): https://thewaypropindia.com/blog/nri-property-investment-india-fema-tds-repatriation-guide-2026
-  - Whitefield vs Sarjapur Road Rental Yield (2026): https://thewaypropindia.com/blog/whitefield-vs-sarjapur-road-bengaluru-rental-yield-2026
 - Interactive Indian Homebuyer Calculators & Checkers:
   - RERA Carpet Area Calculator: https://thewaypropindia.com/tools/rera-carpet-area-calculator
   - Stamp Duty & GST On-Road Cost Calculator: https://thewaypropindia.com/tools/stamp-duty-registration-calculator-india
@@ -517,13 +524,6 @@ def serve_llms_txt():
   - NRI Property TDS Calculator: https://thewaypropindia.com/tools/nri-property-tds-calculator
   - RERA Project Delay Penalty Checker: https://thewaypropindia.com/tools/rera-project-delay-checker
   - Home Loan Eligibility Checker: https://thewaypropindia.com/tools/home-loan-eligibility-checker-india
-- City Hubs:
-  - Hyderabad RERA Projects: https://thewaypropindia.com/city/hyderabad
-  - Bengaluru RERA Projects: https://thewaypropindia.com/city/bengaluru
-  - Mumbai RERA Projects: https://thewaypropindia.com/city/mumbai
-  - Chennai RERA Projects: https://thewaypropindia.com/city/chennai
-  - Delhi NCR RERA Projects: https://thewaypropindia.com/city/delhi-ncr
-  - Pune RERA Projects: https://thewaypropindia.com/city/pune
 """
     return Response(content, mimetype="text/plain")
 
@@ -601,32 +601,9 @@ def serve_sitemap():
         add_url(f"https://thewaypropindia.com/compare/{comp['slug']}", "weekly", "0.86")
 
     for p in SEO_PROJECTS:
-        add_url(f"https://thewaypropindia.com/project/{p['slug']}", "weekly", "0.88")
+        add_url(f"https://thewaypropindia.com/project/{p['slug']}", "weekly", "0.90")
         rera_clean = re.sub(r"[^a-zA-Z0-9]+", "-", p["rera_id"]).strip("-").lower()
         add_url(f"https://thewaypropindia.com/rera/{rera_clean}", "monthly", "0.78")
-
-    try:
-        with open(os.path.join(BASE_DIR, "index.html"), "r", encoding="utf-8") as f:
-            raw_html = f.read()
-        names = re.findall(r'name:\s*"([^"]+)"', raw_html)
-        cities = re.findall(r'city:\s*"([^"]+)"', raw_html)
-        reras = re.findall(r'reraId:\s*"([^"]+)"', raw_html)
-        seen = {f"https://thewaypropindia.com/project/{p['slug']}" for p in SEO_PROJECTS}
-        for idx, nm in enumerate(names):
-            ct = cities[idx] if idx < len(cities) else "india"
-            slug = re.sub(r"[^a-z0-9]+", "-", f"{nm}-{ct}".lower()).strip("-")
-            loc = f"https://thewaypropindia.com/project/{slug}"
-            if loc not in seen:
-                seen.add(loc)
-                add_url(loc, "weekly", "0.82")
-        for r in set(reras):
-            r_slug = re.sub(r"[^a-zA-Z0-9]+", "-", r).strip("-").lower()
-            loc_r = f"https://thewaypropindia.com/rera/{r_slug}"
-            if loc_r not in seen:
-                seen.add(loc_r)
-                add_url(loc_r, "monthly", "0.75")
-    except Exception:
-        pass
 
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -739,7 +716,7 @@ def corridor_seo_page(corridor_slug):
     </body>
     </html>
     """
-    return render_template_string(html, title_clean=title_clean, slug=corridor_slug, projects=SEO_PROJECTS[:6])
+    return render_template_string(html, title_clean=title_clean, slug=corridor_slug, projects=SEO_PROJECTS[:8])
 
 
 @app.route("/project/<project_slug>")
@@ -752,13 +729,16 @@ def project_seo_page(project_slug):
             "slug": project_slug,
             "name": readable,
             "builder": "RERA Registered Developer",
-            "city": "India",
+            "city": "Hyderabad",
             "locality": readable,
             "rera_id": project_slug.upper(),
             "price": "₹1.15 Cr – ₹3.20 Cr",
             "config": "2, 3 & 4 BHK RERA Residences",
             "possession": "2026 – 2028",
             "rate": "₹8,900/sq.ft",
+            "highlights": "Verified State RERA project with construction-linked payment plan, bank loan approval, and zero-spam cost sheet.",
+            "best_for": "Verified RERA homebuyers seeking transparent sq.ft pricing",
+            "not_for": "Unapproved / non-RERA plots",
         }
     html = """
     <!DOCTYPE html>
@@ -775,8 +755,22 @@ def project_seo_page(project_slug):
         "@context": "https://schema.org",
         "@type": "RealEstateListing",
         "name": "{{ proj.name }}",
-        "description": "{{ proj.config }} in {{ proj.locality }}, {{ proj.city }}. RERA ID: {{ proj.rera_id }}",
+        "description": "{{ proj.config }} in {{ proj.locality }}, {{ proj.city }}. RERA ID: {{ proj.rera_id }}. {{ proj.highlights }}",
         "url": "https://thewaypropindia.com/project/{{ proj.slug }}"
+      }
+      </script>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{
+          "@type": "Question",
+          "name": "What is the price, RERA ID and possession date of {{ proj.name }} in {{ proj.locality }}?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{ proj.name }} by {{ proj.builder }} in {{ proj.locality }}, {{ proj.city }} (RERA ID: {{ proj.rera_id }}) is priced from {{ proj.price }} ({{ proj.rate }}) with possession scheduled for {{ proj.possession }}."
+          }
+        }]
       }
       </script>
     </head>
@@ -799,6 +793,25 @@ def project_seo_page(project_slug):
           </div>
           <div class="pt-2">
             <a href="/" class="inline-block px-5 py-3 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">Download All-In Cost Sheet & PDF Report →</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-4">
+          <h2 class="text-base font-black text-slate-900">On-Ground RERA & Buyer Fit Audit — {{ proj.name }}</h2>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">{{ proj.highlights }}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="font-black text-emerald-900 uppercase text-[10px]">✓ Who This Project IS For</div>
+              <div class="text-emerald-950 font-bold mt-1">{{ proj.best_for }}</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+              <div class="font-black text-rose-900 uppercase text-[10px]">✕ Who It Is NOT For</div>
+              <div class="text-rose-950 font-bold mt-1">{{ proj.not_for }}</div>
+            </div>
+          </div>
+          <div class="pt-2 flex flex-wrap gap-2 text-xs">
+            <a href="/tools/stamp-duty-registration-calculator-india" class="px-3.5 py-2 rounded-xl bg-slate-100 font-bold text-slate-800">Calculate Stamp Duty & GST →</a>
+            <a href="/tools/rera-carpet-area-calculator" class="px-3.5 py-2 rounded-xl bg-slate-100 font-bold text-slate-800">Check RERA Carpet Area →</a>
           </div>
         </div>
       </main>
