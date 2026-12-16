@@ -574,7 +574,31 @@ def requires_admin_auth(f):
 # =============================================================================
 @app.route("/")
 def home():
-    return send_from_directory(BASE_DIR, "index.html")
+    index_path = os.path.join(BASE_DIR, "index.html")
+    try:
+        with open(index_path, "r", encoding="utf-8") as f:
+            html = f.read()
+        hook_script = """
+        <script>
+          (function(){
+            function wirePropShorts(){
+              document.querySelectorAll('button, a').forEach(function(el){
+                if((el.textContent || '').trim().toLowerCase().includes('propshorts')){
+                  el.onclick = function(e){ e.preventDefault(); e.stopPropagation(); window.location.href = '/propshorts'; };
+                }
+              });
+            }
+            if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', wirePropShorts); }
+            else { wirePropShorts(); }
+          })();
+        </script>
+        </body>
+        """
+        if "</body>" in html:
+            html = html.replace("</body>", hook_script, 1)
+        return Response(html, mimetype="text/html")
+    except Exception:
+        return send_from_directory(BASE_DIR, "index.html")
 
 
 @app.route("/index.html")
