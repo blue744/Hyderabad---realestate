@@ -2,6 +2,7 @@ import os
 import re
 import csv
 import io
+import json
 import sqlite3
 from datetime import datetime
 from functools import wraps
@@ -192,6 +193,79 @@ SEO_PROJECTS = [
     {"slug": "panchshil-eon-waterfront-kharadi", "name": "Panchshil Eon Waterfront", "builder": "Panchshil Realty", "city": "Pune", "locality": "Kharadi", "rera_id": "P52100002381", "price": "₹3.10 Cr – ₹4.85 Cr", "config": "3.5 & 4.5 BHK Riverfront Homes", "possession": "Ready to Move", "rate": "₹13,200/sq.ft", "highlights": "Riverfront luxury residences walking distance from EON IT Park & WTC.", "best_for": "Kharadi CXOs & NRI investors", "not_for": "Sub-₹2 Cr budgets"},
     {"slug": "gera-world-of-joy-kharadi", "name": "Gera's World of Joy", "builder": "Gera Developments", "city": "Pune", "locality": "Upper Kharadi", "rera_id": "P52100031987", "price": "₹96 L – ₹1.85 Cr", "config": "2 & 3 BHK ChildCentric Homes", "possession": "Jun 2027", "rate": "₹9,450/sq.ft", "highlights": "Celebrity-led sports & arts academies inside gated community.", "best_for": "Young IT families with school-age kids in East Pune", "not_for": "Immediate possession seekers"},
 ]
+
+
+def load_projects_json_bundle():
+    """Merge rich project, news & registration pulse records from projects.json into SEO_PROJECTS."""
+    json_path = os.path.join(BASE_DIR, "projects.json")
+    merged = list(SEO_PROJECTS)
+    news_items = []
+    reg_pulse = []
+    if not os.path.exists(json_path):
+        return merged, news_items, reg_pulse
+    try:
+        with open(json_path, "r", encoding="utf-8") as f:
+            payload = json.load(f)
+        news_items = payload.get("news", [])
+        reg_pulse = payload.get("regPulse", [])
+        seen_slugs = {p["slug"] for p in merged}
+        seen_reras = {str(p.get("rera_id", "")).strip().upper() for p in merged if p.get("rera_id")}
+
+        for item in payload.get("projects", []):
+            raw_id = item.get("id") or re.sub(r"[^a-z0-9]+", "-", str(item.get("name", "")).lower()).strip("-")
+            rera_val = str(item.get("rera", "")).strip()
+            city_val = str(item.get("city", "Hyderabad")).replace("Delhi-NCR", "Delhi NCR").strip()
+            locality_val = str(item.get("locality", city_val)).strip()
+            min_cr = item.get("minCr")
+            max_cr = item.get("maxCr")
+            if min_cr is not None and max_cr is not None:
+                price_str = f"₹{min_cr} Cr – ₹{max_cr} Cr" if float(min_cr) >= 1 else f"₹{int(float(min_cr)*100)} L – ₹{max_cr} Cr"
+            else:
+                price_str = "Price on Request"
+            rate_num = item.get("rateSqft")
+            rate_str = f"₹{int(rate_num):,}/sq.ft" if isinstance(rate_num, (int, float)) else "Verified Rate"
+            club = item.get("clubhouse") or {}
+            club_summary = f" Clubhouse: {club.get('size')} — {club.get('details')}" if club.get("size") else ""
+            amenities_list = item.get("amenities") or []
+            amenities_str = ", ".join(amenities_list[:6])
+
+            mapped = {
+                "slug": raw_id,
+                "name": item.get("name", raw_id.replace("-", " ").title()),
+                "builder": item.get("builder", "RERA Registered Developer"),
+                "city": city_val,
+                "locality": locality_val,
+                "rera_id": rera_val or "RERA Verified",
+                "price": price_str,
+                "config": f"{item.get('bhkLabel', '3 BHK')} ({item.get('areaLabel', '')})".strip(),
+                "possession": item.get("endDate") or item.get("status") or "2028",
+                "rate": rate_str,
+                "highlights": f"{item.get('note', '')}{club_summary}".strip(),
+                "amenities_list": amenities_list,
+                "clubhouse_size": club.get("size", ""),
+                "clubhouse_details": club.get("details", ""),
+                "photo": item.get("photo", ""),
+                "rera_portal_url": item.get("reraPortalUrl", ""),
+                "best_for": f"Buyers seeking {item.get('bhkLabel', 'gated homes')} in {locality_val}, {city_val} with RERA ID {rera_val}",
+                "not_for": f"Unregistered / non-RERA seekers outside {city_val}",
+            }
+
+            if raw_id in seen_slugs or (rera_val and rera_val.upper() in seen_reras):
+                for idx, existing in enumerate(merged):
+                    if existing["slug"] == raw_id or (rera_val and str(existing.get("rera_id", "")).upper() == rera_val.upper()):
+                        merged[idx] = {**existing, **mapped, "slug": existing["slug"]}
+                        break
+            else:
+                merged.append(mapped)
+                seen_slugs.add(raw_id)
+                if rera_val:
+                    seen_reras.add(rera_val.upper())
+    except Exception:
+        pass
+    return merged, news_items, reg_pulse
+
+
+ALL_SEO_PROJECTS, ALL_SEO_NEWS, ALL_REG_PULSE = load_projects_json_bundle()
 
 SEO_COMPARISONS = [
     {"slug": "tellapur-vs-kokapet", "title": "Tellapur vs Kokapet Property Rates, Appreciation & RERA Projects (2026)", "city": "Hyderabad", "a_name": "Tellapur (West Hyderabad)", "a_rate": "₹8,200 – ₹9,200/sq.ft", "a_pros": "Lower entry budget, 100-ft ORR radial road, massive integrated townships (My Home, Rajapushpa, Aparna).", "b_name": "Kokapet & Neopolis", "b_rate": "₹10,500 – ₹13,500/sq.ft", "b_pros": "Walking distance to Financial District & Neopolis SEZ, highest rental demand from CXO & IT tenants."},
@@ -581,6 +655,7 @@ def serve_sitemap():
     add_url("https://thewaypropindia.com/", "daily", "1.0")
     add_url("https://thewaypropindia.com/advertise", "monthly", "0.80")
     add_url("https://thewaypropindia.com/blog", "weekly", "0.90")
+    add_url("https://thewaypropindia.com/news", "daily", "0.92")
 
     for bl in SEO_BLOGS:
         add_url(f"https://thewaypropindia.com/blog/{bl['slug']}", "weekly", "0.89")
@@ -600,7 +675,7 @@ def serve_sitemap():
     for comp in SEO_COMPARISONS:
         add_url(f"https://thewaypropindia.com/compare/{comp['slug']}", "weekly", "0.86")
 
-    for p in SEO_PROJECTS:
+    for p in ALL_SEO_PROJECTS:
         add_url(f"https://thewaypropindia.com/project/{p['slug']}", "weekly", "0.90")
         rera_clean = re.sub(r"[^a-zA-Z0-9]+", "-", p["rera_id"]).strip("-").lower()
         add_url(f"https://thewaypropindia.com/rera/{rera_clean}", "monthly", "0.78")
@@ -620,7 +695,7 @@ def serve_sitemap():
 @app.route("/city/<city_slug>")
 def city_seo_page(city_slug):
     city = next((c for c in SEO_CITIES if c["slug"] == city_slug), SEO_CITIES[0])
-    city_projects = [p for p in SEO_PROJECTS if p["city"].lower() == city["name"].lower()]
+    city_projects = [p for p in ALL_SEO_PROJECTS if p["city"].lower() == city["name"].lower()]
     html = """
     <!DOCTYPE html>
     <html lang="en">
@@ -670,7 +745,7 @@ def city_seo_page(city_slug):
     </body>
     </html>
     """
-    return render_template_string(html, city=city, projects=city_projects or SEO_PROJECTS[:6])
+    return render_template_string(html, city=city, projects=city_projects or ALL_SEO_PROJECTS[:12])
 
 
 @app.route("/corridor/<corridor_slug>")
@@ -716,13 +791,15 @@ def corridor_seo_page(corridor_slug):
     </body>
     </html>
     """
-    return render_template_string(html, title_clean=title_clean, slug=corridor_slug, projects=SEO_PROJECTS[:8])
+    return render_template_string(html, title_clean=title_clean, slug=corridor_slug, projects=ALL_SEO_PROJECTS[:12])
 
 
 @app.route("/project/<project_slug>")
 @app.route("/rera/<project_slug>")
 def project_seo_page(project_slug):
-    proj = next((p for p in SEO_PROJECTS if p["slug"] == project_slug), None)
+    proj = next((p for p in ALL_SEO_PROJECTS if p["slug"] == project_slug), None)
+    if not proj:
+        proj = next((p for p in ALL_SEO_PROJECTS if re.sub(r"[^a-zA-Z0-9]+", "-", p["rera_id"]).strip("-").lower() == project_slug.lower()), None)
     if not proj:
         readable = project_slug.replace("-", " ").title()
         proj = {
@@ -798,7 +875,23 @@ def project_seo_page(project_slug):
 
         <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-4">
           <h2 class="text-base font-black text-slate-900">On-Ground RERA & Buyer Fit Audit — {{ proj.name }}</h2>
+          {% if proj.photo %}
+          <img src="{{ proj.photo }}" alt="{{ proj.name }} {{ proj.locality }}" class="w-full h-56 sm:h-72 object-cover rounded-2xl border border-slate-200" />
+          {% endif %}
           <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">{{ proj.highlights }}</p>
+          {% if proj.clubhouse_size %}
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1 text-xs">
+            <div class="font-black text-slate-900 uppercase text-[10px]">Clubhouse & Lifestyle Infrastructure ({{ proj.clubhouse_size }})</div>
+            <div class="text-slate-700">{{ proj.clubhouse_details }}</div>
+          </div>
+          {% endif %}
+          {% if proj.amenities_list %}
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            {% for am in proj.amenities_list %}
+            <span class="px-2.5 py-1 rounded-full bg-slate-100 font-bold text-slate-800">✓ {{ am }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
               <div class="font-black text-emerald-900 uppercase text-[10px]">✓ Who This Project IS For</div>
@@ -810,6 +903,9 @@ def project_seo_page(project_slug):
             </div>
           </div>
           <div class="pt-2 flex flex-wrap gap-2 text-xs">
+            {% if proj.rera_portal_url %}
+            <a href="{{ proj.rera_portal_url }}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-black">Verify on Official State RERA ↗</a>
+            {% endif %}
             <a href="/tools/stamp-duty-registration-calculator-india" class="px-3.5 py-2 rounded-xl bg-slate-100 font-bold text-slate-800">Calculate Stamp Duty & GST →</a>
             <a href="/tools/rera-carpet-area-calculator" class="px-3.5 py-2 rounded-xl bg-slate-100 font-bold text-slate-800">Check RERA Carpet Area →</a>
           </div>
@@ -819,6 +915,78 @@ def project_seo_page(project_slug):
     </html>
     """
     return render_template_string(html, proj=proj)
+
+
+@app.route("/news")
+def news_and_pulse_page():
+    html = """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Indian Real Estate News, RERA Orders & Registration Pulse (2026) | The Way Prop India</title>
+      <meta name="description" content="Latest TG-RERA, MahaRERA, K-RERA & HRERA orders, new luxury launches, and monthly home registration pulse across Hyderabad, Bengaluru, Mumbai, Pune & Delhi NCR." />
+      <link rel="canonical" href="https://thewaypropindia.com/news" />
+      <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-[#F4F6FA] text-slate-900 font-sans antialiased">
+      <header class="bg-[#0F172A] text-white px-4 py-4">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+          <a href="/" class="font-black text-base">The Way Prop <span class="text-amber-400">India</span></a>
+          <a href="/" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">Open RERA Directory →</a>
+        </div>
+      </header>
+      <main class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+        <div class="bg-[#0F172A] text-white rounded-3xl p-6 sm:p-8 space-y-2">
+          <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-black uppercase">Live Regulatory & Market Pulse</span>
+          <h1 class="text-2xl sm:text-3xl font-black">Indian Real Estate News, RERA Orders & Registration Pulse</h1>
+          <p class="text-xs sm:text-sm text-slate-300">Daily RERA rulings, new launch approvals, and official registration analytics across India's top 6 property markets.</p>
+        </div>
+        {% if pulse %}
+        <section class="bg-white rounded-3xl border border-slate-200 p-6 space-y-4">
+          <h2 class="text-base font-black text-slate-900">Hyderabad Residential Registration Pulse (Knight Frank / IGRS)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% for period in pulse %}
+            <div class="p-4 rounded-2xl bg-[#0F172A] text-white space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-black text-amber-400">{{ period.label }}</span>
+                <span class="text-[10px] text-slate-400">{{ period.sourceLabel }}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                {% for c in period.cards %}
+                <div class="p-2.5 rounded-xl bg-white/10">
+                  <div class="text-[10px] text-slate-300">{{ c.label }}</div>
+                  <div class="font-black {{ c.accent }} mt-0.5">{{ c.value }}</div>
+                  <div class="text-[10px] text-slate-400">{{ c.sub }}</div>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </section>
+        {% endif %}
+        <section class="space-y-3">
+          {% for n in news %}
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-black">
+              <span class="text-amber-700 uppercase">{{ n.city }} • {{ n.category }}</span>
+              <span class="text-slate-400">{{ n.date }} • {{ n.sourceName }}</span>
+            </div>
+            <h2 class="text-base font-black text-slate-900">{{ n.title }}</h2>
+            <p class="text-xs text-slate-600 leading-relaxed">{{ n.summary }}</p>
+            {% if n.url %}
+            <a href="{{ n.url }}" target="_blank" rel="noopener" class="inline-block pt-1 text-xs font-black text-emerald-700">Read Official Source ↗</a>
+            {% endif %}
+          </article>
+          {% endfor %}
+        </section>
+      </main>
+    </body>
+    </html>
+    """
+    return render_template_string(html, news=ALL_SEO_NEWS, pulse=ALL_REG_PULSE)
 
 
 @app.route("/compare/<comp_slug>")

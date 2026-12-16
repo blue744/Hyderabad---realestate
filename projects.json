@@ -1,5 +1,5 @@
 {
-  "updatedAt": "Dec 13, 2026",
+  "updatedAt": "Dec 16, 2026",
   "projects": [
     {
       "id": "my-home-apas",
@@ -7566,19 +7566,20 @@
         "4"
       ],
       "bhkLabel": "4 BHK Villa",
-      "areaLabel": "5,500 - 7,400 sq.ft",
-      "defaultSqft": 5500,
-      "rateSqft": 21000,
-      "minCr": 11.55,
+      "areaLabel": "5,601 - 7,400 sq.ft (RERA Saleable)",
+      "defaultSqft": 5601,
+      "rateSqft": 24100,
+      "minCr": 13.5,
       "maxCr": 15.54,
       "photo": "https://www.constructionweekonline.in/cloud/2026/12/04/edit9.jpg",
       "photos": [
         "https://www.constructionweekonline.in/cloud/2026/12/04/edit9.jpg",
-        "https://realtypromoo.com/images/projects/sattva-amora.webp"
+        "https://realtypromoo.com/images/projects/sattva-amora.webp",
+        "https://newprojects.99acres.com/projects/sattva_group/sattva_amora/2uejon8_1793400703_872849783_med.jpg"
       ],
-      "note": "Launched Dec 4, 2026 (₹900 Cr GDV); gated enclave of 42 three-level luxury villas across 6.62 acres beside a 1,500-acre green zone in Manchirevula, Narsingi (IGBC pre-certified).",
+      "note": "Formally launched Dec 2026 (₹900 Cr GDV); gated enclave of 42 three-level luxury villas across 6.62 acres beside a 1,500-acre defence green zone in Manchirevula, Narsingi (IGBC pre-certified, TG-RERA P02500010774, starting ₹13.5 Cr).",
       "clubhouse": {
-        "size": "Signature Wellness Clubhouse",
+        "size": "8,560 sq.ft 2-Level Wellness Clubhouse",
         "details": "Temperature-controlled indoor heated pool, spa with steam & sauna, gym, pickleball & tennis/basketball courts, BBQ & floating lounge, jogging trails, and pet park."
       },
       "amenities": [
@@ -8278,9 +8279,310 @@
         "Gated Security"
       ],
       "sourceUrl": "https://www.99acres.com/casagrand-parque-medchal-secunderabad-npxid-r476245"
+    },
+    {
+      "id": "modern-spaaces-neon-sarjapur-bengaluru",
+      "city": "Bengaluru",
+      "name": "Modern Spaaces Neon",
+      "propertyType": "Apartment",
+      "locality": "Sarjapur Road (Chikka Tirupathi Rd)",
+      "zone": "South East",
+      "builder": "Modern Spaaces",
+      "rera": "PRM/KA/RERA/1251/308/PR/050725/007897",
+      "reraPortalUrl": "https://rera.karnataka.gov.in/",
+      "status": "Under Construction",
+      "startDate": "Jul 2025",
+      "endDate": "Dec 2030",
+      "endYear": 2030,
+      "endSort": 203012,
+      "bhks": [
+        "2",
+        "3"
+      ],
+      "bhkLabel": "2 & 3 BHK",
+      "areaLabel": "1,230 - 1,740 sq.ft (SBA)",
+      "defaultSqft": 1230,
+      "rateSqft": 7300,
+      "minCr": 0.9,
+      "maxCr": 1.25,
+      "photo": "https://newprojects.99acres.com/projects/modern_projects/modern_neon/h70fcbx_1783533591_790799298_med.jpg",
+      "photos": [
+        "https://newprojects.99acres.com/projects/modern_projects/modern_neon/h70fcbx_1783533591_790799298_med.jpg",
+        "https://housing-images.n7net.in/012c1500/14be93069250bf8826392334fd1475b9/v0/large.jpeg"
+      ],
+      "note": "BMRDA-sanctioned & KRERA-registered (PRM/KA/RERA/1251/308/PR/050725/007897) 292-unit aluminium-formwork community across 4.19 acres (3 towers, 2B+G+13/14 floors) on Chikka Tirupathi Rd near Sarjapur. 2 BHK (1,230 sq.ft) starts ₹90L & 3 BHK ₹1.12–₹1.25 Cr; developer target Dec 2029 (RERA completion Dec 2030).",
+      "clubhouse": {
+        "size": "15,000 sq.ft Clubhouse",
+        "details": "14+ lifestyle amenities across 70% open space including swimming pool & pool lounge, running track, multipurpose basketball court, children's play area, and 24/7 manned security."
+      },
+      "amenities": [
+        "15,000 sq.ft Clubhouse",
+        "Swimming Pool & Pool Lounge",
+        "Multipurpose Court",
+        "Running Track",
+        "Children's Play Area",
+        "70% Open Space",
+        "Aluminium Formwork",
+        "24/7 Power Backup & Security"
+      ],
+      "sourceUrl": "https://www.99acres.com/neon-sarjapur-bangalore-east-npxid-r449679"
+    },
+    {
+      "id": "sobha-parq-city-hennur-bengaluru",
+      "city": "Bengaluru",
+      "name": "Sobha Parq City",
+      "propertyType": "Apartment",
+      "locality": "Hennur Main Road (Kannur / Chikkagubbi)",
+      "zone": "North",
+      "builder": "Sobha Limited",
+      "rera": "PRM/KA/RERA/1251/446/PR/091226/009161",
+      "reraPortalUrl": "https://rera.karnataka.gov.in/",
+      "status": "New Launch",
+      "startDate": "Dec 2026",
+      "endDate": "Jun 2033",
+      "endYear": 2033,
+      "endSort": 203306,
+      "bhks": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "bhkLabel": "1, 2, 3 & 4 BHK",
+      "areaLabel": "750 - 2,240 sq.ft (SBA)",
+      "defaultSqft": 1200,
+      "rateSqft": 18000,
+      "minCr": 1.3,
+      "maxCr": 3.9,
+      "photo": "https://www.homznspace.com/wp-content/uploads/2026/12/main-elevation-ph-sobha-parqcity-hennur-apartments.webp",
+      "photos": [
+        "https://www.homznspace.com/wp-content/uploads/2026/12/main-elevation-ph-sobha-parqcity-hennur-apartments.webp"
+      ],
+      "note": "Registered with K-RERA on Dec 9, 2026 (Phase 1 PRM/KA/RERA/1251/446/PR/091226/009161); 3,107 apartments across 19 wings (32–38 floors) on ~36–49 acres off Hennur Main Road, North Bengaluru. All-inclusive prices start at ₹1.30 Cr (750 sq.ft 1 BHK) up to ₹3.90 Cr (2,240 sq.ft 4 BHK); Phase 1 completion Jun 2033 (Phase 4 Jun 2035).",
+      "clubhouse": {
+        "size": "25,000+ sq.ft Clubhouse",
+        "details": "80% open space with 1,000+ native trees, swimming pool, gymnasium, yoga pavilion, spa & wellness, mini theatre, party hall, badminton & basketball courts, cricket practice pitch, and EV charging."
+      },
+      "amenities": [
+        "25,000+ sq.ft Clubhouse",
+        "80% Open Space & 1,000+ Trees",
+        "Swimming Pool & Spa",
+        "Gymnasium & Yoga Pavilion",
+        "Mini Theatre & Party Hall",
+        "Badminton & Basketball Courts",
+        "Cricket Practice Pitch",
+        "EV Charging Stations"
+      ],
+      "sourceUrl": "https://www.99acres.com/sobha-parq-city-hennur-road-bangalore-north-npxid-r476957"
+    },
+    {
+      "id": "godrej-santorra-msr-city-devanahalli-bengaluru",
+      "city": "Bengaluru",
+      "name": "Godrej Santorra at Godrej MSR City",
+      "propertyType": "Apartment",
+      "locality": "Yerthiganahalli (Shettigere / Devanahalli)",
+      "zone": "North",
+      "builder": "Godrej Properties",
+      "rera": "PRM/KA/RERA/1250/303/PR/041226/009147",
+      "reraPortalUrl": "https://rera.karnataka.gov.in/",
+      "status": "New Launch",
+      "startDate": "Dec 2026",
+      "endDate": "Dec 2031",
+      "endYear": 2031,
+      "endSort": 203112,
+      "bhks": [
+        "2",
+        "3"
+      ],
+      "bhkLabel": "2 & 3 BHK",
+      "areaLabel": "1,200 - 2,275 sq.ft (SBA)",
+      "defaultSqft": 1200,
+      "rateSqft": 11400,
+      "minCr": 1.37,
+      "maxCr": 2.48,
+      "photo": "https://www.godrejmsrcity.in/assets/gallery/aerial-godrej-msr-city-phase-3.webp",
+      "photos": [
+        "https://www.godrejmsrcity.in/assets/gallery/aerial-godrej-msr-city-phase-3.webp"
+      ],
+      "note": "Registered with K-RERA on Dec 4, 2026 (PRM/KA/RERA/1250/303/PR/041226/009147); 803 apartments across 13 towers (15 floors) on 12.29 acres in Godrej MSR City near Kempegowda International Airport. 2 BHK (1,200 sq.ft SBA / 810.74 sq.ft carpet) starts ₹1.37 Cr and 3 BHK reaches ₹2.48 Cr; RERA completion Dec 2031.",
+      "clubhouse": {
+        "size": "Clubhouse & 30+ World-Class Amenities",
+        "details": "12.29-acre enclave with 64% open space, swimming pool, gymnasium, reflexology park, rainwater harvesting, 24x7 CCTV surveillance, and video door security."
+      },
+      "amenities": [
+        "Clubhouse & 30+ Amenities",
+        "64% Open Space",
+        "Swimming Pool",
+        "Gymnasium",
+        "Reflexology Park",
+        "Rainwater Harvesting",
+        "Video Door Security",
+        "24x7 CCTV Surveillance"
+      ],
+      "sourceUrl": "https://www.99acres.com/ms-ramaiah-santorra-at-godrej-msr-city-akkalenahalli-mallena-halli-bangalore-north-npxid-r476874"
     }
   ],
   "news": [
+    {
+      "id": "news-hyderabad-metro-phase2-38595cr-dec2026",
+      "date": "Dec 15, 2026",
+      "city": "Hyderabad",
+      "category": "Infrastructure & Policy",
+      "title": "Hyderabad Metro Phase 2 Revised Cost Climbs to ₹38,595 Cr Across 122.9 km (7 Corridors)",
+      "summary": "Telangana updated the 122.9-km Metro Phase 2 DPRs to ₹38,595 Cr (₹317 Cr/km, up ₹1,915 Cr from ₹36,680 Cr), including ₹2,935 Cr for the 7.5-km Old City stretch, while targeting Phase 1 ownership transfer this month to unlock Central clearance.",
+      "sourceName": "MagicBricks",
+      "url": "https://www.magicbricks.com/news/hyderabad-metro-phase-2-revised-cost-now-38595-crore-as-state-pushes-for-centres-nod-rbmb/153527.html"
+    },
+    {
+      "id": "news-chennai-metro-lighthouse-high-court-dpr-dec2026",
+      "date": "Dec 15, 2026",
+      "city": "Chennai",
+      "category": "Infrastructure & Policy",
+      "title": "Chennai Metro Plans ₹4,570-Cr, 5.69-km Underground Link From Lighthouse to High Court",
+      "summary": "CMRL prepared a DPR for a ₹4,569.66 Cr, 5.69-km underground Corridor 4 extension with four stations (Ezhilagam, Island Grounds, Secretariat, Madras High Court), forwarded by Tamil Nadu to the Centre for approval.",
+      "sourceName": "MagicBricks",
+      "url": "https://www.magicbricks.com/news/chennai-metro-plans-rs-4570-crore-underground-link-from-lighthouse-to-high-court-kamb/153547.html"
+    },
+    {
+      "id": "news-pune-tcs-wagholi-lease-550cr-dec2026",
+      "date": "Dec 15, 2026",
+      "city": "Pune",
+      "category": "Commercial & Investment",
+      "title": "TCS Leases 3.91 Lakh Sq.Ft in Wagholi, East Pune for 15 Years (~₹550 Cr Commitment)",
+      "summary": "Tata Consultancy Services leased four floors (3.91 lakh sq.ft) at AP4 Tech Park in Wagholi, Pune for 15 years at ₹72/sq.ft/month (~₹550 Cr total rental commitment), reinforcing long-term IT and housing demand in East Pune.",
+      "sourceName": "Hindustan Times",
+      "url": "https://www.hindustantimes.com/real-estate/tcs-leases-nearly-4-lakh-sq-ft-commercial-space-in-pune-for-15-years-rental-commitment-pegged-at-550-crore-101797253341833.html"
+    },
+    {
+      "id": "news-india-homebuyer-median-age-40-mumbai-gurugram-dec2026",
+      "date": "Dec 15, 2026",
+      "city": "Mumbai",
+      "category": "Market Trends",
+      "title": "Median Homebuyer Age Rises to 40; 50+ Buyers Drive 31% of Purchases in Mumbai & Gurugram",
+      "summary": "Square Yards data shows India's median homebuyer age reached 40 as under-30 buyers fell from 23% to 11%, while 50+ buyers accounted for 31% of purchases in Mumbai and Gurugram versus 12% in Bengaluru and 17% in Pune.",
+      "sourceName": "Hindustan Times",
+      "url": "https://www.hindustantimes.com/real-estate/indias-homebuyers-get-older-median-age-rises-to-40-mumbai-and-gurugram-see-more-buyers-above-50-101797321772814.html"
+    },
+    {
+      "id": "news-up-rera-fines-builder-4-62cr-unregistered-dec2026",
+      "date": "Dec 15, 2026",
+      "city": "Delhi-NCR",
+      "category": "Regulatory & Legal",
+      "title": "UP-RERA Fines Developer ₹4.62 Cr (10% of Project Cost) for Unregistered Project & 24 Illegal Flats",
+      "summary": "UP-RERA imposed a ₹4.62 crore penalty—10% of the ₹46.19 crore project cost—on GC Constructions for failing to register its Lucknow project and building 24 apartments beyond the sanctioned plan.",
+      "sourceName": "Rediff Moneynews",
+      "url": "https://money.rediff.com/news/market/up-rera-fines-developer-rs-4-62-cr-for-unregistered-project/60110420261215"
+    },
+    {
+      "id": "news-vinhomes-explores-india-townships-dec2026",
+      "date": "Dec 15, 2026",
+      "city": "National",
+      "category": "New Launch",
+      "title": "Vietnam's Vinhomes Explores India Entry With Integrated Townships in Delhi-NCR, Mumbai, Chennai & Hyderabad",
+      "summary": "Vietnamese real estate major Vinhomes is evaluating an India market entry for large-scale integrated township developments across Delhi-NCR, Mumbai, Chennai, and Hyderabad.",
+      "sourceName": "Hindustan Times",
+      "url": "https://www.hindustantimes.com/real-estate/vietnams-vinhomes-explores-india-entry-with-integrated-township-projects-eyes-delhi-ncr-mumbai-chennai-and-hyderabad-101797317348965.html"
+    },
+    {
+      "id": "news-bengaluru-7-krera-launches-dec2026",
+      "date": "Dec 14, 2026",
+      "city": "Bengaluru",
+      "category": "New Launch",
+      "title": "7 New K-RERA Projects Registered in Dec (1–10): 4,226 Flats & 385 Plots Led by Sobha Parq City & Godrej Santorra",
+      "summary": "Karnataka RERA registered 7 Bengaluru projects from Dec 1–10 across ~89 acres—5 apartment projects (4,226 units) and 2 plotted layouts (385 plots)—with North Bengaluru accounting for ~4,300 units led by Sobha Parq City (3,107 homes) and Godrej Santorra (803 homes).",
+      "sourceName": "BookNewProperty Research",
+      "url": "https://booknewproperty.com/bengaluru-new-launches-december-2026/"
+    },
+    {
+      "id": "news-pune-micro-zoning-ready-reckoner-dec2026",
+      "date": "Dec 14, 2026",
+      "city": "Pune",
+      "category": "Regulatory & Policy",
+      "title": "Maharashtra Plans Micro-Zoning for Pune Ready Reckoner Rates Within 3 Years",
+      "summary": "Following Mumbai's Phase 1 rollout, Maharashtra plans micro-zoning for Pune's Ready Reckoner valuations within three years—assigning survey-level rates based on street frontage, water, transport, and amenities for fairer stamp duty.",
+      "sourceName": "Pune Pulse",
+      "url": "https://mypunepulse.com/pune-plans-micro-zoning-to-set-more-accurate-property-rates/"
+    },
+    {
+      "id": "news-hyderabad-kbr-park-flyover-steel-pier-dec2026",
+      "date": "Dec 14, 2026",
+      "city": "Hyderabad",
+      "category": "Infrastructure & Policy",
+      "title": "GHMC Begins Steel Pier Installation for 4.3-km, 6-Lane KBR Park Flyover",
+      "summary": "GHMC kicked off steel pier installation for the 4.3-km, six-lane bidirectional KBR Park flyover linking Jubilee Hills Checkpost and NFCL Junction (with a ramp to Banjara Hills Rd No. 1), with work underway at half of the 132 pier foundations.",
+      "sourceName": "The Hindu",
+      "url": "https://www.thehindu.com/news/cities/Hyderabad/hyderabad-kbr-park-flyover-steel-pier-installation-kicks-off-work-begins-at-half-of-foundations-for-132-piers/article71814162.ece"
+    },
+    {
+      "id": "news-chennai-metro-phase3-cost-cut-dec2026",
+      "date": "Dec 14, 2026",
+      "city": "Chennai",
+      "category": "Infrastructure & Policy",
+      "title": "Chennai Metro Phase III (65.16 km) Estimated Cost Reduced by ₹11.5 Billion",
+      "summary": "Chennai Metro Rail Limited (CMRL) trimmed the estimated cost of its 65.16-km Phase III expansion by a net ₹11.5 billion, advancing corridor planning across growth belts.",
+      "sourceName": "Construction World",
+      "url": "https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/chennai-metro-phase-iii-cost-cut-by-rs.-11.5-bn/101929"
+    },
+    {
+      "id": "news-india-housing-inventory-870k-dec2026",
+      "date": "Dec 14, 2026",
+      "city": "National",
+      "category": "Market Trends",
+      "title": "India's 6-City Housing Inventory Rises 16% to 8.7 Lakh Units in 2026; 63% Resale",
+      "summary": "NoBroker's 2026 report shows residential supply across six major cities climbed 16% to 8.7 lakh units (63% resale), while a ₹1 Cr budget now buys a standard 2BHK only in Pune and Chennai versus ₹1.71 Cr in MMR, ₹1.30 Cr in Noida, and ₹1.28 Cr in Bengaluru.",
+      "sourceName": "Construction World",
+      "url": "https://www.constructionworld.in/latest-construction-news/real-estate-news/indias-housing-inventory-rises-to-870000-units-in-2026/101921"
+    },
+    {
+      "id": "news-up-rera-2026-six-buyer-rulings-dec2026",
+      "date": "Dec 14, 2026",
+      "city": "Delhi-NCR",
+      "category": "Regulatory & Legal",
+      "title": "UP-RERA 2026 Year-Ender: 6 Landmark Buyer Protections on Plans, IFMS & Stalled Refunds",
+      "summary": "UP-RERA barred builders from altering sanctioned plans without informed consent, mandated separate accounts to transfer IFMS corpus + interest to RWAs, banned project splitting, and kept original promoters liable for stalled-project refunds.",
+      "sourceName": "Hindustan Times",
+      "url": "https://www.hindustantimes.com/real-estate/up-rera-year-ender-2026-six-key-decisions-that-strengthened-homebuyers-rights-and-tightened-developer-accountability-101797169661431.html"
+    },
+    {
+      "id": "news-telangana-survey-boundaries-ordinance-dec2026",
+      "date": "Dec 13, 2026",
+      "city": "Hyderabad",
+      "category": "Regulatory & Legal",
+      "title": "Telangana Cuts Land Resurvey Appeal Window via Survey & Boundaries Ordinance 2026",
+      "summary": "Telangana issued the Survey and Boundaries (Amendment) Ordinance 2026 amending Section 12 of the 1923 Act, replacing the fixed 60-day appeal window for landowners aggrieved by resurvey boundary mismatches with a shorter notified period.",
+      "sourceName": "The Hindu",
+      "url": "https://www.thehindu.com/news/national/telangana/govt-brings-down-appeal-period-for-land-owners-aggrieved-by-resurvey/article71810418.ece"
+    },
+    {
+      "id": "news-revanth-reddy-lrs-extension-uppal-musi-dec2026",
+      "date": "Dec 13, 2026",
+      "city": "Hyderabad",
+      "category": "Infrastructure & Policy",
+      "title": "CM Revanth Reddy Reviews LRS Deadline Extension, Orders Faster Uppal Flyover & Musi Works",
+      "summary": "In a Jubilee Hills MA&UD review with GHMC, HMDA & Cyberabad Commissioners, CM Revanth Reddy directed faster execution of the Uppal Flyover, Musi Sarovar & pre-monsoon lake restoration, and asked officials to examine extending the LRS deadline.",
+      "sourceName": "ANI",
+      "url": "https://www.aninews.in/news/national/general-news/telangana-cm-revanth-reddy-directs-officials-to-speed-up-urban-development-works20261213065552/"
+    },
+    {
+      "id": "news-aditya-birla-real-estate-1500cr-rental-dec2026",
+      "date": "Dec 13, 2026",
+      "city": "Mumbai",
+      "category": "Commercial & Investment",
+      "title": "Aditya Birla Real Estate Targets 10x Rental Growth to ₹1,500 Cr Led by 1M+ Sq.Ft Worli Office",
+      "summary": "Aditya Birla Real Estate plans to expand its commercial office portfolio 10-fold over five years to ₹1,500 crore in annual rental income, anchored by a 1M+ sq.ft Worli office complex in Mumbai alongside Delhi-NCR expansion.",
+      "sourceName": "Business Standard",
+      "url": "https://www.business-standard.com/amp/companies/news/aditya-birla-real-estate-targets-10-fold-rise-in-rental-income-to-1-500-cr-126121300427_1.html"
+    },
+    {
+      "id": "news-new-kanpur-city-phase1-launch-dec2026",
+      "date": "Dec 13, 2026",
+      "city": "National",
+      "category": "New Launch",
+      "title": "UP CM Launches Phase 1 of New Kanpur City: 597 UP-RERA Approved Plots Across 55.59 Acres",
+      "summary": "After a 30-year wait, UP CM Yogi Adityanath launched Phase 1 of KDA's New Kanpur City township (UPRERAPRJ988720/10/2026), offering 597 residential plots across 55.59 acres with ₹222 Cr infra outlay and applications opening Dec 14.",
+      "sourceName": "Swarajya",
+      "url": "https://swarajyamag.com/infrastructure/yogi-adityanath-launches-new-kanpur-city-township-unveils-286-development-projects-worth-rs-2940-crore"
+    },
     {
       "id": "news-cbre-hyderabad-megaregion-1lcr-dec2026",
       "date": "Dec 13, 2026",
