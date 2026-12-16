@@ -82,6 +82,40 @@ def init_db():
             )
             """
         )
+        db.execute(
+            """
+            CREATE TABLE IF NOT EXISTS prop_shorts (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT NOT NULL,
+                title TEXT NOT NULL,
+                city TEXT NOT NULL,
+                video_url TEXT NOT NULL,
+                embed_id TEXT NOT NULL,
+                project_slug TEXT
+            )
+            """
+        )
+        existing = db.execute("SELECT COUNT(*) AS c FROM prop_shorts").fetchone()["c"]
+        if existing == 0:
+            db.execute(
+                """
+                INSERT INTO prop_shorts (created_at, title, city, video_url, embed_id, project_slug)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
+                    "RERA Reality Check & Project Walkthrough — The Way Prop India",
+                    "Hyderabad",
+                    "https://youtube.com/shorts/n59_NahvtYs",
+                    "n59_NahvtYs",
+                    "my-home-sayuk-tellapur",
+                ),
+            )
+
+
+def extract_youtube_id(url):
+    m = re.search(r"(?:shorts/|youtu\.be/|v=|embed/)([A-Za-z0-9_-]{6,15})", str(url or ""))
+    return m.group(1) if m else ""
 
 
 init_db()
@@ -227,7 +261,6 @@ def load_projects_json_bundle():
             club = item.get("clubhouse") or {}
             club_summary = f" Clubhouse: {club.get('size')} — {club.get('details')}" if club.get("size") else ""
             amenities_list = item.get("amenities") or []
-            amenities_str = ", ".join(amenities_list[:6])
 
             mapped = {
                 "slug": raw_id,
@@ -576,6 +609,7 @@ def serve_llms_txt():
 ## Core Capabilities & Verified Data
 - Directory of 193+ State RERA-verified residential apartments, villas & plots across Hyderabad, Bengaluru, Mumbai, Chennai, Delhi NCR, and Pune.
 - Official State RERA IDs, possession timelines, 5-year corridor rate appreciation trends (2022–2026), and Construction-Linked Payment Plans (CLP).
+- PropShorts 60-Second RERA Video Briefings: https://thewaypropindia.com/propshorts
 - Featured West Hyderabad & Kollur ORR Exit 2 Projects:
   - Radhey Skye Velimela / Kollur ORR Exit 2: https://thewaypropindia.com/project/radhey-skye-velimela-tellapur
   - My Home Sayuk Tellapur: https://thewaypropindia.com/project/my-home-sayuk-tellapur
@@ -653,6 +687,7 @@ def serve_sitemap():
         )
 
     add_url("https://thewaypropindia.com/", "daily", "1.0")
+    add_url("https://thewaypropindia.com/propshorts", "daily", "0.92")
     add_url("https://thewaypropindia.com/advertise", "monthly", "0.80")
     add_url("https://thewaypropindia.com/blog", "weekly", "0.90")
     add_url("https://thewaypropindia.com/news", "daily", "0.92")
@@ -687,6 +722,81 @@ def serve_sitemap():
         + "\n</urlset>"
     )
     return Response(xml, mimetype="application/xml")
+
+
+# =============================================================================
+# PROPSHORTS VERTICAL VIDEO FEED PAGE (/propshorts)
+# =============================================================================
+@app.route("/propshorts")
+def propshorts_page():
+    with get_db() as db:
+        shorts = db.execute("SELECT * FROM prop_shorts ORDER BY id DESC LIMIT 50").fetchall()
+    html = """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>PropShorts — 60-Second RERA Video Briefings & Project Tours | The Way Prop India</title>
+      <meta name="description" content="Watch 60-second RERA property walkthroughs, Tellapur & Kokapet corridor comparisons, and all-in flat cost breakdowns by The Way Prop India." />
+      <link rel="canonical" href="https://thewaypropindia.com/propshorts" />
+      <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-[#0B1120] text-white font-sans antialiased">
+      <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur border-b border-slate-800 px-4 py-3.5">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+          <a href="/" class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center">TW</div>
+            <span class="font-black text-sm sm:text-base">Prop<span class="text-amber-400">Shorts</span></span>
+          </a>
+          <div class="flex items-center gap-2">
+            <a href="/admin" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-amber-300 text-xs font-black">+ Add Video</a>
+            <a href="/" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">RERA Directory →</a>
+          </div>
+        </div>
+      </header>
+      <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-black uppercase">60-Second RERA Video Briefings</span>
+            <h1 class="text-xl sm:text-2xl font-black mt-1">Watch Real Corridor Tours & Cost Audits</h1>
+            <p class="text-xs text-slate-400 mt-0.5">Tap play on any video below and audit the project's official RERA cost sheet</p>
+          </div>
+          <a href="/" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black shrink-0 text-center">Download All-In Cost Sheets →</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {% for s in shorts %}
+          <article class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl flex flex-col justify-between">
+            <div class="aspect-[9/16] w-full bg-black">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/{{ s.embed_id }}?rel=0&modestbranding=1&playsinline=1"
+                title="{{ s.title }}"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="p-4 space-y-2.5">
+              <div class="flex items-center justify-between text-[10px] font-black">
+                <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 uppercase">{{ s.city }}</span>
+                <span class="text-slate-400">{{ s.created_at[:10] }}</span>
+              </div>
+              <h2 class="text-sm font-black text-white leading-snug">{{ s.title }}</h2>
+              <div class="flex items-center gap-2 pt-1">
+                <a href="/project/{{ s.project_slug or 'my-home-sayuk-tellapur' }}" class="flex-1 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-center text-xs font-black">Audit Cost Sheet →</a>
+                <a href="https://wa.me/?text={{ ('Watch this RERA briefing on The Way Prop India: ' + s.title + ' — https://thewaypropindia.com/propshorts')|urlencode }}" target="_blank" rel="noopener" class="px-3 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">Share</a>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </main>
+    </body>
+    </html>
+    """
+    return render_template_string(html, shorts=shorts)
 
 
 # =============================================================================
@@ -1447,7 +1557,7 @@ def advertise_page():
 
 
 # =============================================================================
-# REST API ENDPOINTS (LEADS, LIVE LISTINGS, HOT DEALS)
+# REST API ENDPOINTS (LEADS, LIVE LISTINGS, HOT DEALS, PROPSHORTS)
 # =============================================================================
 @app.route("/api/enquiry", methods=["POST"])
 def api_create_enquiry():
@@ -1532,8 +1642,15 @@ def api_hot_deals():
     return jsonify({"ok": True, "deals": [dict(r) for r in rows]})
 
 
+@app.route("/api/propshorts", methods=["GET"])
+def api_propshorts():
+    with get_db() as db:
+        rows = db.execute("SELECT * FROM prop_shorts ORDER BY id DESC LIMIT 50").fetchall()
+    return jsonify({"ok": True, "shorts": [dict(r) for r in rows]})
+
+
 # =============================================================================
-# ADMIN CRM DASHBOARD & CSV EXPORT
+# ADMIN CRM DASHBOARD, PROPSHORTS VIDEO PUBLISHER & CSV EXPORT
 # =============================================================================
 @app.route("/admin", methods=["GET", "POST"])
 @requires_admin_auth
@@ -1541,7 +1658,22 @@ def admin_dashboard():
     if request.method == "POST":
         action = request.form.get("action", "")
         with get_db() as db:
-            if action == "add_deal":
+            if action == "add_short":
+                title = request.form.get("title", "").strip()
+                city = request.form.get("city", "Hyderabad").strip()
+                video_url = request.form.get("video_url", "").strip()
+                project_slug = request.form.get("project_slug", "my-home-sayuk-tellapur").strip()
+                embed_id = extract_youtube_id(video_url)
+                if title and embed_id:
+                    db.execute(
+                        "INSERT INTO prop_shorts (created_at, title, city, video_url, embed_id, project_slug) VALUES (?, ?, ?, ?, ?, ?)",
+                        (datetime.utcnow().strftime("%Y-%m-%d %H:%M"), title, city, video_url, embed_id, project_slug),
+                    )
+            elif action == "delete_short":
+                row_id = request.form.get("row_id")
+                if row_id:
+                    db.execute("DELETE FROM prop_shorts WHERE id = ?", (row_id,))
+            elif action == "add_deal":
                 badge = request.form.get("badge", "HOT RERA OFFER").strip()
                 headline = request.form.get("headline", "").strip()
                 project_name = request.form.get("project_name", "").strip()
@@ -1567,6 +1699,7 @@ def admin_dashboard():
         enquiries = db.execute("SELECT * FROM enquiries ORDER BY id DESC LIMIT 200").fetchall()
         listings = db.execute("SELECT * FROM live_listings ORDER BY id DESC LIMIT 100").fetchall()
         deals = db.execute("SELECT * FROM hot_deals ORDER BY id DESC LIMIT 10").fetchall()
+        shorts = db.execute("SELECT * FROM prop_shorts ORDER BY id DESC LIMIT 50").fetchall()
 
     html = """
     <!DOCTYPE html>
@@ -1582,9 +1715,10 @@ def admin_dashboard():
         <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="text-base font-black">The Way Prop <span class="text-amber-400">India CRM</span></div>
-            <div class="text-[11px] text-slate-400">Leads: {{ enquiries|length }} • Live Listings: {{ listings|length }}</div>
+            <div class="text-[11px] text-slate-400">Leads: {{ enquiries|length }} • PropShorts: {{ shorts|length }} • Listings: {{ listings|length }}</div>
           </div>
           <div class="flex items-center gap-2">
+            <a href="/propshorts" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-amber-300 text-xs font-black">View PropShorts</a>
             <a href="/admin/export.csv" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black">Download CSV Leads</a>
             <a href="/" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">View Live Site →</a>
           </div>
@@ -1592,6 +1726,38 @@ def admin_dashboard():
       </header>
 
       <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+        <!-- PROPSHORTS VIDEO PUBLISHER -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-black text-amber-700 uppercase">YouTube Shorts / Video Briefing Publisher</span>
+              <h2 class="text-sm font-black">Publish New PropShort Video to <code>/propshorts</code></h2>
+            </div>
+            <a href="/propshorts" class="text-xs font-black text-emerald-700">Open Live Feed ↗</a>
+          </div>
+          <form method="POST" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+            <input type="hidden" name="action" value="add_short" />
+            <input name="title" required placeholder="Video Title (e.g. Tellapur vs Kokapet 2026)" class="sm:col-span-2 border border-slate-200 rounded-xl px-3 py-2 font-bold" />
+            <input name="video_url" required placeholder="YouTube Shorts URL (https://youtube.com/shorts/...)" class="border border-slate-200 rounded-xl px-3 py-2 font-bold" />
+            <input name="city" value="Hyderabad" placeholder="City" class="border border-slate-200 rounded-xl px-3 py-2 font-bold" />
+            <button type="submit" class="rounded-xl bg-amber-400 text-slate-950 font-black py-2 px-3">Publish Video →</button>
+          </form>
+          {% if shorts %}
+          <div class="divide-y divide-slate-100 text-xs pt-1">
+            {% for s in shorts %}
+            <div class="py-2 flex items-center justify-between gap-2">
+              <div class="truncate"><strong>{{ s.title }}</strong> <span class="text-slate-500">({{ s.city }} • ID: {{ s.embed_id }})</span></div>
+              <form method="POST">
+                <input type="hidden" name="action" value="delete_short" />
+                <input type="hidden" name="row_id" value="{{ s.id }}" />
+                <button type="submit" class="px-2 py-1 rounded bg-rose-50 text-rose-700 font-bold">Delete</button>
+              </form>
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+
         <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
           <div class="flex items-center justify-between">
             <h2 class="text-sm font-black">Publish Live Builder Hot Deal / Offer Ribbon</h2>
@@ -1685,7 +1851,7 @@ def admin_dashboard():
     </body>
     </html>
     """
-    return render_template_string(html, enquiries=enquiries, listings=listings, deals=deals)
+    return render_template_string(html, enquiries=enquiries, listings=listings, deals=deals, shorts=shorts)
 
 
 @app.route("/admin/export.csv")
