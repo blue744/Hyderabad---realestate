@@ -24,9 +24,14 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 8rem; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    :focus-visible { outline: 3px solid #fbbf24 !important; outline-offset: 2px !important; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -93,9 +98,10 @@
         </button>
       </div>
     </div>
+  </header>
 
-    <!-- 99ACRES-STYLE QUICK CATEGORY ICON BAR (WITH ACTIVE HIGHLIGHT STATES) -->
-    <div class="bg-white text-slate-800 border-b border-slate-200">
+  <!-- QUICK CATEGORY ICON BAR -->
+  <div class="bg-white text-slate-800 border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 grid grid-cols-5 gap-1 text-center">
         <button id="topNav-BUY" onclick="handleTopCategoryClick('BUY')" class="top-cat-btn flex flex-col items-center gap-1 group">
           <div class="top-cat-icon w-9 h-9 rounded-2xl bg-amber-400 text-slate-950 shadow-2xs flex items-center justify-center transition">
@@ -132,8 +138,7 @@
           <span class="top-cat-label text-[11px] font-bold text-slate-700">Auctions</span>
         </button>
       </div>
-    </div>
-  </header>
+  </div>
 
   <!-- SCROLLING HERO IMAGE CAROUSEL + FLOATING SEARCH BAR (99ACRES STYLE) -->
   <section id="top" class="relative">
@@ -177,6 +182,16 @@
 
     <!-- Auto-Scrolling & Swipeable Image Carousel Banner -->
     <div class="relative w-full h-56 sm:h-72 md:h-80 overflow-hidden bg-slate-900 select-none">
+      <div class="absolute inset-x-0 top-4 sm:top-6 z-10 px-4 sm:px-6 pointer-events-none">
+        <div class="max-w-7xl mx-auto">
+          <div class="inline-block rounded-2xl bg-slate-950/45 backdrop-blur-sm px-3.5 py-2.5 sm:px-5 sm:py-3 text-white shadow-lg">
+            <p class="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.16em] text-amber-300">The Way Prop India</p>
+            <h1 class="hidden sm:block text-2xl md:text-3xl font-black leading-tight mt-1">Find a home you can <span class="text-amber-300">verify.</span></h1>
+            <p class="hidden sm:block text-xs sm:text-sm font-semibold text-slate-100 mt-1">RERA checks, clear prices and smarter choices—all in one place.</p>
+            <p class="sm:hidden text-sm font-black leading-tight mt-0.5">Find a home you can verify.</p>
+          </div>
+        </div>
+      </div>
       <div id="heroCarouselTrack" class="flex w-full h-full overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth">
         <!-- Slide 1 -->
         <div onclick="openProjectModal(1)" class="cursor-pointer w-full h-full shrink-0 snap-center relative">
@@ -232,12 +247,12 @@
       </div>
     </div>
 
-    <!-- FLOATING ROUNDED SEARCH BOX OVERLAPPING CAROUSEL (99ACRES STYLE) -->
+    <!-- SEARCH VERIFIED HOMES -->
     <div class="relative z-20 max-w-4xl mx-auto px-3.5 sm:px-6 -mt-6 sm:-mt-8">
       <div class="bg-white rounded-2xl sm:rounded-3xl shadow-lg border border-slate-200/90 p-2.5 sm:p-3.5">
         <div class="flex items-center gap-2">
-          <div class="hidden sm:flex items-center gap-2 bg-slate-100 rounded-2xl px-3 py-2.5 shrink-0">
-            <select id="typeFilter" onchange="applyFilters()" class="bg-transparent text-xs font-black text-slate-900 focus:outline-none">
+          <div class="flex items-center gap-1 sm:gap-2 bg-slate-100 rounded-xl sm:rounded-2xl px-2 sm:px-3 py-2.5 shrink-0">
+            <select id="typeFilter" onchange="applyFilters()" aria-label="Property type" class="w-[82px] sm:w-auto bg-transparent text-[10px] sm:text-xs font-black text-slate-900 focus:outline-none">
               <option value="ALL">All Residential</option>
               <option value="Apartment">Apartments</option>
               <option value="Villa">Villas</option>
@@ -245,7 +260,7 @@
             </select>
           </div>
 
-          <div class="flex items-center gap-2.5 flex-1 px-2 py-1.5">
+          <div class="flex items-center gap-2.5 flex-1 min-w-0 px-2 py-1.5">
             <svg class="w-5 h-5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
             </svg>
@@ -253,8 +268,8 @@
               id="searchInput"
               type="text"
               oninput="handleSearchInput()"
-              placeholder='Search "Tellapur Hyderabad", Kokapet, Whitefield or Builder...'
-              class="w-full bg-transparent text-xs sm:text-sm font-bold text-slate-900 placeholder-slate-500 focus:outline-none"
+              placeholder="Search area, project or builder..."
+              class="w-full min-w-0 bg-transparent text-xs sm:text-sm font-bold text-slate-900 placeholder-slate-500 focus:outline-none"
             />
             <button id="clearSearchBtn" onclick="clearSearch()" class="hidden text-xs font-black text-slate-400 hover:text-slate-700 px-1">✕</button>
           </div>
@@ -310,7 +325,7 @@
   </section>
 
   <!-- FEATURE TABS BAR (CLEAN LABELS — NO EMOJIS) -->
-  <nav aria-label="Portal Sections" class="sticky top-[116px] sm:top-[128px] z-30 bg-white/95 backdrop-blur border-b border-slate-200 mt-4 shadow-2xs">
+  <nav aria-label="Portal Sections" class="sticky top-14 sm:top-16 z-30 bg-white/95 backdrop-blur border-b border-slate-200 mt-4 shadow-2xs">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
       <button onclick="switchMainTab('directory')" data-tab="directory" class="main-tab px-4 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap bg-[#0F172A] text-amber-400 shadow-2xs">
         RERA Directory (<span id="tabCountBadge">84</span>)
@@ -348,7 +363,7 @@
           </div>
           <span id="commuteActiveBadge" class="hidden px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-black"></span>
         </div>
-        <div id="commuteHubsStrip" class="flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="commuteHubsStrip" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5 pb-1"></div>
       </section>
 
       <!-- 2. EXPLORE POPULAR CITIES -->
@@ -361,8 +376,8 @@
           <button onclick="selectCity('ALL')" class="text-xs font-extrabold text-amber-700 hover:underline">All India →</button>
         </div>
 
-        <div class="flex items-start gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-2">
-          <button onclick="selectCity('Hyderabad'); document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="group flex flex-col items-center gap-2 shrink-0 w-24 sm:w-28 text-center">
+        <div class="grid grid-cols-3 lg:grid-cols-6 gap-x-2 gap-y-4 place-items-center pb-2">
+          <button onclick="selectCity('Hyderabad'); document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="group flex flex-col items-center gap-2 w-full text-center">
             <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-amber-400 group-hover:border-slate-900 shadow-sm transition bg-slate-100">
               <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&q=80" alt="Hyderabad" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" />
             </div>
@@ -372,7 +387,7 @@
             </div>
           </button>
 
-          <button onclick="selectCity('Bengaluru'); document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="group flex flex-col items-center gap-2 shrink-0 w-24 sm:w-28 text-center">
+          <button onclick="selectCity('Bengaluru'); document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="group flex flex-col items-center gap-2 w-full text-center">
             <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-slate-200 group-hover:border-amber-500 shadow-sm transition bg-slate-100">
               <img src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=400&q=80" alt="Bengaluru" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" />
             </div>
@@ -382,7 +397,7 @@
             </div>
           </button>
 
-          <button onclick="selectCity('Delhi NCR'); document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="group flex flex-col items-center gap-2 shrink-0 w-24 sm:w-28 text-center">
+          <button onclick="selectCity('Delhi NCR'); document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="group flex flex-col items-center gap-2 w-full text-center">
             <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-slate-200 group-hover:border-amber-500 shadow-sm transition bg-slate-100">
               <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&q=80" alt="Delhi NCR" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" />
             </div>
@@ -392,7 +407,7 @@
             </div>
           </button>
 
-          <button onclick="selectCity('Mumbai'); document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="group flex flex-col items-center gap-2 shrink-0 w-24 sm:w-28 text-center">
+          <button onclick="selectCity('Mumbai'); document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="group flex flex-col items-center gap-2 w-full text-center">
             <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-slate-200 group-hover:border-amber-500 shadow-sm transition bg-slate-100">
               <img src="https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?auto=format&fit=crop&w=400&q=80" alt="Mumbai" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" />
             </div>
@@ -402,7 +417,7 @@
             </div>
           </button>
 
-          <button onclick="selectCity('Chennai'); document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="group flex flex-col items-center gap-2 shrink-0 w-24 sm:w-28 text-center">
+          <button onclick="selectCity('Chennai'); document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="group flex flex-col items-center gap-2 w-full text-center">
             <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-slate-200 group-hover:border-amber-500 shadow-sm transition bg-slate-100">
               <img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=400&q=80" alt="Chennai" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" />
             </div>
@@ -412,7 +427,7 @@
             </div>
           </button>
 
-          <button onclick="selectCity('Pune'); document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="group flex flex-col items-center gap-2 shrink-0 w-24 sm:w-28 text-center">
+          <button onclick="selectCity('Pune'); document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="group flex flex-col items-center gap-2 w-full text-center">
             <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-slate-200 group-hover:border-amber-500 shadow-sm transition bg-slate-100">
               <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=400&q=80" alt="Pune" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" />
             </div>
@@ -437,7 +452,7 @@
           <span class="text-[11px] font-extrabold text-slate-400">4 Stories</span>
         </div>
 
-        <div id="propShortsStrip" class="flex items-stretch gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="propShortsStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-3 pb-1"></div>
       </section>
 
       <!-- CURATED COLLECTIONS CAROUSEL -->
@@ -450,8 +465,8 @@
           <span class="text-[11px] font-extrabold text-emerald-700">100% RERA Checked</span>
         </div>
 
-        <div class="flex items-stretch gap-3 overflow-x-auto no-scrollbar pb-1">
-          <button onclick="quickPresetFilter('TYPE', 'Apartment')" class="w-40 sm:w-52 shrink-0 rounded-2xl bg-amber-50/90 border border-amber-200/80 overflow-hidden text-left flex flex-col justify-between group shadow-2xs hover:border-amber-500 transition">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pb-1">
+          <button onclick="quickPresetFilter('TYPE', 'Apartment')" class="w-full rounded-2xl bg-amber-50/90 border border-amber-200/80 overflow-hidden text-left flex flex-col justify-between group shadow-2xs hover:border-amber-500 transition">
             <div class="p-3.5">
               <div class="text-sm sm:text-base font-black text-slate-900 leading-tight">Residential<br/>Apartment</div>
               <div id="catAptCount" class="text-[11px] font-bold text-slate-500 mt-1">80+ Properties</div>
@@ -459,7 +474,7 @@
             <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=500&q=80" alt="Residential Apartment" class="w-full h-24 sm:h-28 object-cover group-hover:scale-105 transition duration-500" />
           </button>
 
-          <button onclick="quickPresetFilter('TYPE', 'Villa')" class="w-40 sm:w-52 shrink-0 rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden text-left flex flex-col justify-between group shadow-2xs hover:border-amber-500 transition">
+          <button onclick="quickPresetFilter('TYPE', 'Villa')" class="w-full rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden text-left flex flex-col justify-between group shadow-2xs hover:border-amber-500 transition">
             <div class="p-3.5">
               <div class="text-sm sm:text-base font-black text-slate-900 leading-tight">Independent<br/>House / Villa</div>
               <div id="catVillaCount" class="text-[11px] font-bold text-slate-500 mt-1">15+ Properties</div>
@@ -467,7 +482,7 @@
             <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=500&q=80" alt="Independent House Villa" class="w-full h-24 sm:h-28 object-cover group-hover:scale-105 transition duration-500" />
           </button>
 
-          <button onclick="quickPresetFilter('TYPE', 'Plot')" class="w-40 sm:w-52 shrink-0 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 overflow-hidden text-left flex flex-col justify-between group shadow-2xs hover:border-amber-500 transition">
+          <button onclick="quickPresetFilter('TYPE', 'Plot')" class="w-full rounded-2xl bg-emerald-50/80 border border-emerald-200/80 overflow-hidden text-left flex flex-col justify-between group shadow-2xs hover:border-amber-500 transition">
             <div class="p-3.5">
               <div class="text-sm sm:text-base font-black text-slate-900 leading-tight">Residential<br/>Land / Plots</div>
               <div id="catPlotCount" class="text-[11px] font-bold text-slate-500 mt-1">10+ Properties</div>
@@ -475,7 +490,7 @@
             <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=500&q=80" alt="Residential Land Plots" class="w-full h-24 sm:h-28 object-cover group-hover:scale-105 transition duration-500" />
           </button>
 
-          <button onclick="quickPresetFilter('STATUS', 'Ready to Move')" class="w-40 sm:w-52 shrink-0 rounded-2xl bg-[#0F172A] border border-slate-800 overflow-hidden text-left flex flex-col justify-between group shadow-2xs hover:border-amber-400 transition">
+          <button onclick="quickPresetFilter('STATUS', 'Ready to Move')" class="w-full rounded-2xl bg-[#0F172A] border border-slate-800 overflow-hidden text-left flex flex-col justify-between group shadow-2xs hover:border-amber-400 transition">
             <div class="p-3.5">
               <div class="text-sm sm:text-base font-black text-amber-400 leading-tight">Ready to Move<br/>(0% GST)</div>
               <div class="text-[11px] font-bold text-slate-300 mt-1">Immediate Handover</div>
@@ -1885,7 +1900,7 @@
       { id: 15, name: 'My Home Ankura Villas', builder: 'My Home Constructions', city: 'Hyderabad', locality: 'Tellapur', zone: 'West', rera: 'P01100001425', type: 'Villa', config: '4 BHK Triplex Villa', area: '3,223 – 4,146 sq.ft', priceMin: 420, priceMax: 560, rateSqft: 12900, possession: 'Ready to Move', status: 'Ready to Move', amenities: 'Gated Luxury Villas, Private Lawn, 45000 sq.ft Clubhouse' },
       { id: 16, name: 'Rajapushpa Green Dale Villas', builder: 'Rajapushpa Properties', city: 'Hyderabad', locality: 'Tellapur', zone: 'West', rera: 'P01100001108', type: 'Villa', config: '4 & 5 BHK Villa', area: '4,020 – 5,480 sq.ft', priceMin: 540, priceMax: 740, rateSqft: 13200, possession: 'Ready to Move', status: 'Ready to Move', amenities: '42-Acre Villa Enclave, Private Home Theatre Provision, Spa' },
       { id: 17, name: 'Ananda Silicon Valley Plots', builder: 'Ananda Homes', city: 'Hyderabad', locality: 'Kollur ORR', zone: 'West', rera: 'P01100006810', type: 'Plot', config: 'HMDA & RERA Plots', area: '1,800 – 4,500 sq.ft', priceMin: 72, priceMax: 180, rateSqft: 4000, possession: 'Ready to Move', status: 'Ready to Move', amenities: 'HMDA Final Layout, Underground Cabling, Avenue Plantation' },
-      { id: 18, name: 'Candeur Crescent', builder: 'Candeur Developers', city: 'Hyderabad', locality: 'Serilingampally', zone: 'West', rera: 'P02400003915', type: 'Apartment', config: '3 BHK', area: '1,333 – 2,656 sq.ft', priceMin: 125, priceMax: 245, rateSqft: 9100, possession: 'Dec 2026', status: 'Nearing Possession', amenities: '50-Floor Sky Towers, Skywalk Bridge, Infinity Pool' },
+      { id: 18, name: 'Candeur Crescent', builder: 'Candeur Constructions', city: 'Hyderabad', locality: 'Serilingampally', zone: 'West', rera: 'P02500004515', type: 'Apartment', config: '3 BHK', area: '1,652 – 2,656 sq.ft', priceMin: 150, priceMax: 241, rateSqft: 9080, possession: 'Dec 2026', status: 'Nearing Possession', amenities: '62,000 sq.ft Clubhouse, Sky Pool, Gymnasium, Mini Theatre, Co-Working, Spa & Salon' },
 
       // BENGALURU
       { id: 21, name: 'Prestige Raintree Park', builder: 'Prestige Group', city: 'Bengaluru', locality: 'Whitefield Varthur', zone: 'East', rera: 'PRM/KA/RERA/1251/446/PR/270824/006981', type: 'Apartment', config: '3, 3.5 & 4 BHK', area: '2,005 – 3,700 sq.ft', priceMin: 245, priceMax: 455, rateSqft: 12100, possession: 'Dec 2028', status: 'New Launch', amenities: '21-Acre Township, Varthur Lakefront, Tech Park & Retail Mall' },
@@ -1913,7 +1928,29 @@
       // PUNE
       { id: 61, name: 'Lodha Giardino', builder: 'Lodha Group', city: 'Pune', locality: 'Kharadi', zone: 'East', rera: 'P52100047587', type: 'Apartment', config: '2, 3 & 4 BHK', area: '840 – 1,780 sq.ft', priceMin: 98, priceMax: 210, rateSqft: 11600, possession: 'Dec 2027', status: 'Under Construction', amenities: '5 Mins from EON IT Park & WTC, Riverside Promenade, Clubhouse' },
       { id: 62, name: 'Godrej River Royale', builder: 'Godrej Properties', city: 'Pune', locality: 'Mahalunge Hinjewadi', zone: 'West', rera: 'P52100052957', type: 'Apartment', config: '3 & 4 BHK', area: '1,688 – 2,304 sq.ft', priceMin: 165, priceMax: 228, rateSqft: 9800, possession: 'Mar 2029', status: 'New Launch', amenities: 'Mula-Mutha Riverfront, Balewadi High Street 8 Mins, Sky Lounge' },
-      { id: 63, name: 'Sobha Nesara', builder: 'Sobha Limited', city: 'Pune', locality: 'Chandni Chowk Kothrud', zone: 'West', rera: 'P52100020112', type: 'Apartment', config: '3 & 4 BHK', area: '1,480 – 2,250 sq.ft', priceMin: 185, priceMax: 280, rateSqft: 12400, possession: 'Ready to Move', status: 'Ready to Move', amenities: '0% GST Ready Handover, NDA Hills Backdrop, Infinity Pool' }
+      { id: 63, name: 'Sobha Nesara', builder: 'Sobha Limited', city: 'Pune', locality: 'Chandni Chowk Kothrud', zone: 'West', rera: 'P52100020112', type: 'Apartment', config: '3 & 4 BHK', area: '1,480 – 2,250 sq.ft', priceMin: 185, priceMax: 280, rateSqft: 12400, possession: 'Ready to Move', status: 'Ready to Move', amenities: '0% GST Ready Handover, NDA Hills Backdrop, Infinity Pool' },
+
+      // ADDITIONAL HYDERABAD PROJECTS
+      { id: 64, name: 'Candeur Lakescape', builder: 'Candeur Constructions', city: 'Hyderabad', locality: 'Kondapur', zone: 'West', rera: 'P02400005724', type: 'Apartment', config: '2, 2.5, 3 & 3.5 BHK', area: '1,296 – 2,416 sq.ft', priceMin: 124, priceMax: 230, rateSqft: 9471, possession: 'Dec 2028', status: 'Under Construction', amenities: '1,00,000 sq.ft Clubhouse, Swimming Pool, Tennis Court, Terrace Football Court, Jogging Track, Work Pods' },
+      { id: 65, name: 'Candeur Arbora', builder: 'Candeur Developers', city: 'Hyderabad', locality: 'Green Hills Road, Kukatpally', zone: 'North-West', rera: 'P02200011363', type: 'Apartment', config: '2.5 & 3 BHK', area: '1,550 – 2,205 sq.ft', priceMin: 122, priceMax: 189, rateSqft: 7899, possession: 'Sep 2031', status: 'New Launch', amenities: '136,000 sq.ft Clubhouse, Indoor Pool, Forest Central Park, Canopy Walkway, Pickleball & Tennis Courts' },
+      { id: 66, name: 'Vertex 33 West', builder: 'Vertex Homes', city: 'Hyderabad', locality: 'Nallagandla', zone: 'West', rera: 'P02400006931', type: 'Apartment', config: '2 & 3 BHK', area: '1,360 – 2,080 sq.ft', priceMin: 116, priceMax: 205, rateSqft: 8500, possession: 'Aug 2028', status: 'Under Construction', amenities: '38,000 sq.ft Club 33, Joy Scape Podium, Terrace Pool, Sky Cafeteria, Sports Courts & EV Charging' },
+      { id: 67, name: 'Vertex Viraat', builder: 'Vertex Homes', city: 'Hyderabad', locality: 'Miyapur', zone: 'North-West', rera: 'P02400005475', type: 'Apartment', config: '2 & 3 BHK', area: '1,340 – 2,080 sq.ft', priceMin: 107, priceMax: 177, rateSqft: 7611, possession: 'Oct 2028', status: 'Under Construction', amenities: 'Leisure Pool, Futsal Court, Cricket Pitch, Sports Courts, Yoga Decks, Pet Zone & Jogging Track' },
+      { id: 68, name: 'Vertex Kingston Park', builder: 'Vertex Homes', city: 'Hyderabad', locality: 'Nallagandla', zone: 'West', rera: 'P02400002807', type: 'Villa', config: '4 & 5 BHK Triplex Villa', area: '4,159 – 5,471 sq.ft', priceMin: 915, priceMax: 1204, rateSqft: 22000, possession: 'Apr 2027', status: 'Under Construction', amenities: '40-Acre Villa Township, 50,000 sq.ft Club Royale, Infinity Pool, Wellness Center, Sports Courts & Crèche' },
+      { id: 69, name: 'Trump Towers Hyderabad', builder: 'Tribeca + IRA Realty', city: 'Hyderabad', locality: 'Golden Mile Road, Kokapet', zone: 'West', rera: 'P02400010871', type: 'Apartment', config: '3.5 & 4 BHK', area: '3,600 – 5,800 sq.ft', priceMin: 504, priceMax: 1680, rateSqft: 15000, possession: 'May 2031', status: 'New Launch', amenities: '1.5 Lakh sq.ft Sky Clubhouse, Sky Bridge, Infinity Pool, Indoor Heated Pool, Private Lift Lobby, Spa & Salon' },
+      { id: 70, name: 'DSR The World', builder: 'DSR Group', city: 'Hyderabad', locality: 'Film Nagar, Jubilee Hills', zone: 'West', rera: 'P02500004638', type: 'Apartment', config: '4 & 5 BHK', area: '7,957 – 13,000 sq.ft', priceMin: 1148, priceMax: 1954, rateSqft: 15000, possession: 'May 2028', status: 'Under Construction', amenities: '1,50,000 sq.ft Clubhouse, Private Sky Pools, High-Street Retail, Spa, Preview Theatre & Concierge' },
+      { id: 71, name: 'DSR Skymarq', builder: 'DSR Builders & Developers', city: 'Hyderabad', locality: 'Puppalaguda / Financial District', zone: 'West', rera: 'P02400005887', type: 'Apartment', config: '4 BHK', area: '3,999 – 5,454 sq.ft', priceMin: 440, priceMax: 600, rateSqft: 11300, possession: 'May 2028', status: 'Under Construction', amenities: '45-Storey Towers, Luxury Clubhouse, Pool, Gymnasium, Spa, Banquet Hall & Business Lounge' },
+      { id: 72, name: 'DSR The Classe', builder: 'DSR Infrastructure', city: 'Hyderabad', locality: 'Kokapet / Narsingi', zone: 'West', rera: 'P02400001671', type: 'Apartment', config: '3 & 4 BHK', area: '2,552 – 3,939 sq.ft', priceMin: 268, priceMax: 420, rateSqft: 11750, possession: 'Ready to Move', status: 'Ready to Move', amenities: 'Multi-Level Clubhouse, Swimming Pool, Gymnasium, Yoga Studio, Banquet Hall & Landscaped Greens' },
+      { id: 73, name: 'DSR Valar', builder: 'DSR Infrastructure', city: 'Hyderabad', locality: 'Kokapet', zone: 'West', rera: 'P02400005583', type: 'Apartment', config: '4 BHK', area: '3,242 – 4,090 sq.ft', priceMin: 324, priceMax: 409, rateSqft: 10000, possession: 'Aug 2027', status: 'Under Construction', amenities: 'Exclusive Clubhouse, Swimming Pool, Gymnasium, Multipurpose Hall, Indoor Lounge & EV Charging' },
+      { id: 74, name: 'DSR Altitudes', builder: 'DSR Builders & Developers', city: 'Hyderabad', locality: 'Osman Nagar / Tellapur', zone: 'West', rera: 'P01100009092', type: 'Apartment', config: '3 BHK', area: '2,277 sq.ft', priceMin: 173, priceMax: 189, rateSqft: 8125, possession: 'Oct 2029', status: 'Under Construction', amenities: '50,000–60,000 sq.ft Clubhouse, Pool, Gymnasium, Sports Courts, Jogging Track & 75%+ Open Space' },
+      { id: 75, name: 'DSR Ciel', builder: 'DSR Prime Spaces (DSR Group)', city: 'Hyderabad', locality: 'Gopanpally', zone: 'West', rera: 'P02400010929', type: 'Apartment', config: '3 BHK', area: '1,905 – 2,800 sq.ft', priceMin: 182, priceMax: 266, rateSqft: 9550, possession: 'May 2031', status: 'New Launch', amenities: '1,00,000 sq.ft Clubhouse, Swimming Pool, Sports Courts, Co-Working Area, Library, Pet Park & Amphitheatre' },
+      { id: 76, name: 'DSR Hyven', builder: 'DSR Builders & Developers', city: 'Hyderabad', locality: 'Premavathipet, Rajendra Nagar', zone: 'South', rera: 'P02400011220', type: 'Apartment', config: '3 & 4 BHK', area: '3,033 – 3,999 sq.ft', priceMin: 249, priceMax: 328, rateSqft: 8199, possession: 'Jul 2031', status: 'New Launch', amenities: '50,000 sq.ft Clubhouse, Swimming Pool, Fitness Center, Landscaped Podium, Walking Track & Double-Height Lobbies' },
+      { id: 77, name: 'DSR Infinity', builder: 'DSR Infrastructure', city: 'Hyderabad', locality: 'Madinaguda', zone: 'West', rera: 'P02400011218', type: 'Apartment', config: '2, 2.5, 3, 3.5 & 4 BHK', area: '1,450 – 3,033 sq.ft', priceMin: 129, priceMax: 273, rateSqft: 9020, possession: 'Jul 2031', status: 'New Launch', amenities: 'Dedicated Clubhouse, Gymnasium, Indoor Games, Jogging Track, Children’s Play Area & 24/7 Security' },
+      { id: 78, name: 'Aparna Sarovar Towers', builder: 'Aparna Constructions', city: 'Hyderabad', locality: 'Nallagandla', zone: 'West', rera: 'P02400007148', type: 'Apartment', config: '3 & 4 BHK', area: '2,878 – 3,700 sq.ft', priceMin: 316, priceMax: 407, rateSqft: 11000, possession: 'Aug 2028', status: 'Under Construction', amenities: '52,932 sq.ft Clubhouse, Swimming Pool, Badminton & Squash Courts, Tennis Court, Pet Park & Party Lawn' },
+      { id: 79, name: 'Aparna CyberZed', builder: 'Aparna Constructions and Estates Pvt Ltd', city: 'Hyderabad', locality: 'Osman Nagar', zone: 'West', rera: 'P01100011037', type: 'Apartment', config: '3 BHK', area: '1,471 – 2,001 sq.ft', priceMin: 124, priceMax: 168, rateSqft: 8399, possession: 'May 2031', status: 'New Launch', amenities: '44,918 sq.ft Clubhouse, IGBC Gold Pre-Certified, Swimming Pool, Pickleball & Squash Courts, Preview Theatre & EV Charging' },
+      { id: 80, name: 'The Trilight', builder: 'De Blueoak & P Mangatram (The Trilight)', city: 'Hyderabad', locality: 'Golden Mile, Kokapet', zone: 'West', rera: 'P02400005390', type: 'Apartment', config: '3, 4 & 5 BHK', area: '2,888 – 11,333 sq.ft', priceMin: 361, priceMax: 1416, rateSqft: 12500, possession: 'Oct 2027', status: 'Under Construction', amenities: 'Three Clubhouses, Infinity Pool, Private Lifts, Private Theatre, Banquet Hall, Technogym, Spa & Co-Working Lounge' },
+      { id: 81, name: 'The Trilight Rise With 9', builder: 'De Blueoak & P Mangatram (The Trilight)', city: 'Hyderabad', locality: 'Neopolis, Kokapet', zone: 'West', rera: 'P02400009942', type: 'Apartment', config: '2, 3, 4 & 5 BHK', area: '2,111 – 5,777 sq.ft', priceMin: 258, priceMax: 783, rateSqft: 11555, possession: 'May 2030', status: 'New Launch', amenities: '4-Floor SkyBridge Clubhouse, Rooftop Infinity Pool, Sky Deck, Triple-Height Lobby, Wellness Zone & EV Charging' },
+      { id: 82, name: 'Brigade Gateway Neopolis', builder: 'Brigade Group', city: 'Hyderabad', locality: 'Neopolis, Kokapet', zone: 'West', rera: 'P02400009142', type: 'Apartment', config: '3, 4 & 5 BHK', area: '3,067 – 9,859 sq.ft', priceMin: 490, priceMax: 1550, rateSqft: 15800, possession: 'Dec 2029', status: 'New Launch', amenities: '50,000+ sq.ft Clubhouse, 33rd-Floor Oasis Deck, Pool, Gymnasium, Sports Courts, Mini Theatre, Co-Working & Integrated Retail' },
+      { id: 83, name: 'Brigade Barcelona', builder: 'Brigade Group', city: 'Hyderabad', locality: 'Neopolis Phase III, Kokapet', zone: 'West', rera: 'P02400011156', type: 'Apartment', config: '3, 3.5 & 4 BHK', area: '2,785 – 4,000 sq.ft', priceMin: 387, priceMax: 579, rateSqft: 13870, possession: 'Jul 2031', status: 'New Launch', amenities: '5-Level Clubhouse, Heated Infinity Pool, Rooftop Sky Lounge, Tennis, Pickleball & Basketball Courts, Pet Park & Amphitheatre' }
     ];
 
     const AUCTIONS = [
@@ -2136,9 +2173,9 @@
           return `
             <div onclick="document.getElementById('advisorModal').classList.add('hidden'); openProjectModal(${p.id})" class="cursor-pointer p-3.5 rounded-2xl bg-slate-50 hover:bg-amber-50/70 border border-slate-200 hover:border-amber-500 transition flex items-center justify-between gap-3">
               <div class="min-w-0">
-                <div class="text-[10px] font-black text-emerald-700">✓ RERA: ${p.rera} • ${p.status}</div>
-                <div class="text-sm font-black text-slate-900 truncate">${p.name}</div>
-                <div class="text-[11px] text-slate-500 truncate">${p.locality}, ${p.city} • ${p.config} • Rent: ${rentInfo.monthlyRent}</div>
+                <div class="text-[10px] font-black text-emerald-700">✓ RERA: ${escapeHtml(p.rera)} • ${escapeHtml(p.status)}</div>
+                <div class="text-sm font-black text-slate-900 truncate">${escapeHtml(p.name)}</div>
+                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(p.locality)}, ${escapeHtml(p.city)} • ${escapeHtml(p.config)} • Rent: ${rentInfo.monthlyRent}</div>
               </div>
               <div class="text-right shrink-0">
                 <div class="text-xs font-black text-slate-900">${formatLakhs(p.priceMin)}</div>
@@ -2162,6 +2199,51 @@
 
     function slugify(str) {
       return String(str || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[char]);
+    }
+
+    function normalizeLiveListing(item) {
+      if (!item || typeof item !== 'object') return null;
+
+      const id = Number(item.id);
+      const priceMin = Number(item.priceMin);
+      const priceMax = Number(item.priceMax);
+      const rateSqft = Number(item.rateSqft);
+      if (
+        !Number.isSafeInteger(id) || id <= 0 ||
+        !Number.isFinite(priceMin) || priceMin < 0 ||
+        !Number.isFinite(priceMax) || priceMax < priceMin ||
+        !Number.isFinite(rateSqft) || rateSqft < 0
+      ) return null;
+
+      const text = key => typeof item[key] === 'string' ? item[key] : '';
+      return {
+        id,
+        name: text('name'),
+        builder: text('builder'),
+        city: text('city'),
+        locality: text('locality'),
+        zone: text('zone'),
+        rera: text('rera'),
+        type: text('type'),
+        config: text('config'),
+        area: text('area'),
+        priceMin,
+        priceMax,
+        rateSqft,
+        possession: text('possession'),
+        status: text('status'),
+        amenities: text('amenities')
+      };
     }
 
     function computeAllIn(p) {
@@ -2641,7 +2723,7 @@
       const strip = document.getElementById('propShortsStrip');
       if (!strip) return;
       strip.innerHTML = PROPSHORTS_DATA.map(s => `
-        <button onclick="openPropShort(${s.id})" class="w-44 sm:w-52 shrink-0 rounded-2xl overflow-hidden bg-slate-900 text-white relative h-56 text-left flex flex-col justify-between p-3.5 group shadow-sm border border-slate-800 hover:border-amber-400 transition">
+        <button onclick="openPropShort(${s.id})" class="w-full rounded-2xl overflow-hidden bg-slate-900 text-white relative h-56 text-left flex flex-col justify-between p-3.5 group shadow-sm border border-slate-800 hover:border-amber-400 transition">
           <img src="${s.img}" alt="${s.title}" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-105 transition duration-500" />
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-slate-950/30"></div>
           <div class="relative z-10 flex items-center justify-between">
@@ -2718,7 +2800,7 @@
       strip.innerHTML = hubs.map((h, idx) => {
         const active = state.commuteHubName === h.hub;
         return `
-          <button onclick="selectCommuteHub(${idx})" class="w-56 sm:w-64 shrink-0 text-left p-3.5 rounded-2xl border transition ${
+          <button onclick="selectCommuteHub(${idx})" class="w-full text-left p-3.5 rounded-2xl border transition ${
             active
               ? 'bg-[#0F172A] text-white border-amber-400 shadow-sm'
               : 'bg-slate-50 hover:bg-amber-50/70 text-slate-900 border-slate-200 hover:border-amber-400'
@@ -2949,11 +3031,11 @@
             <div onclick="openProjectModal(${p.id})" class="cursor-pointer w-64 sm:w-72 shrink-0 bg-white rounded-2xl border border-slate-200 hover:border-amber-500 p-3.5 shadow-2xs transition flex flex-col justify-between space-y-2.5">
               <div class="space-y-1">
                 <div class="flex items-center justify-between gap-1">
-                  <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-black">✓ ${p.rera.slice(0, 14)}</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-black">✓ ${escapeHtml(p.rera.slice(0, 14))}</span>
                   <span class="text-[10px] font-extrabold text-amber-700">${rentInfo.yieldPct}</span>
                 </div>
-                <div class="text-sm font-black text-slate-900 truncate pt-0.5">${p.name}</div>
-                <div class="text-[11px] text-slate-500 truncate">${p.builder} • ${p.locality}</div>
+                <div class="text-sm font-black text-slate-900 truncate pt-0.5">${escapeHtml(p.name)}</div>
+                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(p.builder)} • ${escapeHtml(p.locality)}</div>
               </div>
               <div class="flex items-center justify-between pt-2 border-t border-slate-100">
                 <div>
@@ -2986,7 +3068,7 @@
               return `
                 <div class="w-60 sm:w-64 shrink-0 bg-white rounded-2xl border border-slate-200 hover:border-amber-500 overflow-hidden shadow-2xs transition flex flex-col justify-between">
                   <div class="relative h-36 bg-slate-900">
-                    <img onclick="openProjectModal(${p.id})" src="${imgUrl}" alt="${p.name}" class="cursor-pointer w-full h-full object-cover hover:scale-105 transition duration-500" />
+                    <img onclick="openProjectModal(${p.id})" src="${imgUrl}" alt="${escapeHtml(p.name)}" class="cursor-pointer w-full h-full object-cover hover:scale-105 transition duration-500" />
                     <button onclick="toggleSaveProject(${p.id})" aria-label="Save" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-950/65 text-white flex items-center justify-center text-sm backdrop-blur">
                       ${isSaved ? '♥' : '♡'}
                     </button>
@@ -2995,10 +3077,10 @@
                     </span>
                   </div>
                   <div onclick="openProjectModal(${p.id})" class="cursor-pointer p-3 space-y-1">
-                    <div class="text-xs sm:text-sm font-black text-slate-900 truncate">${p.name}</div>
-                    <div class="text-[11px] text-slate-500 truncate">${p.config} • ${p.locality}, ${p.city}</div>
+                    <div class="text-xs sm:text-sm font-black text-slate-900 truncate">${escapeHtml(p.name)}</div>
+                    <div class="text-[11px] text-slate-500 truncate">${escapeHtml(p.config)} • ${escapeHtml(p.locality)}, ${escapeHtml(p.city)}</div>
                     <div class="pt-1 flex items-center justify-between text-[11px] font-extrabold text-amber-700">
-                      <span>${p.status}</span>
+                      <span>${escapeHtml(p.status)}</span>
                       <span>View Details →</span>
                     </div>
                   </div>
@@ -3016,12 +3098,12 @@
           const trust = BUILDER_TRUST_SCORES[b] || { score: '95% On-Time', projects: 'RERA Verified' };
           const initials = b.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
           return `
-            <button onclick="quickSearchCorridor('${b.replace(/'/g, "\\'")}')" class="group flex flex-col items-center gap-1.5 shrink-0 w-28 text-center">
+            <button onclick="quickSearchCorridor(${escapeHtml(JSON.stringify(b))})" class="group flex flex-col items-center gap-1.5 shrink-0 w-28 text-center">
               <div class="w-16 h-16 rounded-full bg-[#0F172A] text-amber-400 border-2 border-amber-400/60 group-hover:border-amber-400 font-black text-base flex items-center justify-center shadow-sm transition">
-                ${initials}
+                ${escapeHtml(initials)}
               </div>
-              <div class="text-xs font-black text-slate-900 line-clamp-1 w-full group-hover:text-amber-700">${b}</div>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[9px] font-black">${trust.score}</span>
+              <div class="text-xs font-black text-slate-900 line-clamp-1 w-full group-hover:text-amber-700">${escapeHtml(b)}</div>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[9px] font-black">${escapeHtml(trust.score)}</span>
             </button>
           `;
         }).join('');
@@ -3035,8 +3117,8 @@
             <div class="flex items-center gap-3 min-w-0">
               <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-900 font-black text-xs flex items-center justify-center shrink-0">${i + 1}</span>
               <div class="min-w-0">
-                <div class="text-xs sm:text-sm font-black text-slate-900 truncate">${p.locality} • ${p.name}</div>
-                <div class="text-[11px] text-slate-500 truncate">${p.builder}</div>
+                <div class="text-xs sm:text-sm font-black text-slate-900 truncate">${escapeHtml(p.locality)} • ${escapeHtml(p.name)}</div>
+                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(p.builder)}</div>
               </div>
             </div>
             <div class="text-right shrink-0">
@@ -3142,12 +3224,12 @@
             <div>
               <!-- Project Visual Header -->
               <div class="relative h-40 bg-slate-900 overflow-hidden group">
-                <img onclick="openProjectModal(${p.id})" src="${coverImg}" alt="${p.name}" loading="lazy" class="cursor-pointer w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <img onclick="openProjectModal(${p.id})" src="${coverImg}" alt="${escapeHtml(p.name)}" loading="lazy" class="cursor-pointer w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none"></div>
 
                 <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
                   <span class="px-2.5 py-1 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black shadow-xs truncate max-w-[65%]">
-                    ✓ RERA: ${p.rera}
+                    ✓ RERA: ${escapeHtml(p.rera)}
                   </span>
                   <div class="flex items-center gap-1.5 shrink-0">
                     <button onclick="toggleCompare(${p.id})" class="px-2.5 py-1 rounded-full text-[10px] font-black backdrop-blur shadow-xs ${isCompared ? 'bg-amber-400 text-slate-950' : 'bg-slate-950/70 text-white hover:bg-slate-900'}">
@@ -3161,21 +3243,21 @@
 
                 <div onclick="openProjectModal(${p.id})" class="cursor-pointer absolute bottom-2.5 left-3 right-3 flex items-end justify-between text-white">
                   <div class="min-w-0">
-                    <div class="text-[10px] font-extrabold text-amber-300 uppercase tracking-wider">${p.status} • Handover ${p.possession}</div>
-                    <h3 class="text-base font-black truncate">${p.name}</h3>
+                    <div class="text-[10px] font-extrabold text-amber-300 uppercase tracking-wider">${escapeHtml(p.status)} • Handover ${escapeHtml(p.possession)}</div>
+                    <h3 class="text-base font-black truncate">${escapeHtml(p.name)}</h3>
                   </div>
-                  <span class="px-2 py-0.5 rounded bg-white/15 backdrop-blur text-[10px] font-extrabold shrink-0">${p.type}</span>
+                  <span class="px-2 py-0.5 rounded bg-white/15 backdrop-blur text-[10px] font-extrabold shrink-0">${escapeHtml(p.type)}</span>
                 </div>
               </div>
 
               <!-- Project Financial & RERA Audit Body -->
               <div class="p-4 space-y-2.5">
                 <div onclick="openProjectModal(${p.id})" class="cursor-pointer text-xs text-slate-600 font-bold truncate">
-                  By ${p.builder} • <span class="text-slate-900">${p.locality}, ${p.city}</span>
+                  By ${escapeHtml(p.builder)} • <span class="text-slate-900">${escapeHtml(p.locality)}, ${escapeHtml(p.city)}</span>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-extrabold">
-                  <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800">${p.config}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800">${escapeHtml(p.config)}</span>
                   <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800">0 RERA Extensions</span>
                   <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200">Rent: ${rentInfo.monthlyRent} (${rentInfo.yieldPct})</span>
                 </div>
@@ -3288,7 +3370,7 @@
 
       const rawAmenities = (p.amenities || '').split(/,\s+(?=[A-Za-z0-9])/);
       document.getElementById('modalAmenitiesPills').innerHTML = rawAmenities.map(am => `
-        <span class="px-3 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-slate-800 font-bold text-[11px]">✓ ${am.trim()}</span>
+        <span class="px-3 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-slate-800 font-bold text-[11px]">✓ ${escapeHtml(am.trim())}</span>
       `).join('');
 
       document.getElementById('modalCostBase').textContent = formatLakhs(allIn.base);
@@ -3311,7 +3393,7 @@
 
       const reqSel = document.getElementById('enqRequirement');
       reqSel.innerHTML = `
-        <option value="Interested in: ${p.config}">Interested in: ${p.config}</option>
+        <option value="Interested in: ${escapeHtml(p.config)}">Interested in: ${escapeHtml(p.config)}</option>
         <option value="Request Official RERA Brochure & Floor Plans">Request Official RERA Brochure & Floor Plans</option>
         <option value="Book Private Site Visit">Book Private Site Visit</option>
         <option value="Request All-In Payment Schedule">Request All-In Payment Schedule</option>
@@ -3414,7 +3496,7 @@
       box.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs space-y-1';
       box.innerHTML = `
         <div class="font-black text-emerald-800">✓ Official Spam-Shield Enquiry Logged!</div>
-        <p class="text-[11px]">Your request for <strong>${p.name}</strong> has been sent directly to our RERA Desk (${slot}).</p>
+        <p class="text-[11px]">Your request for <strong>${escapeHtml(p.name)}</strong> has been sent directly to our RERA Desk (${escapeHtml(slot)}).</p>
       `;
     }
 
@@ -3560,7 +3642,7 @@
       resBox.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs space-y-1';
       resBox.innerHTML = `
         <div class="font-black text-emerald-800">✓ VIP Site Visit Pass Confirmed!</div>
-        <p class="text-[11px]">Your Experience Center pass for <strong>${p.name}</strong> (${day}, ${slot}) has been sent to <strong>${phone}</strong>.</p>
+        <p class="text-[11px]">Your Experience Center pass for <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(day)}, ${escapeHtml(slot)}) has been sent to <strong>${escapeHtml(phone)}</strong>.</p>
       `;
     }
 
@@ -3771,9 +3853,10 @@
       const numMatch = price.replace(/[^0-9.]/g, '');
       let numericLakhs = parseFloat(numMatch) || 85;
       if (price.toLowerCase().includes('cr') && numericLakhs < 50) numericLakhs *= 100;
+      if (!Number.isFinite(numericLakhs) || numericLakhs <= 0) numericLakhs = 85;
       const parts = configArea.split('•');
 
-      const liveCard = createdItem || {
+      const fallbackCard = {
         id: 10000 + Math.floor(Date.now() % 90000),
         name: title,
         builder: `${name} (${role})`,
@@ -3793,8 +3876,9 @@
         postedAgo: 'Just now',
         amenities: `Direct Contact: ${name}, Zero Brokerage, Verified Live Listing`
       };
+      const liveCard = normalizeLiveListing(createdItem) || normalizeLiveListing(fallbackCard);
 
-      if (!PROJECTS.some(p => p.id === liveCard.id)) {
+      if (liveCard && !PROJECTS.some(p => p.id === liveCard.id)) {
         PROJECTS.unshift(liveCard);
       }
       renderDiscoverySections();
@@ -3817,7 +3901,7 @@
       resBox.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs space-y-2';
       resBox.innerHTML = `
         <div class="font-black text-emerald-800">✓ Published Live in Recommended Properties!</div>
-        <p class="text-[11px]">Your property <strong>${title}</strong> (${price}) is now live on the homepage for all ${city} buyers.</p>
+        <p class="text-[11px]">Your property <strong>${escapeHtml(title)}</strong> (${escapeHtml(price)}) is now live on the homepage for all ${escapeHtml(city)} buyers.</p>
         <button type="button" onclick="document.getElementById('postPropertyModal').classList.add('hidden'); document.getElementById('recommendedRowsWrap').scrollIntoView({behavior:'smooth'})" class="px-3 py-1.5 rounded-lg bg-[#0F172A] text-amber-400 font-black text-[11px]">
           View My Live Card Now →
         </button>
@@ -4041,8 +4125,8 @@
         ? savedProjects.map(p => `
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
               <div>
-                <div class="font-extrabold text-slate-900">${p.name}</div>
-                <div class="text-[11px] text-slate-500">${p.locality}, ${p.city} • ${formatLakhs(p.priceMin)}</div>
+                <div class="font-extrabold text-slate-900">${escapeHtml(p.name)}</div>
+                <div class="text-[11px] text-slate-500">${escapeHtml(p.locality)}, ${escapeHtml(p.city)} • ${formatLakhs(p.priceMin)}</div>
               </div>
               <button onclick="document.getElementById('activityModal').classList.add('hidden'); openProjectModal(${p.id})" class="px-3 py-1.5 rounded-lg bg-[#0F172A] text-amber-400 font-bold text-[11px]">Open</button>
             </div>
@@ -4111,16 +4195,16 @@
       if (!items.length) return;
 
       const rows = [
-        { label: 'Builder', fn: p => p.builder },
-        { label: 'City & Locality', fn: p => `${p.locality}, ${p.city}` },
-        { label: 'RERA ID', fn: p => `<span class="text-emerald-700 font-extrabold">${p.rera}</span>` },
+        { label: 'Builder', fn: p => escapeHtml(p.builder) },
+        { label: 'City & Locality', fn: p => `${escapeHtml(p.locality)}, ${escapeHtml(p.city)}` },
+        { label: 'RERA ID', fn: p => `<span class="text-emerald-700 font-extrabold">${escapeHtml(p.rera)}</span>` },
         { label: 'RERA Delay Audit', fn: () => `<span class="text-emerald-700 font-black">✓ 0 Extensions</span>` },
         { label: 'Expected Rent & Yield', fn: p => { const r = computeRentalYield(p); return `<span class="text-emerald-700 font-bold">${r.monthlyRent} (${r.yieldPct})</span>`; } },
         { label: 'Price Range', fn: p => `<span class="font-black text-slate-900">${formatLakhs(p.priceMin)} – ${formatLakhs(p.priceMax)}</span>` },
         { label: 'Asking Rate', fn: p => `₹${p.rateSqft.toLocaleString('en-IN')}/sq.ft` },
         { label: 'Est. All-In Entry Cost', fn: p => `<span class="text-amber-700 font-black">${formatLakhs(computeAllIn(p).total)}</span>` },
-        { label: 'Possession', fn: p => `${p.status} (${p.possession})` },
-        { label: 'Key Highlights', fn: p => p.amenities }
+        { label: 'Possession', fn: p => `${escapeHtml(p.status)} (${escapeHtml(p.possession)})` },
+        { label: 'Key Highlights', fn: p => escapeHtml(p.amenities) }
       ];
 
       document.getElementById('compareModalBody').innerHTML = `
@@ -4128,7 +4212,7 @@
           <thead>
             <tr class="border-b border-slate-200 bg-slate-50">
               <th class="p-3 font-extrabold text-slate-500 w-36">Parameter</th>
-              ${items.map(p => `<th class="p-3 font-black text-slate-900 text-sm">${p.name}</th>`).join('')}
+              ${items.map(p => `<th class="p-3 font-black text-slate-900 text-sm">${escapeHtml(p.name)}</th>`).join('')}
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100">
@@ -4299,8 +4383,9 @@
           const data = await res.json();
           if (data && Array.isArray(data.listings)) {
             data.listings.forEach(item => {
-              if (!PROJECTS.some(p => p.id === item.id)) {
-                PROJECTS.unshift(item);
+              const listing = normalizeLiveListing(item);
+              if (listing && !PROJECTS.some(p => p.id === listing.id)) {
+                PROJECTS.unshift(listing);
               }
             });
             renderDiscoverySections();
@@ -4331,6 +4416,9 @@
         }
       } catch (err) {}
     }
+
+    let heroSlideIndex = 0;
+    let heroCarouselTimer = null;
 
     (function initPortal() {
       const params = new URLSearchParams(window.location.search);
@@ -4369,9 +4457,6 @@
       loadLiveDatabaseListings();
       startHeroCarousel();
     })();
-
-    let heroSlideIndex = 0;
-    let heroCarouselTimer = null;
 
     function handleTopCategoryClick(mode) {
       document.querySelectorAll('.top-cat-btn').forEach(btn => {
