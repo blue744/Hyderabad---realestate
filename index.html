@@ -1328,7 +1328,13 @@
 
       <div id="projectModalScroll" class="p-4 sm:p-5 overflow-y-auto space-y-5 text-xs">
         <div id="modalSecOverview" class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 text-white relative">
-          <img id="modalHeroImg" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1000&q=80" alt="Project View" class="w-full h-44 sm:h-52 object-cover opacity-75" />
+          <div class="relative bg-slate-950">
+            <img id="modalHeroImg" alt="" class="hidden w-full h-44 sm:h-60 object-cover" />
+            <div id="modalPhotoStatus" role="status" aria-live="polite" class="h-44 sm:h-60 flex items-center justify-center px-5 text-center text-xs sm:text-sm font-bold text-slate-300">
+              Loading project photos…
+            </div>
+          </div>
+          <div id="modalPhotoThumbs" class="hidden gap-2 overflow-x-auto bg-slate-950 px-3 py-2 no-scrollbar"></div>
           <div class="p-4 bg-gradient-to-t from-slate-950 via-slate-900/95 to-slate-900/80 space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span id="modalStatusPill" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase">Under Construction</span>
@@ -3451,6 +3457,148 @@
     // =========================================================================
     // PROJECT DETAIL MODAL & ENQUIRY HANDLERS
     // =========================================================================
+    const PROJECT_PHOTO_CACHE = new Map();
+    let modalProjectPhotos = [];
+    let modalPhotoFailedIndexes = new Set();
+
+    function getProjectPhotoPageSlugs(project) {
+      const toSlug = value => value
+        .toLowerCase()
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+      return [...new Set([
+        toSlug(project.name),
+        toSlug(`${project.name} ${project.locality}`),
+        toSlug(`${project.name} ${project.city}`)
+      ].filter(Boolean))];
+    }
+
+    async function fetchProjectPhotos(project) {
+      for (const slug of getProjectPhotoPageSlugs(project)) {
+        for (const pagePath of [`/projects/${slug}.html`, `/${slug}.html`]) {
+          let response;
+          try {
+            response = await fetch(pagePath, { headers: { Accept: 'text/html' } });
+          } catch (error) {
+            throw new Error(`Unable to load the project photo page ${pagePath}.`, { cause: error });
+          }
+          if (response.status === 404) continue;
+          if (!response.ok) throw new Error(`Project photo page ${pagePath} returned ${response.status}.`);
+
+          const html = await response.text();
+          const page = new DOMParser().parseFromString(html, 'text/html');
+          const pageUrl = response.url || new URL(pagePath, window.location.origin).href;
+          const photos = [];
+          const seenUrls = new Set();
+          for (const node of page.querySelectorAll('meta[property="og:image"], img.hero, .thumbs img')) {
+            const rawUrl = node.getAttribute('content') || node.getAttribute('src');
+            if (!rawUrl) continue;
+            let photoUrl;
+            try {
+              photoUrl = new URL(rawUrl, pageUrl);
+            } catch {
+              continue;
+            }
+            if (!['http:', 'https:'].includes(photoUrl.protocol) || seenUrls.has(photoUrl.href)) continue;
+            seenUrls.add(photoUrl.href);
+            photos.push({
+              src: photoUrl.href,
+              alt: node.getAttribute('alt') || project.name
+            });
+          }
+          if (photos.length) return photos.slice(0, 6);
+        }
+      }
+      return [];
+    }
+
+    function getProjectPhotos(project) {
+      if (!PROJECT_PHOTO_CACHE.has(project.id)) {
+        const request = fetchProjectPhotos(project).catch(error => {
+          PROJECT_PHOTO_CACHE.delete(project.id);
+          throw error;
+        });
+        PROJECT_PHOTO_CACHE.set(project.id, request);
+      }
+      return PROJECT_PHOTO_CACHE.get(project.id);
+    }
+
+    function selectProjectModalPhoto(index) {
+      const projectId = state.activeProjectId;
+      const photo = modalProjectPhotos[index];
+      if (!photo || !projectId) return;
+
+      const image = document.getElementById('modalHeroImg');
+      const status = document.getElementById('modalPhotoStatus');
+      const thumbs = document.getElementById('modalPhotoThumbs');
+      modalPhotoFailedIndexes.add(index);
+      status.textContent = 'Loading project photo…';
+      status.classList.remove('hidden');
+      image.classList.add('hidden');
+      image.alt = photo.alt;
+
+      thumbs.querySelectorAll('button').forEach((button, buttonIndex) => {
+        button.classList.toggle('border-amber-400', buttonIndex === index);
+        button.classList.toggle('border-transparent', buttonIndex !== index);
+      });
+      image.onload = () => {
+        if (state.activeProjectId !== projectId) return;
+        image.classList.remove('hidden');
+        status.classList.add('hidden');
+      };
+      image.onerror = () => {
+        if (state.activeProjectId !== projectId) return;
+        const nextIndex = modalProjectPhotos.findIndex((_, photoIndex) => !modalPhotoFailedIndexes.has(photoIndex));
+        if (nextIndex >= 0) {
+          selectProjectModalPhoto(nextIndex);
+        } else {
+          image.classList.add('hidden');
+          status.textContent = 'The original project photos could not be loaded.';
+          status.classList.remove('hidden');
+        }
+      };
+      image.src = photo.src;
+    }
+
+    async function loadProjectModalPhotos(project) {
+      const image = document.getElementById('modalHeroImg');
+      const status = document.getElementById('modalPhotoStatus');
+      const thumbs = document.getElementById('modalPhotoThumbs');
+      modalProjectPhotos = [];
+      modalPhotoFailedIndexes = new Set();
+      image.removeAttribute('src');
+      image.classList.add('hidden');
+      thumbs.innerHTML = '';
+      thumbs.classList.add('hidden');
+      status.textContent = 'Looking for original project photos…';
+      status.classList.remove('hidden');
+
+      try {
+        const photos = await getProjectPhotos(project);
+        if (state.activeProjectId !== project.id) return;
+        if (!photos.length) {
+          status.textContent = 'No project photos are available for this listing yet.';
+          return;
+        }
+
+        modalProjectPhotos = photos;
+        thumbs.innerHTML = photos.map((photo, index) => `
+          <button type="button" onclick="selectProjectModalPhoto(${index})" aria-label="View photo ${index + 1} of ${photos.length}" class="shrink-0 rounded-lg border-2 border-transparent overflow-hidden focus-visible:outline-amber-400">
+            <img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.alt)}" loading="lazy" class="w-20 h-14 object-cover" />
+          </button>
+        `).join('');
+        thumbs.classList.remove('hidden');
+        thumbs.classList.add('flex');
+        selectProjectModalPhoto(0);
+      } catch (error) {
+        if (state.activeProjectId !== project.id) return;
+        console.error(`Unable to find project photos for ${project.name}.`, error);
+        status.textContent = 'Project photos could not be loaded. Please try again later.';
+      }
+    }
+
     function openProjectModal(id) {
       const p = PROJECTS.find(item => item.id === id);
       if (!p) return;
@@ -3560,6 +3708,7 @@
       document.getElementById('enqResultBox').classList.add('hidden');
       document.getElementById('projectModal').classList.remove('hidden');
       document.getElementById('projectModalScroll').scrollTop = 0;
+      loadProjectModalPhotos(p);
     }
 
     function closeProjectModal() {
