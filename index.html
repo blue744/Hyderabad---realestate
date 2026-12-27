@@ -3208,23 +3208,15 @@
       const recWrap = document.getElementById('recommendedRowsWrap');
       if (recWrap) {
         const directFirst = [...cityList.filter(p => p.id >= 10000), ...cityList.filter(p => p.id < 10000)].slice(0, 6);
-        const cardImgs = [
-          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80',
-          'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80',
-          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=80',
-          'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80',
-          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80',
-          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80'
-        ];
         recWrap.innerHTML = `
           <div class="flex items-stretch gap-3.5 overflow-x-auto no-scrollbar pb-1">
-            ${directFirst.map((p, idx) => {
+            ${directFirst.map(p => {
               const isSaved = state.savedIds.includes(p.id);
-              const imgUrl = cardImgs[idx % cardImgs.length];
               return `
                 <div class="group w-60 sm:w-64 shrink-0 bg-white rounded-3xl border border-slate-200 hover:border-amber-400 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between">
                   <div class="relative h-40 bg-slate-900 overflow-hidden">
-                    <img onclick="openProjectModal(${p.id})" src="${imgUrl}" alt="Representative home image for ${escapeHtml(p.name)}" loading="lazy" class="cursor-pointer w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                    <img onclick="openProjectModal(${p.id})" data-project-photo-id="${p.id}" alt="" loading="lazy" class="hidden cursor-pointer w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                    <span data-project-photo-status class="absolute inset-0 z-10 flex items-center justify-center bg-slate-800/90 px-4 text-center text-xs font-bold text-slate-200 pointer-events-none">Finding project photo…</span>
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-slate-950/20 pointer-events-none"></div>
                     <span class="absolute top-2.5 left-2.5 px-2 py-1 rounded-lg bg-white/95 text-slate-800 text-[9px] font-black">RERA • ${escapeHtml(p.rera.slice(0, 14))}</span>
                     <button onclick="toggleSaveProject(${p.id})" aria-label="Save ${escapeHtml(p.name)}" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-950/65 text-white flex items-center justify-center text-sm backdrop-blur hover:bg-slate-950 transition">
@@ -3232,9 +3224,6 @@
                     </button>
                     <span class="absolute bottom-2 left-2.5 px-2.5 py-0.5 rounded-lg bg-[#0F172A]/90 text-amber-400 text-xs font-black">
                       From ${formatLakhs(p.priceMin)}
-                    </span>
-                    <span class="absolute bottom-2 right-2.5 text-[9px] font-bold text-white/90">
-                      Representative image
                     </span>
                   </div>
                   <div onclick="openProjectModal(${p.id})" class="cursor-pointer p-3.5 space-y-1">
@@ -3250,6 +3239,7 @@
             }).join('')}
           </div>
         `;
+        hydrateProjectCardPhotos(recWrap, directFirst);
       }
 
       const buildersStrip = document.getElementById('topBuildersStrip');
@@ -3365,32 +3355,19 @@
         return;
       }
 
-      const projectGallery = [
-        'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80'
-      ];
-
-      grid.innerHTML = visibleList.map((p, idx) => {
+      grid.innerHTML = visibleList.map(p => {
         const isSaved = state.savedIds.includes(p.id);
         const isCompared = state.compareIds.includes(p.id);
         const allIn = computeAllIn(p);
         const rentInfo = computeRentalYield(p);
-        const coverImg = p.type === 'Plot'
-          ? 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80'
-          : p.type === 'Villa'
-            ? 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80'
-            : projectGallery[idx % projectGallery.length];
 
         return `
           <article class="bg-white rounded-3xl border border-slate-200 hover:border-amber-500 overflow-hidden shadow-2xs transition flex flex-col justify-between">
             <div>
               <!-- Project Visual Header -->
               <div class="relative h-40 bg-slate-900 overflow-hidden group">
-                <img onclick="openProjectModal(${p.id})" src="${coverImg}" alt="${escapeHtml(p.name)}" loading="lazy" class="cursor-pointer w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <img onclick="openProjectModal(${p.id})" data-project-photo-id="${p.id}" alt="" loading="lazy" class="hidden cursor-pointer w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <span data-project-photo-status class="absolute inset-0 z-10 flex items-center justify-center bg-slate-800/90 px-4 text-center text-xs font-bold text-slate-200 pointer-events-none">Finding project photo…</span>
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none"></div>
 
                 <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
@@ -3454,6 +3431,7 @@
           </article>
         `;
       }).join('');
+      hydrateProjectCardPhotos(grid, visibleList);
     }
 
     function toggleShowAllProjects() {
@@ -3467,6 +3445,17 @@
     const PROJECT_PHOTO_CACHE = new Map();
     let modalProjectPhotos = [];
     let modalPhotoFailedIndexes = new Set();
+    const PROJECT_PHOTO_PAGE_ALIASES = {
+      9: 'prestige-clairemont-kokapet',
+      32: 'godrej-reserve-kandivali',
+      70: 'dsr-the-world-jubilee-hills',
+      71: 'dsr-skymarq-puppalaguda',
+      72: 'dsr-the-classe-kokapet',
+      74: 'dsr-altitudes-osman-nagar',
+      80: 'the-trilight-kokapet',
+      81: 'trilight-rise-with-9-kokapet'
+    };
+    const PROJECT_PHOTO_PAGE_EXCLUSIONS = new Set([76]); // DSR Hyven's page uses the builder homepage as its hero.
 
     function getProjectPhotoPageSlugs(project) {
       const toSlug = value => value
@@ -3476,6 +3465,7 @@
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-|-$/g, '');
       return [...new Set([
+        PROJECT_PHOTO_PAGE_ALIASES[project.id],
         toSlug(project.name),
         toSlug(`${project.name} ${project.locality}`),
         toSlug(`${project.name} ${project.city}`)
@@ -3483,6 +3473,8 @@
     }
 
     async function fetchProjectPhotos(project) {
+      if (PROJECT_PHOTO_PAGE_EXCLUSIONS.has(project.id)) return [];
+
       for (const slug of getProjectPhotoPageSlugs(project)) {
         for (const pagePath of [`/projects/${slug}.html`, `/${slug}.html`]) {
           let response;
@@ -3530,6 +3522,40 @@
         PROJECT_PHOTO_CACHE.set(project.id, request);
       }
       return PROJECT_PHOTO_CACHE.get(project.id);
+    }
+
+    function hydrateProjectCardPhotos(container, projects) {
+      if (!container) return;
+      const projectsById = new Map(projects.map(project => [project.id, project]));
+
+      container.querySelectorAll('[data-project-photo-id]').forEach(image => {
+        const project = projectsById.get(Number(image.dataset.projectPhotoId));
+        const status = image.parentElement?.querySelector('[data-project-photo-status]');
+        if (!project || !status) return;
+
+        getProjectPhotos(project).then(photos => {
+          if (!container.contains(image)) return;
+          const photo = photos[0];
+          if (!photo) {
+            status.textContent = 'No verified project photo available';
+            return;
+          }
+
+          image.alt = photo.alt || project.name;
+          image.addEventListener('error', () => {
+            image.classList.add('hidden');
+            status.textContent = 'Project photo unavailable';
+            status.classList.remove('hidden');
+          }, { once: true });
+          image.addEventListener('load', () => status.classList.add('hidden'), { once: true });
+          image.src = photo.src;
+          image.classList.remove('hidden');
+        }).catch(error => {
+          if (!container.contains(image)) return;
+          console.error(error);
+          status.textContent = 'Could not load project photo';
+        });
+      });
     }
 
     function selectProjectModalPhoto(index) {
