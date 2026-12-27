@@ -249,7 +249,7 @@
 
     <!-- SEARCH VERIFIED HOMES -->
     <div class="relative z-20 max-w-4xl mx-auto px-3.5 sm:px-6 -mt-6 sm:-mt-8">
-      <div class="bg-white rounded-2xl sm:rounded-3xl shadow-lg border border-slate-200/90 p-2.5 sm:p-3.5">
+      <div class="relative bg-white rounded-2xl sm:rounded-3xl shadow-lg border border-slate-200/90 p-2.5 sm:p-3.5">
         <div class="flex items-center gap-2">
           <div class="flex items-center gap-1 sm:gap-2 bg-slate-100 rounded-xl sm:rounded-2xl px-2 sm:px-3 py-2.5 shrink-0">
             <select id="typeFilter" onchange="applyFilters()" aria-label="Property type" class="w-[82px] sm:w-auto bg-transparent text-[10px] sm:text-xs font-black text-slate-900 focus:outline-none">
@@ -268,16 +268,18 @@
               id="searchInput"
               type="text"
               oninput="handleSearchInput()"
+              onkeydown="handleSearchKeydown(event)"
               placeholder="Search area, project or builder..."
               class="w-full min-w-0 bg-transparent text-xs sm:text-sm font-bold text-slate-900 placeholder-slate-500 focus:outline-none"
             />
             <button id="clearSearchBtn" onclick="clearSearch()" class="hidden text-xs font-black text-slate-400 hover:text-slate-700 px-1">✕</button>
           </div>
 
-          <button onclick="applyFilters(); document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="px-4 sm:px-6 py-2.5 rounded-xl sm:rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-amber-400 text-xs sm:text-sm font-black shadow-sm transition shrink-0">
+          <button onclick="runProjectSearch()" class="px-4 sm:px-6 py-2.5 rounded-xl sm:rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-amber-400 text-xs sm:text-sm font-black shadow-sm transition shrink-0">
             Search
           </button>
         </div>
+        <div id="searchSuggestions" class="hidden absolute left-2.5 right-2.5 sm:left-3.5 sm:right-3.5 top-full mt-2 z-30 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden"></div>
       </div>
 
       <!-- Recent / Popular Corridor Pills Row -->
@@ -2877,6 +2879,7 @@
       renderBudgetTiers();
       renderCommuteHubs();
       renderDiscoverySections();
+      hideSearchSuggestions();
       applyFilters();
     }
 
@@ -2905,14 +2908,94 @@
     function handleSearchInput() {
       const val = document.getElementById('searchInput').value.trim();
       document.getElementById('clearSearchBtn').classList.toggle('hidden', !val);
+      state.showAll = true;
       applyFilters();
+      renderSearchSuggestions(val);
+    }
+
+    function getSearchTerms(value) {
+      return (value || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+    }
+
+    function renderSearchSuggestions(value) {
+      const box = document.getElementById('searchSuggestions');
+      if (!box) return;
+
+      const terms = getSearchTerms(value);
+      if (!terms.length) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      const matches = PROJECTS.filter(p => {
+        const hay = `${p.name} ${p.builder} ${p.locality} ${p.zone} ${p.city} ${p.rera} ${p.config} ${p.amenities || ''}`
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, ' ');
+        if (!terms.every(term => hay.includes(term))) return false;
+        if (state.city !== 'ALL' && p.city !== state.city) return false;
+        if (state.type !== 'ALL' && p.type !== state.type) return false;
+        if (state.bhk !== 'ALL' && !(p.config || '').toLowerCase().includes(state.bhk.toLowerCase())) return false;
+        if (state.status !== 'ALL' && !(p.status || '').toLowerCase().includes(state.status.toLowerCase())) return false;
+        if (state.budget === 'UNDER_100' && p.priceMin >= 100) return false;
+        if (state.budget === '100_180' && (p.priceMin < 100 || p.priceMin > 180)) return false;
+        if (state.budget === '180_300' && (p.priceMin < 180 || p.priceMin > 300)) return false;
+        if (state.budget === 'ABOVE_300' && p.priceMin < 300) return false;
+        if (state.commuteKeywords && state.commuteKeywords.length) {
+          const locText = `${p.locality} ${p.zone} ${p.name}`.toLowerCase();
+          if (!state.commuteKeywords.some(k => locText.includes(k))) return false;
+        }
+        return true;
+      }).slice(0, 6);
+
+      if (!matches.length) {
+        box.innerHTML = '<div class="px-4 py-3 text-xs font-bold text-slate-500">No projects found. Try a project name, builder, locality or RERA ID.</div>';
+      } else {
+        box.innerHTML = matches.map(p => `
+          <button type="button" onclick="openProjectModal(${p.id}); hideSearchSuggestions();" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-amber-50 border-b last:border-b-0 border-slate-100">
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-black text-slate-900 truncate">${escapeHtml(p.name)}</div>
+              <div class="text-[10px] sm:text-[11px] font-bold text-slate-500 truncate">${escapeHtml(p.locality)}, ${escapeHtml(p.city)} • ${escapeHtml(p.builder)}</div>
+            </div>
+            <span class="text-[10px] font-black text-amber-700 shrink-0">${formatLakhs(p.priceMin)}+</span>
+          </button>
+        `).join('');
+      }
+      box.classList.remove('hidden');
+    }
+
+    function hideSearchSuggestions() {
+      document.getElementById('searchSuggestions')?.classList.add('hidden');
+    }
+
+    function runProjectSearch() {
+      state.showAll = true;
+      applyFilters();
+      hideSearchSuggestions();
+      document.getElementById('resultsCount')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function handleSearchKeydown(event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        runProjectSearch();
+      } else if (event.key === 'Escape') {
+        hideSearchSuggestions();
+      }
     }
 
     function clearSearch() {
       document.getElementById('searchInput').value = '';
       document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('searchSuggestions')?.classList.add('hidden');
       state.commuteHubName = '';
       state.commuteKeywords = null;
+      state.showAll = false;
       renderCommuteHubs();
       applyFilters();
     }
@@ -3014,6 +3097,7 @@
       state.showAll = false;
       document.getElementById('searchInput').value = '';
       document.getElementById('clearSearchBtn').classList.add('hidden');
+      hideSearchSuggestions();
       document.getElementById('typeFilter').value = 'ALL';
       renderBudgetTiers();
       renderCommuteHubs();
@@ -3134,6 +3218,7 @@
     // FILTERING & MAIN PROJECT CARDS RENDERER
     // =========================================================================
     function applyFilters() {
+      hideSearchSuggestions();
       const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
       state.type = document.getElementById('typeFilter')?.value || state.type;
       const sortBy = document.getElementById('sortSelect')?.value || 'featured';
@@ -3155,8 +3240,10 @@
         }
 
         if (q) {
-          const hay = `${p.name} ${p.builder} ${p.locality} ${p.zone} ${p.city} ${p.rera} ${p.config}`.toLowerCase();
-          if (!hay.includes(q)) return false;
+          const hay = `${p.name} ${p.builder} ${p.locality} ${p.zone} ${p.city} ${p.rera} ${p.config} ${p.amenities || ''}`.toLowerCase();
+          const normalizedHay = hay.replace(/[^a-z0-9]+/g, ' ');
+          const terms = getSearchTerms(q);
+          if (!terms.every(term => normalizedHay.includes(term))) return false;
         }
         return true;
       });
