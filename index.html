@@ -181,14 +181,25 @@
     </div>
 
     <!-- Auto-Scrolling & Swipeable Image Carousel Banner -->
-    <div class="relative w-full h-56 sm:h-72 md:h-80 overflow-hidden bg-slate-900 select-none">
-      <div class="absolute inset-x-0 top-4 sm:top-6 z-10 px-4 sm:px-6 pointer-events-none">
+    <div class="relative w-full h-72 sm:h-80 lg:h-[27rem] overflow-hidden bg-slate-900 select-none">
+      <div class="absolute inset-x-0 top-3 sm:top-5 z-10 px-3.5 sm:px-6 pointer-events-none">
         <div class="max-w-7xl mx-auto">
-          <div class="inline-block rounded-2xl bg-slate-950/45 backdrop-blur-sm px-3.5 py-2.5 sm:px-5 sm:py-3 text-white shadow-lg">
-            <p class="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.16em] text-amber-300">The Way Prop India</p>
-            <h1 class="hidden sm:block text-2xl md:text-3xl font-black leading-tight mt-1">Find a home you can <span class="text-amber-300">verify.</span></h1>
-            <p class="hidden sm:block text-xs sm:text-sm font-semibold text-slate-100 mt-1">RERA checks, clear prices and smarter choices—all in one place.</p>
-            <p class="sm:hidden text-sm font-black leading-tight mt-0.5">Find a home you can verify.</p>
+          <div class="max-w-2xl rounded-3xl border border-white/15 bg-slate-950/60 backdrop-blur-md px-4 py-3 sm:px-6 sm:py-5 text-white shadow-2xl">
+            <p class="flex items-center gap-2 text-[9px] sm:text-[10px] font-black uppercase tracking-[0.18em] text-amber-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              The Way Prop India <span class="text-white/60">•</span> RERA-first home search
+            </p>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black leading-[1.05] tracking-tight mt-2">
+              Find a home you can <span class="text-amber-300">verify.</span>
+            </h1>
+            <p class="text-[11px] sm:text-sm md:text-base font-semibold text-slate-100 mt-2 max-w-xl">
+              Compare project details, buying costs and homes across India's leading cities—with clearer choices from the start.
+            </p>
+            <div class="hidden sm:flex flex-wrap items-center gap-2 mt-3 text-[10px] sm:text-[11px] font-extrabold">
+              <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">RERA project details</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">All-in cost tools</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">Free buyer tools</span>
+            </div>
           </div>
         </div>
       </div>
@@ -248,8 +259,18 @@
     </div>
 
     <!-- SEARCH VERIFIED HOMES -->
-    <div class="relative z-20 max-w-4xl mx-auto px-3.5 sm:px-6 -mt-6 sm:-mt-8">
-      <div class="relative bg-white rounded-2xl sm:rounded-3xl shadow-lg border border-slate-200/90 p-2.5 sm:p-3.5">
+    <div class="relative z-20 max-w-5xl mx-auto px-3.5 sm:px-6 -mt-7 sm:-mt-10">
+      <div class="relative bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-amber-200/80 p-2.5 sm:p-4">
+        <div class="flex items-center justify-between gap-2 px-1 sm:px-2 pb-2">
+          <div>
+            <p class="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.14em] text-amber-700">Start your home search</p>
+            <p class="text-[10px] sm:text-xs font-semibold text-slate-500">Filter by property type, location or builder</p>
+          </div>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-black">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            RERA-focused listings
+          </span>
+        </div>
         <div class="flex items-center gap-2">
           <div class="flex items-center gap-1 sm:gap-2 bg-slate-100 rounded-xl sm:rounded-2xl px-2 sm:px-3 py-2.5 shrink-0">
             <select id="typeFilter" onchange="applyFilters()" aria-label="Property type" class="w-[82px] sm:w-auto bg-transparent text-[10px] sm:text-xs font-black text-slate-900 focus:outline-none">
@@ -275,8 +296,8 @@
             <button id="clearSearchBtn" onclick="clearSearch()" class="hidden text-xs font-black text-slate-400 hover:text-slate-700 px-1">✕</button>
           </div>
 
-          <button onclick="runProjectSearch()" class="px-4 sm:px-6 py-2.5 rounded-xl sm:rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-amber-400 text-xs sm:text-sm font-black shadow-sm transition shrink-0">
-            Search
+          <button onclick="runProjectSearch()" class="px-4 sm:px-6 py-2.5 rounded-xl sm:rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-black shadow-sm transition shrink-0">
+            Find Homes
           </button>
         </div>
         <div id="searchSuggestions" class="hidden absolute left-2.5 right-2.5 sm:left-3.5 sm:right-3.5 top-full mt-2 z-30 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden"></div>
@@ -289,36 +310,39 @@
           <div id="corridorChips" class="flex items-center gap-1.5"></div>
         </div>
         <button onclick="openAdvisorModal()" class="px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 font-black whitespace-nowrap shrink-0 transition">
-          Smart Flat Finder →
+          Get a shortlist →
         </button>
       </div>
 
       <!-- CLEAR 3-STEP BUYER JOURNEY STRIP FOR NEW VISITORS -->
-      <div class="mt-3 bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-3.5 shadow-2xs">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-[10px] font-black uppercase tracking-wider text-amber-700">How The Way Prop India Works • Clear & Spam-Free</span>
-          <span class="text-[10px] font-extrabold text-emerald-700">100% Free Buyer Tools</span>
+      <div class="mt-3 bg-white rounded-3xl border border-slate-200 p-3.5 sm:p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3">
+          <div>
+            <p class="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.14em] text-amber-700">A clearer way to find your next home</p>
+            <h2 class="text-sm sm:text-base font-black text-slate-900 mt-0.5">Know what to check before you choose</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[9px] sm:text-[10px] font-extrabold text-emerald-800">Free buyer tools • No pressure</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
-          <div class="flex items-start gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-100">
-            <span class="w-5 h-5 rounded-full bg-[#0F172A] text-amber-400 font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px]">
+          <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-amber-50/70 border border-amber-100">
+            <span class="w-7 h-7 rounded-xl bg-[#0F172A] text-amber-400 font-black text-[10px] flex items-center justify-center shrink-0">01</span>
             <div>
-              <div class="font-black text-slate-900">Verify RERA & Delay History</div>
-              <div class="text-slate-500 leading-snug">Check official State RERA ID & 0-extension handover track record.</div>
+              <div class="font-black text-slate-900">Check the project</div>
+              <div class="text-slate-600 leading-snug mt-0.5">Review RERA details, approvals and possession information.</div>
             </div>
           </div>
-          <div class="flex items-start gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-100">
-            <span class="w-5 h-5 rounded-full bg-[#0F172A] text-amber-400 font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-sky-50/70 border border-sky-100">
+            <span class="w-7 h-7 rounded-xl bg-[#0F172A] text-sky-300 font-black text-[10px] flex items-center justify-center shrink-0">02</span>
             <div>
-              <div class="font-black text-slate-900">Check True On-Road Price & PDF</div>
-              <div class="text-slate-500 leading-snug">See GST, Stamp Duty, CLP slabs & download a branded PDF sheet.</div>
+              <div class="font-black text-slate-900">Understand the full cost</div>
+              <div class="text-slate-600 leading-snug mt-0.5">Estimate taxes, charges and rent-versus-buy scenarios.</div>
             </div>
           </div>
-          <div class="flex items-start gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-100">
-            <span class="w-5 h-5 rounded-full bg-[#0F172A] text-amber-400 font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+            <span class="w-7 h-7 rounded-xl bg-[#0F172A] text-emerald-300 font-black text-[10px] flex items-center justify-center shrink-0">03</span>
             <div>
-              <div class="font-black text-slate-900">Connect Without Broker Spam</div>
-              <div class="text-slate-500 leading-snug">Pick WhatsApp-only or your preferred callback slot—zero cold calls.</div>
+              <div class="font-black text-slate-900">Choose how to connect</div>
+              <div class="text-slate-600 leading-snug mt-0.5">Use the buyer tools and decide if and when to contact a seller.</div>
             </div>
           </div>
         </div>
@@ -2084,6 +2108,16 @@
       'DLF Limited': { score: '96% On-Time', projects: '16 RERA' }
     };
 
+    const BUILDER_LOGO_DOMAINS = {
+      'My Home Constructions': 'myhomeconstructions.com',
+      'Rajapushpa Properties': 'rajapushpa.in',
+      'Prestige Group': 'prestigeconstructions.com',
+      'GHR Infra & Urbanblocks': 'ghrinfra.com',
+      'Aparna Constructions': 'aparnaconstructions.com',
+      'Ananda Homes': 'anandahomes.in',
+      'Candeur Constructions': 'candeur.in'
+    };
+
     const BUDGET_TIERS = [
       { id: 'ALL', label: 'All Budgets', sub: 'Full Directory' },
       { id: 'UNDER_100', label: 'Under ₹1 Cr', sub: 'Value & Plots' },
@@ -3175,22 +3209,27 @@
               const isSaved = state.savedIds.includes(p.id);
               const imgUrl = cardImgs[idx % cardImgs.length];
               return `
-                <div class="w-60 sm:w-64 shrink-0 bg-white rounded-2xl border border-slate-200 hover:border-amber-500 overflow-hidden shadow-2xs transition flex flex-col justify-between">
-                  <div class="relative h-36 bg-slate-900">
-                    <img onclick="openProjectModal(${p.id})" src="${imgUrl}" alt="${escapeHtml(p.name)}" class="cursor-pointer w-full h-full object-cover hover:scale-105 transition duration-500" />
-                    <button onclick="toggleSaveProject(${p.id})" aria-label="Save" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-950/65 text-white flex items-center justify-center text-sm backdrop-blur">
+                <div class="group w-60 sm:w-64 shrink-0 bg-white rounded-3xl border border-slate-200 hover:border-amber-400 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+                  <div class="relative h-40 bg-slate-900 overflow-hidden">
+                    <img onclick="openProjectModal(${p.id})" src="${imgUrl}" alt="Representative home image for ${escapeHtml(p.name)}" loading="lazy" class="cursor-pointer w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-slate-950/20 pointer-events-none"></div>
+                    <span class="absolute top-2.5 left-2.5 px-2 py-1 rounded-lg bg-white/95 text-slate-800 text-[9px] font-black">RERA • ${escapeHtml(p.rera.slice(0, 14))}</span>
+                    <button onclick="toggleSaveProject(${p.id})" aria-label="Save ${escapeHtml(p.name)}" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-950/65 text-white flex items-center justify-center text-sm backdrop-blur hover:bg-slate-950 transition">
                       ${isSaved ? '♥' : '♡'}
                     </button>
                     <span class="absolute bottom-2 left-2.5 px-2.5 py-0.5 rounded-lg bg-[#0F172A]/90 text-amber-400 text-xs font-black">
-                      ${formatLakhs(p.priceMin)}
+                      From ${formatLakhs(p.priceMin)}
+                    </span>
+                    <span class="absolute bottom-2 right-2.5 text-[9px] font-bold text-white/90">
+                      Representative image
                     </span>
                   </div>
-                  <div onclick="openProjectModal(${p.id})" class="cursor-pointer p-3 space-y-1">
-                    <div class="text-xs sm:text-sm font-black text-slate-900 truncate">${escapeHtml(p.name)}</div>
-                    <div class="text-[11px] text-slate-500 truncate">${escapeHtml(p.config)} • ${escapeHtml(p.locality)}, ${escapeHtml(p.city)}</div>
-                    <div class="pt-1 flex items-center justify-between text-[11px] font-extrabold text-amber-700">
-                      <span>${escapeHtml(p.status)}</span>
-                      <span>View Details →</span>
+                  <div onclick="openProjectModal(${p.id})" class="cursor-pointer p-3.5 space-y-1">
+                    <div class="text-sm font-black text-slate-900 truncate">${escapeHtml(p.name)}</div>
+                    <div class="text-[11px] text-slate-600 truncate">${escapeHtml(p.builder)} • ${escapeHtml(p.locality)}</div>
+                    <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-100 text-[10px] font-extrabold">
+                      <span class="text-slate-500 truncate">${escapeHtml(p.config)} • ${escapeHtml(p.status)}</span>
+                      <span class="text-amber-700 whitespace-nowrap">Explore →</span>
                     </div>
                   </div>
                 </div>
@@ -3206,10 +3245,12 @@
         buildersStrip.innerHTML = uniqueBuilders.map(b => {
           const trust = BUILDER_TRUST_SCORES[b] || { score: '95% On-Time', projects: 'RERA Verified' };
           const initials = b.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+          const logoDomain = BUILDER_LOGO_DOMAINS[b];
           return `
             <button onclick="quickSearchCorridor(${escapeHtml(JSON.stringify(b))})" class="group flex flex-col items-center gap-1.5 shrink-0 w-28 text-center">
-              <div class="w-16 h-16 rounded-full bg-[#0F172A] text-amber-400 border-2 border-amber-400/60 group-hover:border-amber-400 font-black text-base flex items-center justify-center shadow-sm transition">
-                ${escapeHtml(initials)}
+              <div class="relative w-16 h-16 rounded-full bg-[#0F172A] text-amber-400 border-2 border-amber-400/60 group-hover:border-amber-400 font-black text-base flex items-center justify-center shadow-sm transition overflow-hidden">
+                <span>${escapeHtml(initials)}</span>
+                ${logoDomain ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(logoDomain)}&amp;sz=128" alt="${escapeHtml(b)} logo" loading="lazy" class="absolute inset-0 w-full h-full rounded-full bg-white object-contain p-2" onerror="this.remove()">` : ''}
               </div>
               <div class="text-xs font-black text-slate-900 line-clamp-1 w-full group-hover:text-amber-700">${escapeHtml(b)}</div>
               <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[9px] font-black">${escapeHtml(trust.score)}</span>
