@@ -3214,9 +3214,9 @@
               const isSaved = state.savedIds.includes(p.id);
               return `
                 <div class="group w-60 sm:w-64 shrink-0 bg-white rounded-3xl border border-slate-200 hover:border-amber-400 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between">
-                  <div class="relative h-40 bg-slate-900 overflow-hidden">
+                  <div class="relative h-40 bg-slate-100 overflow-hidden">
                     <img onclick="openProjectModal(${p.id})" data-project-photo-id="${p.id}" alt="" loading="lazy" class="hidden cursor-pointer w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-                    <span data-project-photo-status class="absolute inset-0 z-10 flex items-center justify-center bg-slate-800/90 px-4 text-center text-xs font-bold text-slate-200 pointer-events-none">Finding project photo…</span>
+                    <span data-project-photo-status class="absolute inset-0 z-10 flex items-center justify-center bg-slate-100 px-4 text-center text-xs font-bold text-slate-500 pointer-events-none">Finding project photo…</span>
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-slate-950/20 pointer-events-none"></div>
                     <span class="absolute top-2.5 left-2.5 px-2 py-1 rounded-lg bg-white/95 text-slate-800 text-[9px] font-black">RERA • ${escapeHtml(p.rera.slice(0, 14))}</span>
                     <button onclick="toggleSaveProject(${p.id})" aria-label="Save ${escapeHtml(p.name)}" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-950/65 text-white flex items-center justify-center text-sm backdrop-blur hover:bg-slate-950 transition">
@@ -3365,9 +3365,9 @@
           <article class="bg-white rounded-3xl border border-slate-200 hover:border-amber-500 overflow-hidden shadow-2xs transition flex flex-col justify-between">
             <div>
               <!-- Project Visual Header -->
-              <div class="relative h-40 bg-slate-900 overflow-hidden group">
+              <div class="relative h-40 bg-slate-100 overflow-hidden group">
                 <img onclick="openProjectModal(${p.id})" data-project-photo-id="${p.id}" alt="" loading="lazy" class="hidden cursor-pointer w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-                <span data-project-photo-status class="absolute inset-0 z-10 flex items-center justify-center bg-slate-800/90 px-4 text-center text-xs font-bold text-slate-200 pointer-events-none">Finding project photo…</span>
+                <span data-project-photo-status class="absolute inset-0 z-10 flex items-center justify-center bg-slate-100 px-4 text-center text-xs font-bold text-slate-500 pointer-events-none">Finding project photo…</span>
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none"></div>
 
                 <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
@@ -3455,6 +3455,27 @@
       80: 'the-trilight-kokapet',
       81: 'trilight-rise-with-9-kokapet'
     };
+    const PROJECT_PHOTO_OVERRIDES = {
+      23: ['slide1.jpg', 'n1.jpg', 'n2.jpg'].map(file => ({
+        src: `https://raw.githubusercontent.com/theprashant26/Brigade/618f92e7d5ace055733691fd63efab11e46d15b1/images/${file}`,
+        alt: 'Brigade Sanctuary project rendering'
+      })),
+      24: ['cover.jpg', 'gallery-1.jpg'].map(file => ({
+        src: `https://raw.githubusercontent.com/Prashanth-kulal/PropertyPistol-Real-Estate-Website/ee53357a36cb384cf8fa6384c2bc7ffb4eaa7fa1/public/projects/8350/${file}`,
+        alt: 'Godrej Splendour project image'
+      })),
+      25: [{
+        src: 'https://www.sobha.com/wp-content/uploads/2024/04/SOBHA_Crystal-meadows-featured-v2.webp',
+        alt: 'SOBHA Crystal Meadows official project image'
+      }],
+      26: [
+        'https://lh5.googleusercontent.com/p/AF1QipOrSoq7UHWG-kemUhm-Qtr349HgOPRn7byRYyg_',
+        'https://lh5.googleusercontent.com/p/AF1QipOlLbzrd7Kf8KEl5jbX3Eiln4AAi-AGbL9pXLKC',
+        'https://lh5.googleusercontent.com/p/AF1QipOKwm5Nhn2gBgjQ4jftgEAWFPCxdsmDYbkWrb3g',
+        'https://lh5.googleusercontent.com/p/AF1QipP8A2jiTwKX-qVQBIAvpCAqFlTi_YjHiEQz3gCn',
+        'https://lh5.googleusercontent.com/p/AF1QipMBglijY3tfKIAonkeJ7BVtpv3Z6xNRuq90sdrt'
+      ].map(src => ({ src, alt: 'Brigade Oasis project photo' }))
+    };
     const PROJECT_PHOTO_PAGE_EXCLUSIONS = new Set([76]); // DSR Hyven's page uses the builder homepage as its hero.
 
     function getProjectPhotoPageSlugs(project) {
@@ -3473,6 +3494,7 @@
     }
 
     async function fetchProjectPhotos(project) {
+      if (PROJECT_PHOTO_OVERRIDES[project.id]) return PROJECT_PHOTO_OVERRIDES[project.id];
       if (PROJECT_PHOTO_PAGE_EXCLUSIONS.has(project.id)) return [];
 
       for (const slug of getProjectPhotoPageSlugs(project)) {
@@ -3535,21 +3557,29 @@
 
         getProjectPhotos(project).then(photos => {
           if (!container.contains(image)) return;
-          const photo = photos[0];
-          if (!photo) {
-            status.textContent = 'No verified project photo available';
-            return;
-          }
+          const showPhoto = index => {
+            if (!container.contains(image)) return;
+            if (index >= photos.length) {
+              image.classList.add('hidden');
+              status.textContent = photos.length ? 'Project photos unavailable' : 'No verified project photo available';
+              status.classList.remove('hidden');
+              return;
+            }
 
-          image.alt = photo.alt || project.name;
-          image.addEventListener('error', () => {
-            image.classList.add('hidden');
-            status.textContent = 'Project photo unavailable';
+            const photo = photos[index];
+            status.textContent = index ? 'Trying another project photo…' : 'Loading project photo…';
             status.classList.remove('hidden');
-          }, { once: true });
-          image.addEventListener('load', () => status.classList.add('hidden'), { once: true });
-          image.src = photo.src;
-          image.classList.remove('hidden');
+            image.alt = photo.alt || project.name;
+            image.addEventListener('error', () => {
+              image.classList.add('hidden');
+              showPhoto(index + 1);
+            }, { once: true });
+            image.addEventListener('load', () => status.classList.add('hidden'), { once: true });
+            image.src = photo.src;
+            image.classList.remove('hidden');
+          };
+
+          showPhoto(0);
         }).catch(error => {
           if (!container.contains(image)) return;
           console.error(error);
