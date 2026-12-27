@@ -2940,7 +2940,7 @@
         if (!terms.every(term => hay.includes(term))) return false;
         if (state.city !== 'ALL' && p.city !== state.city) return false;
         if (state.type !== 'ALL' && p.type !== state.type) return false;
-        if (state.bhk !== 'ALL' && !(p.config || '').toLowerCase().includes(state.bhk.toLowerCase())) return false;
+        if (!projectOffersBhk(p.config, state.bhk)) return false;
         if (state.status !== 'ALL' && !(p.status || '').toLowerCase().includes(state.status.toLowerCase())) return false;
         if (state.budget === 'UNDER_100' && p.priceMin >= 100) return false;
         if (state.budget === '100_180' && (p.priceMin < 100 || p.priceMin > 180)) return false;
@@ -3039,6 +3039,25 @@
       state.showAll = true;
       applyFilters();
       document.getElementById('resultsCount').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function projectOffersBhk(config, selectedBhk) {
+      if (selectedBhk === 'ALL') return true;
+
+      const text = (config || '').toLowerCase();
+      const numbers = [...text.matchAll(/(?:^|[^0-9])([0-9]+(?:\.[05])?)(?=\s*(?:bhk|&|,|$)|[^0-9])/g)]
+        .map(match => Number(match[1]));
+
+      if (selectedBhk === '2 BHK') {
+        return numbers.includes(2) || numbers.includes(2.5);
+      }
+      if (selectedBhk === '3 BHK') {
+        return numbers.includes(3) || numbers.includes(3.5);
+      }
+      if (selectedBhk === '4 BHK') {
+        return numbers.some(number => number >= 4);
+      }
+      return false;
     }
 
     function setBhkFilter(bhk) {
@@ -3226,7 +3245,7 @@
       let filtered = PROJECTS.filter(p => {
         if (state.city !== 'ALL' && p.city !== state.city) return false;
         if (state.type !== 'ALL' && p.type !== state.type) return false;
-        if (state.bhk !== 'ALL' && !(p.config || '').toLowerCase().includes(state.bhk.toLowerCase())) return false;
+        if (!projectOffersBhk(p.config, state.bhk)) return false;
         if (state.status !== 'ALL' && !(p.status || '').toLowerCase().includes(state.status.toLowerCase())) return false;
 
         if (state.budget === 'UNDER_100' && p.priceMin >= 100) return false;
