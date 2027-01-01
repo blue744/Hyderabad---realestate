@@ -3,7 +3,11 @@ import re
 import csv
 import io
 import sqlite3
-from datetime import datetime
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta
 from functools import wraps
 from flask import (
     Flask,
@@ -21,6 +25,11 @@ ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
 ADMIN_PASS = os.environ.get("ADMIN_PASS", "TheWayProp@2026")
 CANONICAL_HOST = "thewaypropindia.com"
 INDEXNOW_KEY = "7e4b9c2a8f104d3b9a6c5e12d48f091b"
+YOUTUBE_CHANNEL_HANDLE = os.environ.get("YOUTUBE_CHANNEL_HANDLE", "@Thewaypropindia")
+YOUTUBE_CHANNEL_ID = os.environ.get("YOUTUBE_CHANNEL_ID", "")
+YOUTUBE_SYNC_INTERVAL = timedelta(days=7)
+ATOM_NAMESPACE = "{http://www.w3.org/2005/Atom}"
+YOUTUBE_NAMESPACE = "{http://www.youtube.com/xml/schemas/2015}"
 
 app = Flask(__name__, static_folder=BASE_DIR, static_url_path="")
 
@@ -92,19 +101,160 @@ def init_db():
             )
             """
         )
-        if db.execute("SELECT COUNT(*) FROM propshorts").fetchone()[0] == 0:
+        db.execute(
+            """
+            CREATE TABLE IF NOT EXISTS propshorts_sync (
+                id INTEGER PRIMARY KEY CHECK (id = 1),
+                last_attempt TEXT NOT NULL,
+                channel_id TEXT,
+                last_error TEXT NOT NULL DEFAULT ''
+            )
+            """
+        )
+        db.execute(
+            "DELETE FROM propshorts WHERE title = ? AND video_url = ?",
+            (
+                "Verified RERA Property Walkthrough — The Way Prop India",
+                "https://youtube.com/shorts/n59_NahvtYs",
+            ),
+        )
+        existing_urls = [
+            row["video_url"] for row in db.execute("SELECT video_url FROM propshorts")
+        ]
+        if not any("pmDqLPpS6Ew" in (url or "") for url in existing_urls):
             db.execute(
                 "INSERT INTO propshorts (created_at, title, video_url, city) VALUES (?, ?, ?, ?)",
                 (
                     datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
-                    "Verified RERA Property Walkthrough — The Way Prop India",
-                    "https://youtube.com/shorts/n59_NahvtYs",
-                    "Hyderabad",
+                    "The Way Prop India Reel",
+                    "https://youtube.com/shorts/pmDqLPpS6Ew",
+                    "YouTube",
                 ),
             )
 
 
 init_db()
+
+
+def _fetch_youtube_channel_id():
+    if YOUTUBE_CHANNEL_ID:
+        if not re.fullmatch(r"UC[A-Za-z0-9_-]{22}", YOUTUBE_CHANNEL_ID):
+            raise ValueError("YOUTUBE_CHANNEL_ID must be a valid YouTube channel ID")
+        return YOUTUBE_CHANNEL_ID
+
+    handle = urllib.parse.quote(YOUTUBE_CHANNEL_HANDLE.lstrip("@"), safe="")
+    request = urllib.request.Request(
+        f"https://www.youtube.com/@{handle}",
+        headers={"User-Agent": "Mozilla/5.0", "Accept": "text/html"},
+    )
+    with urllib.request.urlopen(request, timeout=15) as response:
+        page = response.read().decode("utf-8", errors="replace")
+
+    channel_id_match = re.search(
+        r'"externalId"\s*:\s*"(UC[A-Za-z0-9_-]{22})"', page
+    ) or re.search(
+        r'<meta[^>]+itemprop=["\']channelId["\'][^>]+content=["\']'
+        r'(UC[A-Za-z0-9_-]{22})["\']',
+        page,
+    )
+    if not channel_id_match:
+        raise ValueError("YouTube did not return a channel ID for the configured handle")
+    return channel_id_match.group(1)
+
+
+def _youtube_uploads_feed(channel_id):
+    feed_url = "https://www.youtube.com/feeds/videos.xml?" + urllib.parse.urlencode(
+        {"channel_id": channel_id}
+    )
+    request = urllib.request.Request(
+        feed_url,
+        headers={"User-Agent": "Mozilla/5.0", "Accept": "application/atom+xml"},
+    )
+    with urllib.request.urlopen(request, timeout=15) as response:
+        return ET.fromstring(response.read())
+
+
+def _youtube_video_id(url):
+    match = re.search(r"(?:shorts/|v=|youtu\.be/)([A-Za-z0-9_-]{6,15})", url or "")
+    return match.group(1) if match else None
+
+
+def sync_propshorts_from_youtube():
+    now = datetime.utcnow()
+    now_text = now.strftime("%Y-%m-%d %H:%M:%S")
+    with get_db() as db:
+        sync = db.execute(
+            "SELECT last_attempt, channel_id, last_error FROM propshorts_sync WHERE id = 1"
+        ).fetchone()
+
+    channel_id = sync["channel_id"] if sync else None
+    last_error = sync["last_error"] if sync else ""
+    if sync:
+        last_attempt = datetime.strptime(sync["last_attempt"], "%Y-%m-%d %H:%M:%S")
+        retry_interval = timedelta(days=1) if last_error else YOUTUBE_SYNC_INTERVAL
+        if now - last_attempt < retry_interval:
+            return channel_id, last_error
+
+    with get_db() as db:
+        db.execute(
+            """
+            INSERT INTO propshorts_sync (id, last_attempt, channel_id, last_error)
+            VALUES (1, ?, ?, '')
+            ON CONFLICT(id) DO UPDATE SET last_attempt = excluded.last_attempt
+            """,
+            (now_text, channel_id),
+        )
+
+    try:
+        channel_id = channel_id or _fetch_youtube_channel_id()
+        feed = _youtube_uploads_feed(channel_id)
+        entries = feed.findall(f"{ATOM_NAMESPACE}entry")
+        with get_db() as db:
+            existing = {
+                _youtube_video_id(row["video_url"]): row["id"]
+                for row in db.execute("SELECT id, video_url FROM propshorts")
+            }
+            for entry in reversed(entries):
+                video_id = entry.findtext(f"{YOUTUBE_NAMESPACE}videoId")
+                title = entry.findtext(f"{ATOM_NAMESPACE}title")
+                published = entry.findtext(f"{ATOM_NAMESPACE}published")
+                if not video_id or not title:
+                    continue
+                try:
+                    created_at = datetime.fromisoformat(
+                        published.replace("Z", "+00:00")
+                    ).strftime("%Y-%m-%d %H:%M:%S")
+                except (AttributeError, ValueError):
+                    created_at = now_text
+                video_url = f"https://www.youtube.com/watch?v={video_id}"
+                matching_id = existing.get(video_id)
+                if matching_id:
+                    db.execute(
+                        "UPDATE propshorts SET created_at = ?, title = ?, video_url = ?, city = ? WHERE id = ?",
+                        (created_at, title, video_url, "YouTube", matching_id),
+                    )
+                else:
+                    db.execute(
+                        "INSERT INTO propshorts (created_at, title, video_url, city) VALUES (?, ?, ?, ?)",
+                        (created_at, title, video_url, "YouTube"),
+                    )
+                    existing[video_id] = db.execute(
+                        "SELECT last_insert_rowid()"
+                    ).fetchone()[0]
+            db.execute(
+                "UPDATE propshorts_sync SET channel_id = ?, last_error = '' WHERE id = 1",
+                (channel_id,),
+            )
+    except (urllib.error.URLError, TimeoutError, ET.ParseError, ValueError) as exc:
+        app.logger.warning("Unable to refresh PropShorts from YouTube: %s", exc)
+        with get_db() as db:
+            db.execute(
+                "UPDATE propshorts_sync SET channel_id = ?, last_error = ? WHERE id = 1",
+                (channel_id, str(exc)),
+            )
+        last_error = "YouTube videos could not be refreshed right now. Showing saved videos."
+
+    return channel_id, last_error
 
 
 # =============================================================================
@@ -726,17 +876,28 @@ def contact_page():
 
 @app.route("/propshorts")
 def propshorts_page():
+    channel_id, sync_error = sync_propshorts_from_youtube()
     with get_db() as db:
-        rows = db.execute("SELECT * FROM propshorts ORDER BY id DESC LIMIT 30").fetchall()
+        rows = db.execute(
+            "SELECT * FROM propshorts ORDER BY created_at DESC, id DESC"
+        ).fetchall()
 
     videos = []
     for r in rows:
         url = r["video_url"] or ""
         embed_url = url
-        m = re.search(r"(?:shorts/|v=|youtu\.be/)([A-Za-z0-9_-]{6,15})", url)
-        if m:
-            embed_url = f"https://www.youtube.com/embed/{m.group(1)}?rel=0&modestbranding=1"
+        video_id = _youtube_video_id(url)
+        if video_id:
+            embed_url = f"https://www.youtube.com/embed/{video_id}?rel=0&modestbranding=1"
         videos.append({"id": r["id"], "title": r["title"], "city": r["city"], "embed_url": embed_url, "raw_url": url})
+
+    uploads_playlist_url = ""
+    if channel_id:
+        uploads_playlist_id = "UU" + channel_id[2:]
+        uploads_playlist_url = (
+            "https://www.youtube.com/embed/videoseries?"
+            + urllib.parse.urlencode({"list": uploads_playlist_id})
+        )
 
     html = """
     <!DOCTYPE html>
@@ -756,13 +917,28 @@ def propshorts_page():
         </div>
       </header>
       <main class="max-w-md mx-auto px-4 py-6 space-y-6">
+        <section class="space-y-2">
+          <div>
+            <h1 class="text-lg font-black">The Way Prop India • YouTube videos</h1>
+            <p class="text-xs text-slate-400">New uploads sync automatically each week. Browse the full channel archive below.</p>
+          </div>
+          {% if sync_error %}
+          <p role="status" class="rounded-xl border border-amber-700 bg-amber-950/50 p-3 text-xs text-amber-200">{{ sync_error }}</p>
+          {% endif %}
+          {% if uploads_playlist_url %}
+          <div class="aspect-video w-full overflow-hidden rounded-2xl bg-black">
+            <iframe src="{{ uploads_playlist_url }}" class="h-full w-full" title="All videos from The Way Prop India" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          {% endif %}
+          <a href="https://www.youtube.com/@Thewaypropindia/videos" target="_blank" rel="noopener noreferrer" class="inline-block rounded-xl bg-white/10 px-3 py-2 text-xs font-bold text-white">Open full YouTube channel →</a>
+        </section>
         {% for v in videos %}
         <article class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl">
           <div class="aspect-[9/16] w-full bg-black">
             <iframe src="{{ v.embed_url }}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
           <div class="p-4 space-y-2">
-            <span class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-black uppercase">{{ v.city }} • Verified RERA Short</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-black uppercase">{{ v.city }} • YouTube Video</span>
             <h2 class="text-sm font-black text-white">{{ v.title }}</h2>
             <div class="flex gap-2 pt-1">
               <a href="/" class="flex-1 text-center py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">Audit Cost Sheet →</a>
@@ -775,7 +951,51 @@ def propshorts_page():
     </body>
     </html>
     """
-    return render_template_string(html, videos=videos)
+    return render_template_string(
+        html,
+        videos=videos,
+        sync_error=sync_error,
+        uploads_playlist_url=uploads_playlist_url,
+    )
+
+
+@app.route("/api/propshorts")
+def propshorts_feed():
+    channel_id, sync_error = sync_propshorts_from_youtube()
+    with get_db() as db:
+        rows = db.execute(
+            "SELECT * FROM propshorts ORDER BY created_at DESC, id DESC"
+        ).fetchall()
+
+    videos = []
+    for row in rows:
+        video_id = _youtube_video_id(row["video_url"])
+        if video_id:
+            videos.append(
+                {
+                    "video_id": video_id,
+                    "title": row["title"],
+                    "video_url": row["video_url"],
+                }
+            )
+
+    playlist_url = ""
+    if channel_id:
+        playlist_id = "UU" + channel_id[2:]
+        playlist_url = (
+            "https://www.youtube.com/embed/videoseries?"
+            + urllib.parse.urlencode({"list": playlist_id})
+        )
+
+    response = jsonify(
+        {
+            "videos": videos,
+            "playlist_url": playlist_url,
+            "error": sync_error,
+        }
+    )
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @app.route("/llms.txt")
