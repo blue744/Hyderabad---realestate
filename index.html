@@ -2771,8 +2771,6 @@
           });
         }));
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        brochure.style.left = '0';
-        brochure.style.zIndex = '1000';
         const logo = new Image();
         logo.src = '/assets/the-way-prop-india-logo.png';
         await logo.decode();
@@ -2781,9 +2779,11 @@
         logoCanvas.height = logo.naturalHeight;
         logoCanvas.getContext('2d').drawImage(logo, 0, 0);
         const logoData = logoCanvas.toDataURL('image/png');
+        const pdfSource = brochure.cloneNode(true);
+        pdfSource.style.cssText = 'position:static;width:100%;visibility:visible;overflow:visible;background:#f3f5f9;';
         const pdfWorker = window.html2pdf()
           .set({
-            margin: [8, 8, 8, 8],
+            margin: [8, 8, 25, 8],
             filename: fileName,
             image: { type: 'jpeg', quality: 0.96 },
             html2canvas: {
@@ -2798,9 +2798,25 @@
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
             pagebreak: { mode: ['css', 'legacy'], avoid: ['.brochure-card', '.brochure-panel', '.brochure-footer'] }
           })
-          .from(brochure)
-          .toPdf();
-        const pdf = await pdfWorker.get('pdf');
+          .from(pdfSource)
+          .toCanvas();
+        const canvas = await pdfWorker.get('canvas');
+        if (!canvas || canvas.width < 100 || canvas.height < 100) {
+          throw new Error('The brochure renderer produced an empty canvas.');
+        }
+        const probe = document.createElement('canvas');
+        probe.width = 40;
+        probe.height = 40;
+        const context = probe.getContext('2d', { willReadFrequently: true });
+        if (!context) throw new Error('Unable to verify the brochure canvas.');
+        context.drawImage(canvas, 0, 0, probe.width, probe.height);
+        const pixels = context.getImageData(0, 0, probe.width, probe.height).data;
+        let visibleSamples = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+          if (pixels[i] < 200 && pixels[i + 1] < 200 && pixels[i + 2] < 200 && pixels[i + 3] > 0) visibleSamples += 1;
+        }
+        if (visibleSamples < 5) throw new Error('The brochure renderer produced a blank page.');
+        const pdf = await pdfWorker.toPdf().get('pdf');
         for (let page = 1; page <= pdf.internal.getNumberOfPages(); page += 1) {
           pdf.setPage(page);
           pdf.addImage(logoData, 'PNG', 184, 275, 16, 16, 'TWPI-logo-stamp', 'FAST');
