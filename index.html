@@ -29,6 +29,15 @@
     html { scroll-behavior: smooth; scroll-padding-top: 8rem; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    #highDemandStrip, #topBuildersStrip {
+      display: flex;
+      min-width: 0;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+    }
+    #highDemandStrip > * { flex: 0 0 18rem; scroll-snap-align: start; }
+    #topBuildersStrip > button { flex: 0 0 7rem; scroll-snap-align: start; }
     :focus-visible { outline: 3px solid #fbbf24 !important; outline-offset: 2px !important; }
     #searchInput:focus-visible { outline: none !important; outline-offset: 0 !important; }
     @media (prefers-reduced-motion: reduce) {
@@ -624,9 +633,13 @@
             <h2 class="text-base sm:text-lg font-black text-slate-900">Projects in High Demand</h2>
             <p class="text-xs text-slate-500">The most explored RERA projects in <span id="highDemandCityLabel">Hyderabad</span></p>
           </div>
-          <button onclick="document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="text-xs font-extrabold text-amber-700 hover:underline">See All →</button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="scrollDiscoveryStrip('highDemandStrip', -1)" aria-label="Scroll high-demand projects left" class="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-amber-400 hover:text-amber-700">←</button>
+            <button type="button" onclick="scrollDiscoveryStrip('highDemandStrip', 1)" aria-label="Scroll high-demand projects right" class="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-amber-400 hover:text-amber-700">→</button>
+            <button onclick="document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="text-xs font-extrabold text-amber-700 hover:underline">See All →</button>
+          </div>
         </div>
-        <div id="highDemandStrip" class="flex items-stretch gap-3.5 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="highDemandStrip" role="region" aria-label="High-demand projects" tabindex="0" class="flex items-stretch gap-3.5 overflow-x-auto no-scrollbar pb-1 scroll-smooth"></div>
       </section>
 
       <!-- RECOMMENDED PROPERTIES -->
@@ -648,11 +661,14 @@
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-base sm:text-lg font-black text-slate-900">Popular builders & RERA Trust Score</h2>
-            <p class="text-xs text-slate-500">in <span id="buildersCityLabel">Hyderabad</span> • Verified delivery track record</p>
+            <p class="text-xs text-slate-500">in <span id="buildersCityLabel">Hyderabad</span> • Scroll to explore all builders, ranked by available trust scores</p>
           </div>
-          <button onclick="clearSearch()" class="text-xs font-extrabold text-amber-700 hover:underline">View All →</button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="scrollDiscoveryStrip('topBuildersStrip', -1)" aria-label="Scroll popular builders left" class="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-amber-400 hover:text-amber-700">←</button>
+            <button type="button" onclick="scrollDiscoveryStrip('topBuildersStrip', 1)" aria-label="Scroll popular builders right" class="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-amber-400 hover:text-amber-700">→</button>
+          </div>
         </div>
-        <div id="topBuildersStrip" class="flex items-start gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="topBuildersStrip" role="region" aria-label="Popular builders sorted by RERA trust score" tabindex="0" class="flex items-start gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-1 scroll-smooth"></div>
       </section>
 
       <!-- TOP GAINERS LEADERBOARD -->
@@ -1197,6 +1213,10 @@
         <p class="text-slate-400 font-semibold">
           Direct Desk: <a href="mailto:Contactthewaypropindia@gmail.com" class="text-amber-400 hover:underline">Contactthewaypropindia@gmail.com</a>
         </p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a href="https://www.youtube.com/@Thewaypropindia/videos" target="_blank" rel="noopener noreferrer" aria-label="The Way Prop India on YouTube" class="inline-flex items-center rounded-full border border-slate-700 bg-slate-800 px-3 py-1.5 font-bold text-slate-200 hover:border-amber-400 hover:text-amber-400">YouTube ↗</a>
+          <a href="https://www.instagram.com/thewaypropindia/" target="_blank" rel="noopener noreferrer" aria-label="The Way Prop India on Instagram" class="inline-flex items-center rounded-full border border-slate-700 bg-slate-800 px-3 py-1.5 font-bold text-slate-200 hover:border-amber-400 hover:text-amber-400">Instagram ↗</a>
+        </div>
       </div>
 
       <div class="space-y-2">
@@ -3294,6 +3314,15 @@
       applyFilters();
     }
 
+    function scrollDiscoveryStrip(stripId, direction) {
+      const strip = document.getElementById(stripId);
+      if (!strip) return;
+      strip.scrollBy({
+        left: direction * Math.max(strip.clientWidth * 0.8, 280),
+        behavior: 'smooth'
+      });
+    }
+
     function renderDiscoverySections() {
       const cityList = state.city === 'ALL' ? PROJECTS : PROJECTS.filter(p => p.city === state.city);
 
@@ -3362,9 +3391,14 @@
 
       const buildersStrip = document.getElementById('topBuildersStrip');
       if (buildersStrip) {
-        const uniqueBuilders = [...new Set(cityList.map(p => p.builder.split('(')[0].trim()))].slice(0, 7);
+        const uniqueBuilders = [...new Set(cityList.map(p => p.builder.split('(')[0].trim()))]
+          .sort((left, right) => {
+            const leftScore = Number.parseInt(BUILDER_TRUST_SCORES[left]?.score || '', 10) || 0;
+            const rightScore = Number.parseInt(BUILDER_TRUST_SCORES[right]?.score || '', 10) || 0;
+            return rightScore - leftScore || left.localeCompare(right);
+          });
         buildersStrip.innerHTML = uniqueBuilders.map(b => {
-          const trust = BUILDER_TRUST_SCORES[b] || { score: '95% On-Time', projects: 'RERA Verified' };
+          const trust = BUILDER_TRUST_SCORES[b] || { score: 'Score unavailable', projects: 'RERA listings' };
           const initials = b.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
           const logoDomain = BUILDER_LOGO_DOMAINS[b];
           return `
