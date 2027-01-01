@@ -90,6 +90,37 @@
     }
     #menuDrawer[data-open="true"] .menu-drawer-panel { transform: translateX(0); }
     #menuDrawer .menu-drawer-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+    .menu-rail-controls { display: flex; align-items: center; gap: .4rem; min-width: 0; }
+    .menu-rail {
+      display: flex;
+      flex: 1 1 0;
+      min-width: 0;
+      gap: .375rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      padding: 3px 0 8px;
+      scrollbar-width: thin;
+      scrollbar-color: #94a3b8 #e2e8f0;
+    }
+    .menu-rail::-webkit-scrollbar { height: 5px; }
+    .menu-rail::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 999px; }
+    .menu-rail::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+    .menu-rail .menu-rail-btn { flex: 0 0 auto; }
+    .menu-rail-arrow {
+      display: flex;
+      flex: 0 0 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 50%;
+      background: #fff;
+      color: #334155;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .menu-rail-arrow:hover { background: #f1f5f9; }
     @media (max-width: 400px) { #menuDrawer .menu-cities { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     #highDemandStrip, #topBuildersStrip {
       display: flex;
@@ -1805,22 +1836,26 @@
       <div class="menu-drawer-content p-4 sm:p-5 space-y-4">
         <div id="menuUserBox" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5"></div>
 
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <button type="button" onclick="selectMenuCategory('buy', this)" class="menu-rail-btn px-3.5 py-2 rounded-xl bg-[#0F172A] text-amber-400 text-xs font-black whitespace-nowrap">
-            Explore Homes
-          </button>
-          <button type="button" onclick="selectMenuCategory('newlaunch', this)" class="menu-rail-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold whitespace-nowrap">
-            New Launches
-          </button>
-          <button type="button" onclick="selectMenuCategory('auctions', this)" class="menu-rail-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold whitespace-nowrap">
-            Bank Auctions (12)
-          </button>
-          <button type="button" onclick="selectMenuCategory('insights', this)" class="menu-rail-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold whitespace-nowrap">
-            Calculators & NRI
-          </button>
-          <button type="button" onclick="selectMenuCategory('support', this)" class="menu-rail-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold whitespace-nowrap">
-            My Activity
-          </button>
+        <div class="menu-rail-controls">
+          <button type="button" class="menu-rail-arrow" aria-label="Scroll menu categories left" aria-controls="menuCategoryRail" onclick="scrollMenuCategories(-1)">&#8249;</button>
+          <div id="menuCategoryRail" class="menu-rail" role="group" aria-label="Menu categories">
+            <button type="button" onclick="selectMenuCategory('buy', this)" class="menu-rail-btn px-3.5 py-2 rounded-xl bg-[#0F172A] text-amber-400 text-xs font-black whitespace-nowrap">
+              Explore Homes
+            </button>
+            <button type="button" onclick="selectMenuCategory('newlaunch', this)" class="menu-rail-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold whitespace-nowrap">
+              New Launches
+            </button>
+            <button type="button" onclick="selectMenuCategory('auctions', this)" class="menu-rail-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold whitespace-nowrap">
+              Bank Auctions (12)
+            </button>
+            <button type="button" onclick="selectMenuCategory('insights', this)" class="menu-rail-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold whitespace-nowrap">
+              Calculators & NRI
+            </button>
+            <button type="button" onclick="selectMenuCategory('support', this)" class="menu-rail-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold whitespace-nowrap">
+              My Activity
+            </button>
+          </div>
+          <button type="button" class="menu-rail-arrow" aria-label="Scroll menu categories right" aria-controls="menuCategoryRail" onclick="scrollMenuCategories(1)">&#8250;</button>
         </div>
 
         <div id="menuCategoryContent" class="space-y-3"></div>
@@ -4764,6 +4799,14 @@
       renderMenuUserBox();
     }
 
+    function scrollMenuCategories(direction) {
+      const rail = document.getElementById('menuCategoryRail');
+      rail.scrollBy({
+        left: direction * Math.max(100, rail.clientWidth * 0.8),
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      });
+    }
+
     function selectMenuCategory(cat, btnEl) {
       document.querySelectorAll('.menu-rail-btn').forEach(b => {
         b.className = 'menu-rail-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold whitespace-nowrap';
@@ -4866,6 +4909,7 @@
         renderMenuUserBox();
         const defaultBtn = document.querySelector('.menu-rail-btn');
         selectMenuCategory('buy', defaultBtn);
+        document.getElementById('menuCategoryRail').scrollLeft = 0;
         document.body.style.overflow = 'hidden';
       } else {
         document.body.style.overflow = menuPreviousBodyOverflow;
