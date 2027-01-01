@@ -27,10 +27,14 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
   <style>
-    .font-sans { font-family: "Inter", "Segoe UI Variable", ui-sans-serif, system-ui, sans-serif; }
+    body.font-sans { font-family: "Inter", "Segoe UI Variable", "Segoe UI", ui-sans-serif, system-ui, sans-serif; }
+    body.font-sans :is(button, input, select, textarea) { font-family: inherit; }
     .font-display,
-    h1, h2, h3, h4, h5, h6 { font-family: "Manrope", "Segoe UI Variable", ui-sans-serif, system-ui, sans-serif; }
-    h1, h2, h3, h4, h5, h6 { letter-spacing: -0.025em; }
+    h1, h2, h3, h4, h5, h6 { font-family: "Manrope", "Segoe UI Variable", "Segoe UI", ui-sans-serif, system-ui, sans-serif; }
+    h1, h2, h3, h4, h5, h6 { letter-spacing: -0.015em; }
+    body.font-sans .font-black { font-weight: 700; }
+    body.font-sans .font-extrabold { font-weight: 700; }
+    body.font-sans h1.font-black { font-weight: 800; }
     html { scroll-behavior: smooth; scroll-padding-top: 8rem; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -637,7 +641,7 @@
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-base sm:text-lg font-black text-slate-900">Projects in High Demand</h2>
-            <p class="text-xs text-slate-500">The most explored RERA projects in <span id="highDemandCityLabel">Hyderabad</span></p>
+            <p class="text-[13px] leading-relaxed text-slate-500">The most explored RERA projects in <span id="highDemandCityLabel">Hyderabad</span></p>
           </div>
           <div class="flex items-center gap-2">
             <button type="button" onclick="scrollDiscoveryStrip('highDemandStrip', -1)" aria-label="Scroll high-demand projects left" class="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-amber-400 hover:text-amber-700">←</button>
@@ -653,7 +657,7 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-base sm:text-lg font-black text-slate-900">Recommended Properties</h2>
-            <p class="text-xs text-slate-500">Curated especially for you • Live Owner & Builder Direct Listings</p>
+            <p class="text-[13px] leading-relaxed text-slate-500">Curated especially for you • Live Owner & Builder Direct Listings</p>
           </div>
           <button onclick="openPostPropertyModal()" class="px-3 py-1.5 rounded-xl bg-[#0F172A] text-amber-400 text-[11px] font-black shrink-0">
             + Post Yours FREE
@@ -667,7 +671,7 @@
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-base sm:text-lg font-black text-slate-900">Popular builders & RERA Trust Score</h2>
-            <p class="text-xs text-slate-500">in <span id="buildersCityLabel">Hyderabad</span> • Scroll to explore all builders, ranked by available trust scores</p>
+            <p class="text-[13px] leading-relaxed text-slate-500">in <span id="buildersCityLabel">Hyderabad</span> • Scroll to explore all builders, ranked by available trust scores</p>
           </div>
           <div class="flex items-center gap-2">
             <button type="button" onclick="scrollDiscoveryStrip('topBuildersStrip', -1)" aria-label="Scroll popular builders left" class="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-amber-400 hover:text-amber-700">←</button>
@@ -682,7 +686,7 @@
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-base sm:text-lg font-black text-slate-900">Top Gainers</h2>
-            <p class="text-xs text-slate-500">Across <span id="gainersCitySubtitle">Hyderabad</span> with highest appreciation</p>
+            <p class="text-[13px] leading-relaxed text-slate-500">Across <span id="gainersCitySubtitle">Hyderabad</span> with highest appreciation</p>
           </div>
           <button onclick="switchMainTab('trends')" class="text-xs font-extrabold text-amber-700 hover:underline">Full Pulse →</button>
         </div>
@@ -3424,7 +3428,7 @@
                   <span class="text-[10px] font-extrabold text-amber-700">${rentInfo.yieldPct}</span>
                 </div>
                 <div class="text-sm font-black text-slate-900 truncate pt-0.5">${escapeHtml(p.name)}</div>
-                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(p.builder)} • ${escapeHtml(p.locality)}</div>
+                <div class="text-xs text-slate-600 truncate">${escapeHtml(p.builder)} • ${escapeHtml(p.locality)}</div>
               </div>
               <div class="flex items-center justify-between pt-2 border-t border-slate-100">
                 <div>
@@ -3461,8 +3465,8 @@
                   </div>
                   <div onclick="openProjectModal(${p.id})" class="cursor-pointer p-3.5 space-y-1">
                     <div class="text-sm font-black text-slate-900 truncate">${escapeHtml(p.name)}</div>
-                    <div class="text-[11px] text-slate-600 truncate">${escapeHtml(p.builder)} • ${escapeHtml(p.locality)}</div>
-                    <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-100 text-[10px] font-extrabold">
+                    <div class="text-xs text-slate-600 truncate">${escapeHtml(p.builder)} • ${escapeHtml(p.locality)}</div>
+                    <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-100 text-[11px] font-extrabold">
                       <span class="text-slate-500 truncate">${escapeHtml(p.config)} • ${escapeHtml(p.status)}</span>
                       <span class="text-amber-700 whitespace-nowrap">Explore →</span>
                     </div>
@@ -3509,7 +3513,7 @@
               <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-900 font-black text-xs flex items-center justify-center shrink-0">${i + 1}</span>
               <div class="min-w-0">
                 <div class="text-xs sm:text-sm font-black text-slate-900 truncate">${escapeHtml(p.locality)} • ${escapeHtml(p.name)}</div>
-                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(p.builder)}</div>
+                <div class="text-xs text-slate-600 truncate">${escapeHtml(p.builder)}</div>
               </div>
             </div>
             <div class="text-right shrink-0">
