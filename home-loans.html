@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Compare home loan options and estimate your monthly EMI with The Way Prop India." />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Home Loans & EMI Calculator | The Way Prop India</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #101827;
+      --ink: #19263a;
+      --muted: #637187;
+      --line: #e1e7ef;
+      --gold: #f5c84c;
+      --green: #087f5b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f6fa; color: var(--ink); font: 15px/1.55 "Segoe UI", Arial, sans-serif; }
+    a { color: inherit; }
+    .topbar { background: var(--navy); color: #fff; }
+    .topbar-inner, main, .footer-inner { width: min(1160px, calc(100% - 36px)); margin: auto; }
+    .topbar-inner { min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .brand { color: #fff; font-weight: 900; font-size: 18px; text-decoration: none; letter-spacing: -.03em; }
+    .brand span { color: var(--gold); }
+    .back-link { color: #e2e8f0; font-size: 13px; font-weight: 700; text-decoration: none; }
+    .back-link:hover { color: var(--gold); }
+    main { padding: 30px 0 58px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr); gap: 25px; align-items: center; padding: clamp(24px, 5vw, 52px); border-radius: 24px; background: linear-gradient(120deg, #eaf6f7, #fff 60%, #fdf2d3); border: 1px solid #dbe8e9; }
+    .eyebrow { margin: 0 0 8px; color: var(--green); font-size: 11px; font-weight: 900; letter-spacing: .11em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 680px; margin-bottom: 10px; color: var(--navy); font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -.045em; }
+    .hero-copy { max-width: 650px; margin: 0; color: #56667c; font-size: 16px; }
+    .hero-stat { padding: 23px; border-radius: 18px; background: #fff; border: 1px solid var(--line); box-shadow: 0 14px 34px #18223512; }
+    .hero-stat strong { display: block; color: var(--navy); font-size: 30px; line-height: 1.1; }
+    .hero-stat span { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
+    .section { margin-top: 34px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 14px; }
+    .section-heading h2 { margin-bottom: 3px; color: var(--navy); font-size: 23px; letter-spacing: -.03em; }
+    .section-heading p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+    .offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .offer-card { display: flex; min-height: 190px; flex-direction: column; padding: 19px; border: 1px solid var(--line); border-radius: 17px; background: #fff; box-shadow: 0 5px 18px #13203908; }
+    .offer-card .bank { color: var(--navy); font-size: 17px; font-weight: 900; }
+    .offer-card .rate { margin: 17px 0 2px; color: var(--green); font-size: 25px; font-weight: 900; letter-spacing: -.03em; }
+    .offer-card .caption { color: var(--muted); font-size: 11px; }
+    .offer-card a { margin-top: auto; padding-top: 13px; color: #885c00; font-size: 12px; font-weight: 900; text-decoration: none; }
+    .calculator { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, .78fr); gap: 22px; padding: 23px; border-radius: 20px; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 28px #1720330a; }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    label { display: block; margin-bottom: 6px; color: #435168; font-size: 12px; font-weight: 800; }
+    input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #d7e0eb; border-radius: 10px; background: #f8fafc; color: var(--ink); font: inherit; font-weight: 700; }
+    input:focus { border-color: #d4a72e; outline: 3px solid #f5c84c44; }
+    .emi-result { display: flex; flex-direction: column; justify-content: center; padding: 22px; border-radius: 16px; background: var(--navy); color: #fff; }
+    .emi-result span { color: #b8c5d7; font-size: 12px; }
+    .emi-result strong { margin: 3px 0 14px; color: var(--gold); font-size: clamp(28px, 4vw, 36px); letter-spacing: -.04em; }
+    .emi-result small { color: #d1d9e5; font-size: 11px; }
+    .primary-button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 11px 17px; border: 0; border-radius: 11px; background: var(--navy); color: var(--gold); cursor: pointer; font: inherit; font-weight: 900; text-decoration: none; }
+    .primary-button:hover { background: #24334b; }
+    .estimate-action { margin-top: 17px; }
+    .disclaimer { margin: 12px 0 0; color: #758196; font-size: 11px; line-height: 1.6; }
+    .faq-list { display: grid; gap: 10px; }
+    details { padding: 15px 17px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    summary { color: var(--navy); cursor: pointer; font-weight: 800; }
+    details p { margin: 9px 0 0; color: var(--muted); font-size: 13px; }
+    footer { padding: 22px 0; background: var(--navy); color: #bbc6d5; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
+    .footer-inner a { color: var(--gold); font-weight: 800; text-decoration: none; }
+    @media (max-width: 760px) {
+      .topbar-inner, main, .footer-inner { width: min(100% - 24px, 600px); }
+      .topbar-inner { min-height: 58px; }
+      main { padding-top: 16px; }
+      .hero, .calculator { grid-template-columns: 1fr; }
+      .offer-grid { grid-template-columns: 1fr; }
+      .offer-card { min-height: 160px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 5px; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .fields { grid-template-columns: 1fr; }
+      .hero-stat { padding: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">The Way Prop <span>India</span></a>
+      <a class="back-link" href="/">← Back to property search</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Home finance, made easier</p>
+        <h1 id="page-title">Find a home loan that fits your plans.</h1>
+        <p class="hero-copy">Compare indicative lender options, estimate your monthly EMI, and request a personalized quote when you’re ready.</p>
+      </div>
+      <div class="hero-stat">
+        <strong>From 8.35% p.a.*</strong>
+        <span>Illustrative starting rate shown for comparison only. Your lender sets the final rate and fees.</span>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="offers-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="offers-title">Compare home loan options</h2>
+          <p>Review current offers and eligibility directly with the lender before applying.</p>
+        </div>
+      </div>
+      <div class="offer-grid">
+        <article class="offer-card">
+          <div class="bank">State Bank of India</div>
+          <div class="rate">8.35% p.a.*</div>
+          <div class="caption">Illustrative starting rate · floating-rate home loan</div>
+          <a href="/?loan=quote">Request a personalized quote →</a>
+        </article>
+        <article class="offer-card">
+          <div class="bank">HDFC Bank</div>
+          <div class="rate">Compare offers</div>
+          <div class="caption">Ask about rate, processing fee, and prepayment terms</div>
+          <a href="/?loan=quote">Request a personalized quote →</a>
+        </article>
+        <article class="offer-card">
+          <div class="bank">ICICI Bank</div>
+          <div class="rate">Compare offers</div>
+          <div class="caption">Check your eligible amount and applicable charges</div>
+          <a href="/?loan=quote">Request a personalized quote →</a>
+        </article>
+      </div>
+      <p class="disclaimer">*Rates are indicative, may change, and depend on lender policy, credit profile, loan amount, tenure, and other eligibility criteria. The Way Prop India does not guarantee approval, rates, or processing-fee waivers. Verify all terms with the lender.</p>
+    </section>
+
+    <section class="section" id="emi-calculator" aria-labelledby="emi-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="emi-title">Home loan EMI calculator</h2>
+          <p>Adjust the amount, interest rate, and tenure to estimate your monthly payment.</p>
+        </div>
+      </div>
+      <div class="calculator">
+        <div class="fields">
+          <div>
+            <label for="loan-amount">Loan amount (₹)</label>
+            <input id="loan-amount" type="number" min="100000" step="100000" value="7500000" inputmode="numeric" />
+          </div>
+          <div>
+            <label for="interest-rate">Interest rate (% p.a.)</label>
+            <input id="interest-rate" type="number" min="0" max="30" step="0.05" value="8.5" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="loan-tenure">Tenure (years)</label>
+            <input id="loan-tenure" type="number" min="1" max="40" step="1" value="20" inputmode="numeric" />
+          </div>
+        </div>
+        <div class="emi-result" aria-live="polite">
+          <span>Estimated monthly EMI</span>
+          <strong id="emi-output">₹0</strong>
+          <small id="interest-output"></small>
+        </div>
+      </div>
+      <a class="primary-button estimate-action" href="/?loan=quote">Check your eligibility →</a>
+      <p class="disclaimer">This calculator provides an estimate using a standard reducing-balance formula. Actual EMI, taxes, insurance, and fees may differ.</p>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="faq-title">Home loan questions</h2>
+          <p>Understand the basics before comparing lender offers.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>How is my home loan EMI calculated?</summary>
+          <p>EMI is calculated from the loan principal, interest rate, and repayment tenure. The estimate above assumes a monthly reducing balance and excludes lender-specific fees.</p>
+        </details>
+        <details>
+          <summary>Will I get the rate shown on this page?</summary>
+          <p>Not necessarily. The rate shown is illustrative only. Each lender determines its rate and eligibility after reviewing your application and current offer terms.</p>
+        </details>
+        <details>
+          <summary>Can I compare pre-approval offers?</summary>
+          <p>Yes. Request a quote and confirm the loan amount, rate type, processing charges, prepayment terms, and approval conditions with the lender.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 The Way Prop India · Home loan information is indicative and not financial advice.</span>
+      <a href="/">Explore verified projects</a>
+    </div>
+  </footer>
+  <script>
+    const amountInput = document.getElementById('loan-amount');
+    const rateInput = document.getElementById('interest-rate');
+    const tenureInput = document.getElementById('loan-tenure');
+    const emiOutput = document.getElementById('emi-output');
+    const interestOutput = document.getElementById('interest-output');
+    const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+
+    function updateEmi() {
+      const principal = Number(amountInput.value);
+      const annualRate = Number(rateInput.value);
+      const years = Number(tenureInput.value);
+      const valid = Number.isFinite(principal) && principal > 0
+        && Number.isFinite(annualRate) && annualRate >= 0 && annualRate <= 30
+        && Number.isFinite(years) && years > 0 && years <= 40;
+      if (!valid) {
+        emiOutput.textContent = 'Enter valid values';
+        interestOutput.textContent = '';
+        return;
+      }
+      const months = years * 12;
+      const monthlyRate = annualRate / 1200;
+      const emi = monthlyRate === 0
+        ? principal / months
+        : principal * monthlyRate * (1 + monthlyRate) ** months / ((1 + monthlyRate) ** months - 1);
+      emiOutput.textContent = inr.format(emi);
+      interestOutput.textContent = `Estimated total interest: ${inr.format(emi * months - principal)} over ${years} years`;
+    }
+
+    [amountInput, rateInput, tenureInput].forEach(input => input.addEventListener('input', updateEmi));
+    updateEmi();
+  </script>
+</body>
+</html>

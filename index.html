@@ -59,6 +59,7 @@
       animation: tickerScroll 36s linear infinite;
     }
     .animate-ticker:hover { animation-play-state: paused; }
+    .city-charminar-image { filter: brightness(1.18) saturate(1.06); }
   </style>
 </head>
 <body class="bg-[#F4F6FA] text-slate-900 font-sans antialiased pb-24 selection:bg-amber-200 selection:text-slate-950">
@@ -98,6 +99,13 @@
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m12 3 2.4 5.2 5.7.7-4.2 4 .9 5.7-4.8-2.8-5 2.8.9-5.7-4.2-4 5.8-.7L12 3Z"/></svg>
           <span class="hidden md:inline">Premium</span>
+        </a>
+
+        <a
+          href="/home-loans.html"
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-extrabold transition whitespace-nowrap"
+        >
+          Home Loans
         </a>
 
         <button
@@ -442,7 +450,7 @@
         <div class="grid grid-cols-3 lg:grid-cols-6 gap-x-2 gap-y-4 place-items-center pb-2">
           <button onclick="selectCity('Hyderabad'); document.getElementById('resultsCount').scrollIntoView({behavior:'smooth'})" class="group flex flex-col items-center gap-2 w-full text-center">
             <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-amber-400 group-hover:border-slate-900 shadow-sm transition bg-slate-100">
-              <img src="/assets/cities/hyderabad-charminar.webp" alt="Charminar, Hyderabad" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" />
+              <img src="/assets/cities/hyderabad-charminar.webp" alt="Charminar, Hyderabad" class="city-charminar-image w-full h-full object-cover group-hover:scale-110 transition duration-300" />
             </div>
             <div>
               <div class="text-xs sm:text-sm font-black text-slate-900 group-hover:text-amber-700">Hyderabad</div>
@@ -500,13 +508,6 @@
             </div>
           </button>
         </div>
-        <p class="mt-3 text-center text-[9px] text-slate-400">
-          City photo credits:
-          <a href="https://commons.wikimedia.org/wiki/File:Charminar_February_2026.jpg" target="_blank" rel="noopener noreferrer" class="underline">Hyderabad — Charminar (Dudva, CC0)</a> ·
-          <a href="https://commons.wikimedia.org/wiki/File:Lighting_of_Vidhana_Soudha.jpg" target="_blank" rel="noopener noreferrer" class="underline">Bengaluru — Vidhana Soudha (Yashaswi.jayakumar, CC BY-SA 4.0)</a> ·
-          <a href="https://commons.wikimedia.org/wiki/File:Chennai_-_bird%27s-eye_view.jpg" target="_blank" rel="noopener noreferrer" class="underline">Chennai — city view (SlowPhoton, CC BY-SA 4.0)</a> ·
-          <a href="https://commons.wikimedia.org/wiki/File:Shaniwar_Wada_during_sunset.jpg" target="_blank" rel="noopener noreferrer" class="underline">Pune — Shaniwar Wada (ny_nihal23, CC BY-SA 4.0)</a>
-        </p>
       </section>
 
       <!-- PROPSHORTS — THE WAY PROP INDIA YOUTUBE VIDEOS -->
@@ -1026,7 +1027,7 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button onclick="openBankSanctionModal()" class="w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition">
+              <button onclick="window.location.href='/home-loans.html'" class="w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition">
                 Instant Bank Sanction →
               </button>
               <button onclick="shareCalculatorWhatsApp()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-black flex items-center justify-center gap-1.5 transition">
@@ -1041,7 +1042,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="text-[10px] font-black text-emerald-700 uppercase tracking-wider">Instant Sanction Check</span>
-              <h3 class="text-base font-black text-slate-900">Home Loan Eligibility & Live Bank Rates</h3>
+              <h3 class="text-base font-black text-slate-900">Home Loan Eligibility & Indicative Bank Rates</h3>
             </div>
             <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl text-xs">
               <span class="font-bold text-slate-600">Net Monthly Income (₹):</span>
@@ -1063,7 +1064,7 @@
             <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
               <div class="text-[10px] font-extrabold text-slate-500 uppercase">Top RERA-Approved Banks</div>
               <div class="flex justify-between font-bold text-slate-800"><span>SBI / HDFC / ICICI</span><span class="text-emerald-700 font-black">8.35% p.a.</span></div>
-              <button onclick="openBankSanctionModal()" class="w-full py-1.5 rounded-lg bg-[#0F172A] text-amber-400 font-black text-[11px]">
+              <button onclick="window.location.href='/home-loans.html'" class="w-full py-1.5 rounded-lg bg-[#0F172A] text-amber-400 font-black text-[11px]">
                 Get Pre-Approval Letter →
               </button>
             </div>
@@ -1235,7 +1236,7 @@
         <div class="text-white font-extrabold uppercase tracking-wider text-[11px]">Buyer Tools & Legal</div>
         <ul class="space-y-1.5 text-slate-400">
           <li><button onclick="openAdvisorModal()" class="hover:text-amber-400">Smart RERA Flat Finder Advisor</button></li>
-          <li><button onclick="openBankSanctionModal()" class="hover:text-amber-400">Home Loan Pre-Approval (SBI / HDFC / ICICI)</button></li>
+          <li><a href="/home-loans.html" class="hover:text-amber-400">Home Loan Rates & EMI Calculator</a></li>
           <li><a href="/advertise" class="hover:text-amber-400">Advertise With Us (Builders & Partners)</a></li>
           <li><button onclick="switchMainTab('emi')" class="hover:text-amber-400">Rent vs. Buy Break-Even Calculator</button></li>
           <li><button onclick="switchMainTab('nri')" class="hover:text-amber-400">NRI Tax, TDS & Repatriation Desk</button></li>
@@ -1518,7 +1519,7 @@
             <button onclick="openProjectInCalculator()" class="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-black text-[11px]">
               Customize EMI →
             </button>
-            <button onclick="openBankSanctionModal()" class="flex-1 py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px]">
+            <button onclick="window.location.href='/home-loans.html'" class="flex-1 py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px]">
               Instant Bank Sanction →
             </button>
           </div>
@@ -1654,7 +1655,7 @@
         <button onclick="document.getElementById('bankSanctionModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold">✕</button>
       </div>
       <div class="p-5 space-y-3 text-xs">
-        <p class="text-slate-600">Compare lowest RERA-approved home loan rates (starting <strong>8.35% p.a.</strong>) with zero processing fee offers.</p>
+        <p class="text-slate-600">Compare indicative home loan rates starting at <strong>8.35% p.a.</strong>. Final rates, fees, and eligibility depend on the lender and your application.</p>
         <form onsubmit="submitBankSanction(event)" class="space-y-3">
           <div>
             <label class="block font-extrabold text-slate-700 mb-1">Applicant Name *</label>
@@ -1748,6 +1749,10 @@
         </div>
 
         <div id="menuCategoryContent" class="space-y-3"></div>
+
+        <a href="/home-loans.html" class="block rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-xs font-black text-slate-900">
+          Home Loan Rates & EMI Calculator →
+        </a>
 
         <div class="pt-1 space-y-2">
           <div class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Switch RERA Metro Hub</div>
@@ -2465,7 +2470,7 @@
     // =========================================================================
     // ONE-TAP BRANDED PROPERTY BROCHURE (COLOR PDF DOWNLOAD)
     // =========================================================================
-    function openDueDiligenceReport() {
+    async function openDueDiligenceReport() {
       const p = PROJECTS.find(item => item.id === state.activeProjectId);
       if (!p) return;
       const cost = computeAllIn(p);
@@ -2496,7 +2501,7 @@
         : '';
       const brochure = document.createElement('div');
       brochure.className = 'twpi-brochure';
-      brochure.style.cssText = 'position:fixed;left:-12000px;top:0;width:794px;z-index:-1;background:#f3f5f9;';
+      brochure.style.cssText = 'position:fixed;left:0;top:0;width:794px;z-index:1000;background:#f3f5f9;';
       brochure.innerHTML = `
         <style>
           .twpi-brochure{box-sizing:border-box;padding:24px;background:#f3f5f9;color:#172033;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5}
@@ -2576,35 +2581,74 @@
         brochure.remove();
         restoreButtons();
       };
-      const reportError = error => {
+      let printFallbackActive = false;
+      const printFallback = error => {
+        printFallbackActive = true;
         console.error(`Unable to generate the ${p.name} project brochure.`, error);
-        window.alert('The project brochure could not be generated. Please try again or use “Save brochure as PDF” from the project page.');
+        const printStyles = document.createElement('style');
+        printStyles.textContent = `
+          @page { size: A4; margin: 8mm; }
+          @media print {
+            body { margin: 0 !important; background: #fff !important; }
+            body > :not(.twpi-brochure) { display: none !important; }
+            .twpi-brochure { position: static !important; width: 100% !important; z-index: auto !important; }
+          }
+        `;
+        document.head.append(printStyles);
+        brochure.style.cssText = 'position:static;width:100%;z-index:auto;background:#f3f5f9;';
+        const finishPrint = () => {
+          printStyles.remove();
+          cleanup();
+        };
+        window.addEventListener('afterprint', finishPrint, { once: true });
+        window.alert('Direct PDF download is unavailable. Choose “Save as PDF” in the print dialog to download this brochure.');
+        try {
+          window.print();
+        } catch (printError) {
+          finishPrint();
+          console.error('Unable to open the project brochure print dialog.', printError);
+          window.alert('The project brochure could not be printed. Please try again.');
+        }
       };
 
       if (typeof window.html2pdf !== 'function') {
-        cleanup();
-        reportError(new Error('The brochure PDF library did not load.'));
+        printFallback(new Error('The brochure PDF library did not load.'));
         return;
       }
 
       try {
-        const pdfTask = window.html2pdf()
+        if (document.fonts?.ready) await document.fonts.ready;
+        await Promise.all([...brochure.querySelectorAll('img')].map(image => {
+          if (image.complete) return Promise.resolve();
+          return new Promise(resolve => {
+            image.addEventListener('load', resolve, { once: true });
+            image.addEventListener('error', resolve, { once: true });
+            window.setTimeout(resolve, 4000);
+          });
+        }));
+        await window.html2pdf()
           .set({
             margin: [8, 8, 8, 8],
             filename: fileName,
             image: { type: 'jpeg', quality: 0.96 },
-            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#f3f5f9' },
+            html2canvas: {
+              scale: 2,
+              useCORS: true,
+              backgroundColor: '#f3f5f9',
+              windowWidth: 794,
+              windowHeight: brochure.scrollHeight,
+              scrollX: 0,
+              scrollY: 0
+            },
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
             pagebreak: { mode: ['css', 'legacy'], avoid: ['.brochure-card', '.brochure-panel', '.brochure-footer'] }
           })
           .from(brochure)
           .save();
-        Promise.resolve(pdfTask)
-          .catch(reportError)
-          .finally(cleanup);
       } catch (error) {
-        cleanup();
-        reportError(error);
+        printFallback(error);
+      } finally {
+        if (!printFallbackActive) cleanup();
       }
     }
 
@@ -5020,6 +5064,13 @@
       if (params.get('login') === '1') {
         openLoginModal();
         params.delete('login');
+        const nextUrl = `${window.location.pathname}${params.toString() ? `?${params}` : ''}${window.location.hash}`;
+        window.history.replaceState({}, '', nextUrl);
+      }
+
+      if (params.get('loan') === 'quote') {
+        openBankSanctionModal();
+        params.delete('loan');
         const nextUrl = `${window.location.pathname}${params.toString() ? `?${params}` : ''}${window.location.hash}`;
         window.history.replaceState({}, '', nextUrl);
       }
