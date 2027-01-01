@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/icon.svg" />
   <meta name="theme-color" content="#0F172A" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
   <style>
     .font-sans { font-family: "Segoe UI Variable", Inter, ui-sans-serif, system-ui, sans-serif; }
     .font-display { font-family: "Aptos Display", "Segoe UI Variable", Inter, ui-sans-serif, system-ui, sans-serif; }
@@ -2498,6 +2498,33 @@
         });
       };
 
+      const loadPdfLibrary = async () => {
+        if (typeof window.html2pdf === 'function') return true;
+        const sources = [
+          'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js',
+          'https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js'
+        ];
+        for (const source of sources) {
+          const loaded = await new Promise(resolve => {
+            const script = document.createElement('script');
+            const timeout = window.setTimeout(() => resolve(false), 7000);
+            script.src = source;
+            script.async = true;
+            script.onload = () => {
+              window.clearTimeout(timeout);
+              resolve(typeof window.html2pdf === 'function');
+            };
+            script.onerror = () => {
+              window.clearTimeout(timeout);
+              resolve(false);
+            };
+            document.head.append(script);
+          });
+          if (loaded) return true;
+        }
+        return false;
+      };
+
       const amenities = (p.amenities || '').split(/,\s+(?=[A-Za-z0-9])/).filter(Boolean);
       const heroImage = document.getElementById('modalHeroImg');
       const imageMarkup = heroImage && !heroImage.classList.contains('hidden') && heroImage.currentSrc
@@ -2505,7 +2532,7 @@
         : '';
       const brochure = document.createElement('div');
       brochure.className = 'twpi-brochure';
-      brochure.style.cssText = 'position:fixed;left:0;top:0;width:794px;z-index:1000;background:#f3f5f9;';
+      brochure.style.cssText = 'position:absolute;left:-10000px;top:0;width:794px;z-index:-1;visibility:visible;overflow:visible;background:#f3f5f9;';
       brochure.innerHTML = `
         <style>
           .twpi-brochure{box-sizing:border-box;padding:24px;background:#f3f5f9;color:#172033;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5}
@@ -2595,11 +2622,13 @@
           @media print {
             body { margin: 0 !important; background: #fff !important; }
             body > :not(.twpi-brochure) { display: none !important; }
-            .twpi-brochure { position: static !important; width: 100% !important; z-index: auto !important; }
+            .twpi-brochure { position: static !important; left: auto !important; top: auto !important; width: 100% !important; max-width: none !important; z-index: auto !important; visibility: visible !important; }
+            .twpi-brochure img { break-inside: avoid; }
+            .brochure-section, .brochure-cover, .brochure-footer { break-inside: avoid; }
           }
         `;
         document.head.append(printStyles);
-        brochure.style.cssText = 'position:static;width:100%;z-index:auto;background:#f3f5f9;';
+        brochure.style.cssText = 'position:static;left:auto;top:auto;width:100%;z-index:auto;visibility:visible;overflow:visible;background:#f3f5f9;';
         const finishPrint = () => {
           printStyles.remove();
           cleanup();
@@ -2615,7 +2644,7 @@
         }
       };
 
-      if (typeof window.html2pdf !== 'function') {
+      if (!await loadPdfLibrary()) {
         printFallback(new Error('The brochure PDF library did not load.'));
         return;
       }
@@ -2623,6 +2652,7 @@
       try {
         if (document.fonts?.ready) await document.fonts.ready;
         await Promise.all([...brochure.querySelectorAll('img')].map(image => {
+          image.setAttribute('crossorigin', 'anonymous');
           if (image.complete) return Promise.resolve();
           return new Promise(resolve => {
             image.addEventListener('load', resolve, { once: true });
@@ -2630,6 +2660,9 @@
             window.setTimeout(resolve, 4000);
           });
         }));
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        brochure.style.left = '0';
+        brochure.style.zIndex = '1000';
         await window.html2pdf()
           .set({
             margin: [8, 8, 8, 8],
