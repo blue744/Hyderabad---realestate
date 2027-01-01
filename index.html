@@ -260,47 +260,52 @@
 
     <!-- SEARCH VERIFIED HOMES -->
     <div class="relative z-20 max-w-5xl mx-auto px-3.5 sm:px-6 -mt-7 sm:-mt-10">
-      <div class="relative bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-amber-200/80 p-2.5 sm:p-4">
-        <div class="flex items-center justify-between gap-2 px-1 sm:px-2 pb-2">
+      <div id="premiumSearchShell" class="relative rounded-[1.35rem] sm:rounded-[1.75rem] bg-white/95 backdrop-blur-xl border border-white/80 shadow-[0_18px_55px_-18px_rgba(15,23,42,.38)] ring-1 ring-slate-900/5 p-2.5 sm:p-3.5 transition">
+        <div class="flex items-center justify-between gap-2 px-1 sm:px-2 pb-2.5">
           <div>
-            <p class="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.14em] text-amber-700">Start your home search</p>
-            <p class="text-[10px] sm:text-xs font-semibold text-slate-500">Filter by property type, location or builder</p>
+            <p class="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.16em] text-amber-700">Discover verified homes</p>
+            <p class="text-[10px] sm:text-xs font-semibold text-slate-500">Search by area, project, builder or RERA ID</p>
           </div>
-          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-black">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            RERA-focused listings
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/80 text-[10px] font-black">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,.12)]"></span>
+            RERA-first results
           </span>
         </div>
-        <div class="flex items-center gap-2">
-          <div class="flex items-center gap-1 sm:gap-2 bg-slate-100 rounded-xl sm:rounded-2xl px-2 sm:px-3 py-2.5 shrink-0">
-            <select id="typeFilter" onchange="applyFilters()" aria-label="Property type" class="w-[82px] sm:w-auto bg-transparent text-[10px] sm:text-xs font-black text-slate-900 focus:outline-none">
-              <option value="ALL">All Residential</option>
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <div class="flex items-center bg-slate-100/90 rounded-xl sm:rounded-2xl px-2 sm:px-3 py-2.5 shrink-0 border border-slate-200/70">
+            <svg class="hidden sm:block w-4 h-4 text-slate-500 mr-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 9h6m-6 4h6m-6 4h6"/></svg>
+            <select id="typeFilter" onchange="applyFilters()" aria-label="Property type" class="w-[72px] sm:w-auto bg-transparent text-[10px] sm:text-xs font-black text-slate-900 focus:outline-none cursor-pointer">
+              <option value="ALL">All types</option>
               <option value="Apartment">Apartments</option>
               <option value="Villa">Villas</option>
               <option value="Plot">RERA Plots</option>
             </select>
           </div>
 
-          <div class="flex items-center gap-2.5 flex-1 min-w-0 px-2 py-1.5">
+          <div id="searchInputShell" class="flex items-center gap-2 sm:gap-2.5 flex-1 min-w-0 px-2.5 sm:px-3 py-2.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200/90 transition-all">
             <svg class="w-5 h-5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
             </svg>
             <input
               id="searchInput"
               type="text"
+              autocomplete="off"
               oninput="handleSearchInput()"
+              onfocus="handleSearchFocus()"
+              onblur="setTimeout(handleSearchBlur, 120)"
               onkeydown="handleSearchKeydown(event)"
-              placeholder="Search area, project or builder..."
+              placeholder="Area, project or builder..."
               class="w-full min-w-0 bg-transparent text-xs sm:text-sm font-bold text-slate-900 placeholder-slate-500 focus:outline-none"
             />
-            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden text-xs font-black text-slate-400 hover:text-slate-700 px-1">✕</button>
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 text-[11px] font-black shrink-0">✕</button>
           </div>
 
-          <button onclick="runProjectSearch()" class="px-4 sm:px-6 py-2.5 rounded-xl sm:rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-black shadow-sm transition shrink-0">
-            Find Homes
+          <button onclick="runProjectSearch()" aria-label="Search homes" class="h-10 sm:h-11 px-3.5 sm:px-6 rounded-xl sm:rounded-2xl bg-slate-950 hover:bg-slate-800 text-white sm:text-amber-300 text-xs sm:text-sm font-black shadow-[0_8px_20px_-8px_rgba(15,23,42,.7)] transition shrink-0">
+            <span class="hidden sm:inline">Search homes</span>
+            <svg class="sm:hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
           </button>
         </div>
-        <div id="searchSuggestions" class="hidden absolute left-2.5 right-2.5 sm:left-3.5 sm:right-3.5 top-full mt-2 z-30 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden"></div>
+        <div id="searchSuggestions" class="hidden absolute left-2.5 right-2.5 sm:left-3.5 sm:right-3.5 top-[calc(100%-1px)] mt-2 z-30 bg-white border border-slate-200/90 rounded-2xl shadow-[0_22px_60px_-20px_rgba(15,23,42,.42)] overflow-hidden"></div>
       </div>
 
       <!-- Recent / Popular Corridor Pills Row -->
@@ -2961,9 +2966,30 @@
     function handleSearchInput() {
       const val = document.getElementById('searchInput').value.trim();
       document.getElementById('clearSearchBtn').classList.toggle('hidden', !val);
+      activeSearchSuggestion = -1;
       state.showAll = true;
       applyFilters();
       renderSearchSuggestions(val);
+    }
+
+    let activeSearchSuggestion = -1;
+
+    function handleSearchFocus() {
+      const shell = document.getElementById('searchInputShell');
+      const premiumShell = document.getElementById('premiumSearchShell');
+      shell?.classList.add('bg-white', 'border-amber-400', 'ring-4', 'ring-amber-100');
+      premiumShell?.classList.add('shadow-[0_22px_70px_-18px_rgba(15,23,42,.48)]');
+      const val = document.getElementById('searchInput')?.value.trim();
+      if (val) renderSearchSuggestions(val);
+      else renderSearchSuggestions('');
+    }
+
+    function handleSearchBlur() {
+      const shell = document.getElementById('searchInputShell');
+      const premiumShell = document.getElementById('premiumSearchShell');
+      shell?.classList.remove('bg-white', 'border-amber-400', 'ring-4', 'ring-amber-100');
+      premiumShell?.classList.remove('shadow-[0_22px_70px_-18px_rgba(15,23,42,.48)]');
+      hideSearchSuggestions();
     }
 
     function getSearchTerms(value) {
@@ -2981,8 +3007,26 @@
 
       const terms = getSearchTerms(value);
       if (!terms.length) {
-        box.classList.add('hidden');
-        box.innerHTML = '';
+        const popular = (CITY_CORRIDORS[state.city] || CITY_CORRIDORS['Hyderabad']).slice(0, 5);
+        box.innerHTML = `
+          <div class="px-4 pt-3 pb-2 flex items-center justify-between">
+            <span class="text-[9px] font-black uppercase tracking-[0.14em] text-slate-400">Popular in ${escapeHtml(state.city)}</span>
+            <span class="text-[9px] font-bold text-slate-400">Press Enter to search</span>
+          </div>
+          ${popular.map((term, index) => `
+            <button type="button" data-search-suggestion onclick="quickSearchCorridor(${escapeHtml(JSON.stringify(term))}); hideSearchSuggestions();" class="search-suggestion-row w-full px-4 py-2.5 flex items-center gap-3 text-left hover:bg-amber-50 border-t border-slate-100 ${index === activeSearchSuggestion ? 'bg-amber-50' : ''}">
+              <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.1 7-12a7 7 0 10-14 0c0 6.9 7 12 7 12z"/><circle cx="12" cy="9" r="2"/></svg>
+              </span>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-black text-slate-900">${escapeHtml(term)}</div>
+                <div class="text-[10px] font-bold text-slate-500">${escapeHtml(state.city)} • Popular location</div>
+              </div>
+              <span class="ml-auto text-slate-300">→</span>
+            </button>
+          `).join('')}
+        `;
+        box.classList.remove('hidden');
         return;
       }
 
@@ -3007,17 +3051,37 @@
       }).slice(0, 6);
 
       if (!matches.length) {
-        box.innerHTML = '<div class="px-4 py-3 text-xs font-bold text-slate-500">No projects found. Try a project name, builder, locality or RERA ID.</div>';
-      } else {
-        box.innerHTML = matches.map(p => `
-          <button type="button" onclick="openProjectModal(${p.id}); hideSearchSuggestions();" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-amber-50 border-b last:border-b-0 border-slate-100">
-            <div class="min-w-0">
-              <div class="text-xs sm:text-sm font-black text-slate-900 truncate">${escapeHtml(p.name)}</div>
-              <div class="text-[10px] sm:text-[11px] font-bold text-slate-500 truncate">${escapeHtml(p.locality)}, ${escapeHtml(p.city)} • ${escapeHtml(p.builder)}</div>
+        box.innerHTML = `
+          <div class="px-4 py-5 text-center">
+            <div class="w-10 h-10 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
             </div>
-            <span class="text-[10px] font-black text-amber-700 shrink-0">${formatLakhs(p.priceMin)}+</span>
+            <div class="text-xs font-black text-slate-800">No exact match found</div>
+            <p class="text-[10px] text-slate-500 mt-1">Try a project name, builder, locality or RERA ID.</p>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="px-4 pt-3 pb-2 flex items-center justify-between border-b border-slate-100">
+            <span class="text-[9px] font-black uppercase tracking-[0.14em] text-slate-400">Top matches</span>
+            <span class="text-[9px] font-bold text-emerald-700">${matches.length} verified suggestion${matches.length === 1 ? '' : 's'}</span>
+          </div>
+          ${matches.map((p, index) => `
+          <button type="button" data-search-suggestion onclick="openProjectModal(${p.id}); hideSearchSuggestions();" class="search-suggestion-row w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-amber-50 border-b last:border-b-0 border-slate-100 ${index === activeSearchSuggestion ? 'bg-amber-50' : ''}">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <div class="text-xs sm:text-sm font-black text-slate-900 truncate">${escapeHtml(p.name)}</div>
+                <span class="px-1.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-100 text-[8px] font-black text-emerald-700 shrink-0">RERA</span>
+              </div>
+              <div class="text-[10px] sm:text-[11px] font-bold text-slate-500 truncate mt-0.5">${escapeHtml(p.locality)}, ${escapeHtml(p.city)} • ${escapeHtml(p.builder)}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-[10px] font-black text-slate-900">${formatLakhs(p.priceMin)}+</div>
+              <div class="text-[9px] font-bold text-slate-400">${escapeHtml(p.type)}</div>
+            </div>
           </button>
-        `).join('');
+        `).join('')}
+        `;
       }
       box.classList.remove('hidden');
     }
@@ -3034,9 +3098,25 @@
     }
 
     function handleSearchKeydown(event) {
-      if (event.key === 'Enter') {
+      const box = document.getElementById('searchSuggestions');
+      const rows = box?.querySelectorAll('[data-search-suggestion]') || [];
+      if (event.key === 'ArrowDown' && rows.length) {
         event.preventDefault();
-        runProjectSearch();
+        activeSearchSuggestion = (activeSearchSuggestion + 1) % rows.length;
+        rows.forEach((row, index) => row.classList.toggle('bg-amber-50', index === activeSearchSuggestion));
+        rows[activeSearchSuggestion]?.scrollIntoView({ block: 'nearest' });
+      } else if (event.key === 'ArrowUp' && rows.length) {
+        event.preventDefault();
+        activeSearchSuggestion = activeSearchSuggestion <= 0 ? rows.length - 1 : activeSearchSuggestion - 1;
+        rows.forEach((row, index) => row.classList.toggle('bg-amber-50', index === activeSearchSuggestion));
+        rows[activeSearchSuggestion]?.scrollIntoView({ block: 'nearest' });
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (activeSearchSuggestion >= 0 && rows[activeSearchSuggestion]) {
+          rows[activeSearchSuggestion].click();
+        } else {
+          runProjectSearch();
+        }
       } else if (event.key === 'Escape') {
         hideSearchSuggestions();
       }
@@ -3046,6 +3126,7 @@
       document.getElementById('searchInput').value = '';
       document.getElementById('clearSearchBtn').classList.add('hidden');
       document.getElementById('searchSuggestions')?.classList.add('hidden');
+      activeSearchSuggestion = -1;
       state.commuteHubName = '';
       state.commuteKeywords = null;
       state.showAll = false;
