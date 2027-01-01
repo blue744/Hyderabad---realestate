@@ -1,14 +1,17 @@
 import os
 import re
 import csv
+import json
 import io
 import sqlite3
 import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from collections import defaultdict
 from datetime import datetime, timedelta
-from functools import wraps
+from functools import lru_cache, wraps
+from html.parser import HTMLParser
 from flask import (
     Flask,
     request,
@@ -17,6 +20,7 @@ from flask import (
     send_from_directory,
     redirect,
     Response,
+    abort,
 )
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -25,6 +29,7 @@ ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
 ADMIN_PASS = os.environ.get("ADMIN_PASS", "TheWayProp@2026")
 CANONICAL_HOST = "thewaypropindia.com"
 INDEXNOW_KEY = "7e4b9c2a8f104d3b9a6c5e12d48f091b"
+SITE_ORIGIN = "https://thewaypropindia.com"
 YOUTUBE_CHANNEL_HANDLE = os.environ.get("YOUTUBE_CHANNEL_HANDLE", "@Thewaypropindia")
 YOUTUBE_CHANNEL_ID = os.environ.get("YOUTUBE_CHANNEL_ID", "")
 YOUTUBE_SYNC_INTERVAL = timedelta(days=7)
@@ -134,6 +139,59 @@ def init_db():
 
 
 init_db()
+
+
+@lru_cache(maxsize=1)
+def load_site_content():
+    with open(os.path.join(BASE_DIR, "projects.json"), encoding="utf-8") as content_file:
+        data = json.load(content_file)
+    return data.get("projects", []), data.get("news", [])
+
+
+class CanonicalPageParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.canonical = None
+        self.robots = ""
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == "link" and attributes.get("rel", "").lower() == "canonical":
+            self.canonical = attributes.get("href")
+        elif tag == "meta" and attributes.get("name", "").lower() == "robots":
+            self.robots = attributes.get("content", "")
+
+
+@lru_cache(maxsize=1)
+def static_canonical_urls():
+    canonical_urls = set()
+    for current_dir, dirs, files in os.walk(BASE_DIR):
+        dirs[:] = [name for name in dirs if name != ".git"]
+        for filename in files:
+            if not filename.lower().endswith(".html"):
+                continue
+            path = os.path.join(current_dir, filename)
+            try:
+                with open(path, encoding="utf-8", errors="replace") as page_file:
+                    parser = CanonicalPageParser()
+                    parser.feed(page_file.read())
+            except OSError:
+                app.logger.exception("Unable to read HTML page while building sitemap: %s", path)
+                continue
+            canonical = parser.canonical
+            if (
+                canonical
+                and canonical.startswith(SITE_ORIGIN + "/")
+                and "noindex" not in parser.robots.lower()
+                and not urllib.parse.urlparse(canonical).query
+                and not urllib.parse.urlparse(canonical).fragment
+            ):
+                canonical_urls.add(canonical)
+    return canonical_urls
+
+
+def slugify(value):
+    return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
 
 
 def _fetch_youtube_channel_id():
@@ -959,6 +1017,11 @@ def propshorts_page():
     )
 
 
+@app.route("/propshorts/")
+def propshorts_index_page():
+    return send_from_directory(os.path.join(BASE_DIR, "propshorts"), "index.html")
+
+
 @app.route("/api/propshorts")
 def propshorts_feed():
     channel_id, sync_error = sync_propshorts_from_youtube()
@@ -1074,52 +1137,74 @@ self.addEventListener('fetch', (e) => {});"""
 
 @app.route("/sitemap.xml")
 def serve_sitemap():
-    today = datetime.utcnow().strftime("%Y-%m-%d")
-    urls = []
-
-    def add_url(loc, freq="weekly", prio="0.80"):
-        urls.append(
-            f"<url><loc>{loc}</loc><lastmod>{today}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority></url>"
-        )
-
-    add_url("https://thewaypropindia.com/", "daily", "1.0")
-    add_url("https://thewaypropindia.com/premium.html", "weekly", "0.85")
-    add_url("https://thewaypropindia.com/propshorts", "daily", "0.92")
-    add_url("https://thewaypropindia.com/advertise", "monthly", "0.80")
-    add_url("https://thewaypropindia.com/about", "monthly", "0.75")
-    add_url("https://thewaypropindia.com/privacy-policy", "monthly", "0.70")
-    add_url("https://thewaypropindia.com/contact", "monthly", "0.80")
-    add_url("https://thewaypropindia.com/blog", "weekly", "0.90")
-
-    for bl in SEO_BLOGS:
-        add_url(f"https://thewaypropindia.com/blog/{bl['slug']}", "weekly", "0.89")
-
-    for t in SEO_TOOLS:
-        add_url(f"https://thewaypropindia.com/tools/{t['slug']}", "weekly", "0.90")
-
-    for b in SEO_BEST_GUIDES:
-        add_url(f"https://thewaypropindia.com/best/{b['slug']}", "weekly", "0.90")
-
-    for c in SEO_CITIES:
-        add_url(f"https://thewaypropindia.com/city/{c['slug']}", "daily", "0.92")
-        for corr in c["corridors"]:
-            c_slug = re.sub(r"[^a-z0-9]+", "-", f"{corr}-{c['slug']}".lower()).strip("-")
-            add_url(f"https://thewaypropindia.com/corridor/{c_slug}", "weekly", "0.85")
-
-    for comp in SEO_COMPARISONS:
-        add_url(f"https://thewaypropindia.com/compare/{comp['slug']}", "weekly", "0.86")
-
-    for p in SEO_PROJECTS:
-        add_url(f"https://thewaypropindia.com/project/{p['slug']}", "weekly", "0.90")
-        rera_clean = re.sub(r"[^a-zA-Z0-9]+", "-", p["rera_id"]).strip("-").lower()
-        add_url(f"https://thewaypropindia.com/rera/{rera_clean}", "monthly", "0.78")
-
-    xml = (
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "\n".join(urls)
-        + "\n</urlset>"
+    urls = static_canonical_urls()
+    urls.update(
+        {
+            f"{SITE_ORIGIN}/",
+            f"{SITE_ORIGIN}/premium.html",
+            f"{SITE_ORIGIN}/propshorts",
+            f"{SITE_ORIGIN}/advertise",
+            f"{SITE_ORIGIN}/about",
+            f"{SITE_ORIGIN}/privacy-policy",
+            f"{SITE_ORIGIN}/contact",
+            f"{SITE_ORIGIN}/blog",
+        }
     )
+
+    for blog in SEO_BLOGS:
+        urls.add(f"{SITE_ORIGIN}/blog/{blog['slug']}")
+    for tool in SEO_TOOLS:
+        urls.add(f"{SITE_ORIGIN}/tools/{tool['slug']}")
+    for guide in SEO_BEST_GUIDES:
+        urls.add(f"{SITE_ORIGIN}/best/{guide['slug']}")
+    for city in SEO_CITIES:
+        urls.add(f"{SITE_ORIGIN}/city/{city['slug']}")
+        for corridor in city["corridors"]:
+            corridor_slug = slugify(f"{corridor}-{city['slug']}")
+            urls.add(f"{SITE_ORIGIN}/corridor/{corridor_slug}")
+    for comparison in SEO_COMPARISONS:
+        urls.add(f"{SITE_ORIGIN}/compare/{comparison['slug']}")
+    for project in SEO_PROJECTS:
+        urls.add(f"{SITE_ORIGIN}/project/{project['slug']}")
+    urls.add(f"{SITE_ORIGIN}/projects/")
+
+    projects, news = load_site_content()
+    for project in projects:
+        project_id = project.get("id", "")
+        if not project_id or not re.fullmatch(r"[a-z0-9-]+", project_id):
+            continue
+        static_url = f"{SITE_ORIGIN}/projects/{project_id}.html"
+        static_path = os.path.join(BASE_DIR, "projects", f"{project_id}.html")
+        if static_url not in urls and not os.path.isfile(static_path):
+            urls.add(f"{SITE_ORIGIN}/project/{project_id}")
+
+    for article in news:
+        article_id = article.get("id", "")
+        if article_id and re.fullmatch(r"[a-z0-9-]+", article_id):
+            urls.add(f"{SITE_ORIGIN}/news/article/{article_id}")
+
+    locality_projects = defaultdict(list)
+    for project in projects:
+        city_name = (project.get("city") or "").strip()
+        locality = (project.get("locality") or "").strip()
+        if city_name and locality:
+            locality_projects[(city_name, locality)].append(project)
+    for (city_name, locality), area_projects in locality_projects.items():
+        if len(area_projects) < 2:
+            continue
+        area_slug = slugify(f"{city_name}-{locality}")
+        static_url = f"{SITE_ORIGIN}/locations/{area_slug}.html"
+        static_path = os.path.join(BASE_DIR, "locations", f"{area_slug}.html")
+        if static_url not in urls and not os.path.isfile(static_path):
+            urls.add(f"{SITE_ORIGIN}/area/{area_slug}")
+
+    urlset = ET.Element(
+        "urlset",
+        xmlns="http://www.sitemaps.org/schemas/sitemap/0.9",
+    )
+    for url in sorted(urls):
+        ET.SubElement(ET.SubElement(urlset, "url"), "loc").text = url
+    xml = ET.tostring(urlset, encoding="utf-8", xml_declaration=True)
     return Response(xml, mimetype="application/xml")
 
 
@@ -1233,22 +1318,132 @@ def corridor_seo_page(corridor_slug):
 def project_seo_page(project_slug):
     proj = next((p for p in SEO_PROJECTS if p["slug"] == project_slug), None)
     if not proj:
-        readable = project_slug.replace("-", " ").title()
-        proj = {
-            "slug": project_slug,
-            "name": readable,
-            "builder": "RERA Registered Developer",
-            "city": "Hyderabad",
-            "locality": readable,
-            "rera_id": project_slug.upper(),
-            "price": "₹1.15 Cr – ₹3.20 Cr",
-            "config": "2, 3 & 4 BHK RERA Residences",
-            "possession": "2026 – 2028",
-            "rate": "₹8,900/sq.ft",
-            "highlights": "Verified State RERA project with construction-linked payment plan, bank loan approval, and zero-spam cost sheet.",
-            "best_for": "Verified RERA homebuyers seeking transparent sq.ft pricing",
-            "not_for": "Unapproved / non-RERA plots",
-        }
+        projects, _ = load_site_content()
+        catalog_project = next(
+            (
+                item
+                for item in projects
+                if item.get("id") == project_slug
+                or slugify(item.get("rera") or "") == project_slug.lower()
+            ),
+            None,
+        )
+        if not catalog_project:
+            abort(404)
+        project_id = catalog_project.get("id", "")
+        project_file = os.path.join(BASE_DIR, "projects", f"{project_id}.html")
+        if os.path.isfile(project_file):
+            return redirect(f"/projects/{project_id}.html", code=301)
+
+        price_range = ""
+        minimum = catalog_project.get("minCr")
+        maximum = catalog_project.get("maxCr")
+        if isinstance(minimum, (int, float)) and isinstance(maximum, (int, float)):
+            price_range = f"₹{minimum:g} Cr – ₹{maximum:g} Cr"
+        elif isinstance(minimum, (int, float)):
+            price_range = f"From ₹{minimum:g} Cr"
+        elif isinstance(maximum, (int, float)):
+            price_range = f"Up to ₹{maximum:g} Cr"
+        rate_sqft = catalog_project.get("rateSqft")
+        rate = f"₹{rate_sqft:,.0f} / sq.ft" if isinstance(rate_sqft, (int, float)) else ""
+        photos = catalog_project.get("photos")
+        image = catalog_project.get("photo") or (
+            photos[0] if isinstance(photos, list) and photos else ""
+        )
+        if isinstance(image, dict):
+            image = image.get("url", "")
+        if not isinstance(image, str) or not image.startswith("https://"):
+            image = ""
+        city_name = catalog_project.get("city", "")
+        if city_name == "Delhi-NCR":
+            city_name = "Delhi NCR"
+        location = ", ".join(
+            value
+            for value in (catalog_project.get("locality", ""), city_name)
+            if value
+        )
+        canonical = f"{SITE_ORIGIN}/project/{project_id}"
+        project_name = catalog_project.get("name", "Residential Project")
+        title = f"{project_name} in {location}" if location else project_name
+        summary_parts = [
+            catalog_project.get("name", "This project"),
+            f"by {catalog_project['builder']}" if catalog_project.get("builder") else "",
+            f"in {location}" if location else "",
+            f"with {catalog_project['bhkLabel']}" if catalog_project.get("bhkLabel") else "",
+            f"RERA ID {catalog_project['rera']}" if catalog_project.get("rera") else "",
+        ]
+        summary = " ".join(part for part in summary_parts if part) + "."
+        return render_template_string(
+            """
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+              <meta charset="UTF-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+              <meta name="description" content="{{ summary }}" />
+              <meta name="robots" content="index, follow, max-image-preview:large" />
+              <link rel="canonical" href="{{ canonical }}" />
+              <title>{{ title }} | The Way Prop India</title>
+              <style>
+                *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172033;font:16px/1.6 Inter,"Segoe UI",sans-serif}
+                header{padding:16px;background:#101827;color:#fff}header a{color:#f5c84c;text-decoration:none;font-weight:800}
+                main{width:min(900px,calc(100% - 32px));margin:30px auto 60px}
+                .card{padding:clamp(20px,4vw,36px);border:1px solid #dfe5ed;border-radius:20px;background:#fff;box-shadow:0 14px 38px #1320390d}
+                .eyebrow{color:#7b5a19;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+                h1{margin:8px 0;font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.04em;color:#101827}
+                .muted{color:#657187}.hero{width:100%;max-height:420px;object-fit:cover;border-radius:14px;margin:18px 0}
+                .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px 0}
+                .fact{padding:14px;border-radius:12px;background:#f6f8fb}.fact small{display:block;color:#657187;font-size:11px;font-weight:700;text-transform:uppercase}.fact strong{display:block;margin-top:4px}
+                .amenities{display:flex;gap:8px;flex-wrap:wrap;padding:0;list-style:none}.amenities li{padding:6px 10px;border:1px solid #dfe5ed;border-radius:999px;background:#f8fafc;font-size:13px}
+                .cta{display:inline-block;padding:11px 16px;border-radius:10px;background:#101827;color:#f5c84c;text-decoration:none;font-weight:800}
+              </style>
+            </head>
+            <body>
+              <header><a href="/">The Way Prop India</a></header>
+              <main>
+                <article class="card">
+                  <p class="eyebrow">{{ project.propertyType or "Residential" }} · {{ project.status or "Project details" }}</p>
+                  <h1>{{ project.name }}</h1>
+                  <p class="muted">{{ location }}{% if project.builder %} · By {{ project.builder }}{% endif %}</p>
+                  {% if image %}<img class="hero" src="{{ image }}" alt="{{ project.name }} in {{ location }}" />{% endif %}
+                  <p>{{ project.note or summary }}</p>
+                  <div class="facts">
+                    {% if price_range %}<div class="fact"><small>Indicative price range</small><strong>{{ price_range }}</strong></div>{% endif %}
+                    {% if rate %}<div class="fact"><small>Indicative rate</small><strong>{{ rate }}</strong></div>{% endif %}
+                    {% if project.bhkLabel %}<div class="fact"><small>Configurations</small><strong>{{ project.bhkLabel }}</strong></div>{% endif %}
+                    {% if project.areaLabel %}<div class="fact"><small>Unit sizes</small><strong>{{ project.areaLabel }}</strong></div>{% endif %}
+                    {% if project.endDate %}<div class="fact"><small>Possession date</small><strong>{{ project.endDate }}</strong></div>{% endif %}
+                    {% if project.rera %}<div class="fact"><small>RERA registration</small><strong>{{ project.rera }}</strong></div>{% endif %}
+                  </div>
+                  {% if project.clubhouse %}
+                    <h2>Clubhouse and shared facilities</h2>
+                    {% if project.clubhouse.size %}<p><strong>{{ project.clubhouse.size }}</strong></p>{% endif %}
+                    {% if project.clubhouse.details %}<p>{{ project.clubhouse.details }}</p>{% endif %}
+                  {% endif %}
+                  {% if project.amenities %}
+                    <h2>Listed amenities</h2>
+                    <ul class="amenities">{% for amenity in project.amenities %}<li>{{ amenity }}</li>{% endfor %}</ul>
+                  {% endif %}
+                  <p class="muted">Prices, areas, amenities and dates are indicative project information and may change. Confirm current details, approvals and availability with the developer and the relevant RERA authority.</p>
+                  {% if project.sourceUrl and project.sourceUrl.startswith('https://') %}<p><a href="{{ project.sourceUrl }}" target="_blank" rel="noopener noreferrer">View project source ↗</a></p>{% endif %}
+                  <a class="cta" href="/">Explore properties and compare projects →</a>
+                </article>
+              </main>
+            </body>
+            </html>
+            """,
+            project=catalog_project,
+            canonical=canonical,
+            title=title,
+            summary=summary,
+            location=location,
+            image=image,
+            price_range=price_range,
+            rate=rate,
+        )
+
+    if not proj:
+        abort(404)
     html = """
     <!DOCTYPE html>
     <html lang="en">
@@ -1328,6 +1523,319 @@ def project_seo_page(project_slug):
     </html>
     """
     return render_template_string(html, proj=proj)
+
+
+@app.route("/projects/")
+def project_catalog_page():
+    projects, _ = load_site_content()
+    catalog = []
+    for project in projects:
+        project_id = project.get("id", "")
+        if not project_id:
+            continue
+        static_path = os.path.join(BASE_DIR, "projects", f"{project_id}.html")
+        catalog.append(
+            {
+                **project,
+                "page_url": (
+                    f"/projects/{project_id}.html"
+                    if os.path.isfile(static_path)
+                    else f"/project/{project_id}"
+                ),
+            }
+        )
+    return render_template_string(
+        """
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <meta name="description" content="Browse {{ projects|length }} real estate projects with listed configurations, indicative prices, possession information and RERA registration details." />
+          <meta name="robots" content="index, follow, max-image-preview:large" />
+          <link rel="canonical" href="{{ canonical }}" />
+          <title>Real Estate Project Directory | The Way Prop India</title>
+          <style>
+            *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172033;font:16px/1.6 Inter,"Segoe UI",sans-serif}
+            header{padding:16px;background:#101827;color:#fff}header a{color:#f5c84c;text-decoration:none;font-weight:800}
+            main{width:min(1100px,calc(100% - 32px));margin:30px auto 60px}
+            .hero,.project{padding:clamp(18px,3vw,28px);border:1px solid #dfe5ed;border-radius:16px;background:#fff}
+            .eyebrow{color:#7b5a19;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+            h1{margin:8px 0;font-size:clamp(30px,5vw,44px);line-height:1.14;letter-spacing:-.04em;color:#101827}
+            .muted{color:#657187}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+            .project h2{margin:0 0 6px;font-size:18px}.project h2 a{color:#101827;text-decoration:none}
+            .facts{display:grid;gap:4px;margin-top:10px;color:#526075;font-size:13px}
+          </style>
+        </head>
+        <body>
+          <header><a href="/">The Way Prop India</a></header>
+          <main>
+            <section class="hero">
+              <p class="eyebrow">Project directory</p>
+              <h1>Explore residential projects</h1>
+              <p class="muted">Browse {{ projects|length }} project records. Compare the details currently listed and confirm pricing, approvals and availability with the developer and relevant RERA authority.</p>
+              <p><a href="/news/index.html">Read property and RERA news →</a></p>
+            </section>
+            <div class="grid">
+              {% for project in projects %}
+                <article class="project">
+                  <h2><a href="{{ project.page_url }}">{{ project.name }}</a></h2>
+                  <div class="muted">{% if project.locality %}{{ project.locality }}{% endif %}{% if project.city %}, {{ project.city }}{% endif %}{% if project.builder %} · {{ project.builder }}{% endif %}</div>
+                  <div class="facts">
+                    {% if project.bhkLabel %}<div>Configurations: {{ project.bhkLabel }}</div>{% endif %}
+                    {% if project.areaLabel %}<div>Area: {{ project.areaLabel }}</div>{% endif %}
+                    {% if project.minCr is not none and project.maxCr is not none %}<div>Indicative price: ₹{{ "%.2f"|format(project.minCr) }} Cr – ₹{{ "%.2f"|format(project.maxCr) }} Cr</div>{% endif %}
+                    {% if project.rera %}<div>RERA ID: {{ project.rera }}</div>{% endif %}
+                    {% if project.status %}<div>Status: {{ project.status }}</div>{% endif %}
+                  </div>
+                </article>
+              {% endfor %}
+            </div>
+          </main>
+        </body>
+        </html>
+        """,
+        projects=catalog,
+        canonical=f"{SITE_ORIGIN}/projects/",
+    )
+
+
+@app.route("/news/index.html")
+def news_index_page():
+    _, news = load_site_content()
+    return render_template_string(
+        """
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <meta name="description" content="Read sourced real estate, construction and RERA news briefs across Indian property markets." />
+          <meta name="robots" content="index, follow, max-image-preview:large" />
+          <link rel="canonical" href="{{ canonical }}" />
+          <title>Real Estate, Construction &amp; RERA News | The Way Prop India</title>
+          <style>
+            *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172033;font:16px/1.6 Inter,"Segoe UI",sans-serif}
+            header{padding:16px;background:#101827;color:#fff}header a{color:#f5c84c;text-decoration:none;font-weight:800}
+            main{width:min(1000px,calc(100% - 32px));margin:30px auto 60px}
+            .hero,.story{padding:clamp(18px,3vw,28px);border:1px solid #dfe5ed;border-radius:16px;background:#fff}
+            .eyebrow{color:#7b5a19;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+            h1{margin:8px 0;font-size:clamp(30px,5vw,44px);line-height:1.14;letter-spacing:-.04em;color:#101827}
+            .muted{color:#657187}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:16px}
+            .story h2{margin:0 0 8px;font-size:18px;line-height:1.35}.story h2 a{color:#101827;text-decoration:none}
+            .summary{margin:10px 0;color:#435168;font-size:14px}.meta{color:#657187;font-size:12px}
+          </style>
+        </head>
+        <body>
+          <header><a href="/">The Way Prop India · Property News</a></header>
+          <main>
+            <section class="hero">
+              <p class="eyebrow">Property market updates</p>
+              <h1>Real estate, construction &amp; RERA news</h1>
+              <p class="muted">Browse {{ news|length }} attributed news briefs. Each story links to its original source for full context and updates.</p>
+              <p><a href="/projects/">Browse residential project directory →</a></p>
+            </section>
+            <div class="grid">
+              {% for article in news %}
+                <article class="story">
+                  <h2><a href="/news/article/{{ article.id }}">{{ article.title }}</a></h2>
+                  <div class="meta">{{ article.date }}{% if article.city %} · {{ article.city }}{% endif %}{% if article.category %} · {{ article.category }}{% endif %}</div>
+                  <p class="summary">{{ article.summary }}</p>
+                  {% if article.sourceName %}<div class="meta">Source: {{ article.sourceName }}</div>{% endif %}
+                </article>
+              {% endfor %}
+            </div>
+          </main>
+        </body>
+        </html>
+        """,
+        news=news,
+        canonical=f"{SITE_ORIGIN}/news/index.html",
+    )
+
+
+@app.route("/news/article/<article_id>")
+def news_article_page(article_id):
+    _, news = load_site_content()
+    article = next((item for item in news if item.get("id") == article_id), None)
+    if not article:
+        abort(404)
+    source_url = article.get("url", "")
+    if not source_url.startswith("https://"):
+        source_url = ""
+    published_date = ""
+    for date_format in ("%b %d, %Y", "%Y-%m-%d"):
+        try:
+            published_date = datetime.strptime(
+                article.get("date", ""), date_format
+            ).date().isoformat()
+            break
+        except ValueError:
+            continue
+    related = [
+        item
+        for item in news
+        if item.get("id") != article_id
+        and (
+            item.get("city") == article.get("city")
+            or item.get("category") == article.get("category")
+        )
+    ][:4]
+    canonical = f"{SITE_ORIGIN}/news/article/{article_id}"
+    return render_template_string(
+        """
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <meta name="description" content="{{ article.summary }}" />
+          <meta name="robots" content="index, follow, max-image-preview:large" />
+          <link rel="canonical" href="{{ canonical }}" />
+          <meta property="og:type" content="article" />
+          <meta property="og:title" content="{{ article.title }} | The Way Prop India" />
+          <meta property="og:description" content="{{ article.summary }}" />
+          <title>{{ article.title }} | The Way Prop India News</title>
+          <script type="application/ld+json">{{ schema|tojson }}</script>
+          <style>
+            *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172033;font:16px/1.7 Inter,"Segoe UI",sans-serif}
+            header{padding:16px;background:#101827;color:#fff}header a{color:#f5c84c;text-decoration:none;font-weight:800}
+            main{width:min(850px,calc(100% - 32px));margin:30px auto 60px}
+            article,.related{padding:clamp(20px,4vw,36px);border:1px solid #dfe5ed;border-radius:18px;background:#fff;box-shadow:0 14px 38px #1320390d}
+            .eyebrow{color:#7b5a19;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+            h1{margin:8px 0;font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-.035em;color:#101827}
+            .meta,.muted{color:#657187;font-size:14px}.summary{margin:24px 0;font-size:18px;line-height:1.7}
+            .source{display:inline-block;padding:10px 14px;border-radius:9px;background:#101827;color:#f5c84c;text-decoration:none;font-weight:750}
+            .related{margin-top:18px}.related h2{margin-top:0;color:#101827;font-size:20px}.related ul{padding-left:20px}.related li{margin:9px 0}
+            a{color:#805b14}footer{margin-top:18px;color:#657187;font-size:13px}
+          </style>
+        </head>
+        <body>
+          <header><a href="/">The Way Prop India · Property News</a></header>
+          <main>
+            <article>
+              <p class="eyebrow">{{ article.category }}{% if article.city %} · {{ article.city }}{% endif %}</p>
+              <h1>{{ article.title }}</h1>
+              <p class="meta">Published {{ article.date }}{% if article.sourceName %} · Source: {{ article.sourceName }}{% endif %}</p>
+              <p class="summary">{{ article.summary }}</p>
+              {% if source_url %}<p><a class="source" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">Read the original report ↗</a></p>{% endif %}
+              <p class="muted">This page is a short, attributed news brief based on the source linked above. Refer to the original report for full context and updates.</p>
+              <footer><a href="/news/index.html">Browse all real estate news →</a></footer>
+            </article>
+            {% if related %}
+              <section class="related" aria-labelledby="related-title">
+                <h2 id="related-title">Related updates</h2>
+                <ul>{% for item in related %}<li><a href="/news/article/{{ item.id }}">{{ item.title }}</a></li>{% endfor %}</ul>
+              </section>
+            {% endif %}
+          </main>
+        </body>
+        </html>
+        """,
+        article=article,
+        canonical=canonical,
+        source_url=source_url,
+        related=related,
+        schema={
+            "@context": "https://schema.org",
+            "@type": "NewsArticle",
+            "headline": article.get("title", ""),
+            "articleSection": article.get("category", ""),
+            "description": article.get("summary", ""),
+            "mainEntityOfPage": canonical,
+            "url": canonical,
+            "publisher": {
+                "@type": "Organization",
+                "name": "The Way Prop India",
+                "url": SITE_ORIGIN,
+            },
+            **({"datePublished": published_date} if published_date else {}),
+        },
+    )
+
+
+@app.route("/area/<area_slug>")
+def area_seo_page(area_slug):
+    projects, _ = load_site_content()
+    grouped = defaultdict(list)
+    for project in projects:
+        city_name = (project.get("city") or "").strip()
+        locality = (project.get("locality") or "").strip()
+        if city_name and locality:
+            grouped[(city_name, locality)].append(project)
+    area = next(
+        (
+            (city_name, locality, area_projects)
+            for (city_name, locality), area_projects in grouped.items()
+            if slugify(f"{city_name}-{locality}") == area_slug
+            and len(area_projects) >= 2
+        ),
+        None,
+    )
+    if not area:
+        abort(404)
+    city_name, locality, area_projects = area
+    if city_name == "Delhi-NCR":
+        city_name = "Delhi NCR"
+    canonical = f"{SITE_ORIGIN}/area/{area_slug}"
+    return render_template_string(
+        """
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <meta name="description" content="Compare {{ projects|length }} listed residential projects in {{ locality }}, {{ city }}. Review configurations, indicative prices, RERA IDs and possession information." />
+          <meta name="robots" content="index, follow, max-image-preview:large" />
+          <link rel="canonical" href="{{ canonical }}" />
+          <title>Residential Projects in {{ locality }}, {{ city }} | The Way Prop India</title>
+          <style>
+            *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172033;font:16px/1.6 Inter,"Segoe UI",sans-serif}
+            header{padding:16px;background:#101827;color:#fff}header a{color:#f5c84c;text-decoration:none;font-weight:800}
+            main{width:min(1000px,calc(100% - 32px));margin:30px auto 60px}
+            .hero,.project{padding:clamp(20px,3vw,30px);border:1px solid #dfe5ed;border-radius:17px;background:#fff;box-shadow:0 12px 32px #1320390b}
+            .eyebrow{color:#7b5a19;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+            h1{margin:8px 0;font-size:clamp(30px,5vw,44px);line-height:1.14;letter-spacing:-.04em;color:#101827}
+            .muted{color:#657187}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+            .project h2{margin:0 0 6px;font-size:19px}.project h2 a{color:#101827;text-decoration:none}
+            .facts{display:grid;gap:5px;margin-top:12px;color:#526075;font-size:14px}
+            footer{margin-top:24px;font-size:13px}
+          </style>
+        </head>
+        <body>
+          <header><a href="/">The Way Prop India</a></header>
+          <main>
+            <section class="hero">
+              <p class="eyebrow">Area project guide</p>
+              <h1>Residential projects in {{ locality }}, {{ city }}</h1>
+              <p class="muted">Compare the {{ projects|length }} projects in this area using the currently listed configurations, indicative pricing and registration information. Confirm all details with the developer and relevant RERA authority.</p>
+            </section>
+            <div class="grid">
+              {% for project in projects %}
+                <article class="project">
+                  <h2><a href="/project/{{ project.id }}">{{ project.name }}</a></h2>
+                  {% if project.builder %}<div class="muted">By {{ project.builder }}</div>{% endif %}
+                  <div class="facts">
+                    {% if project.propertyType %}<div>Property type: {{ project.propertyType }}</div>{% endif %}
+                    {% if project.bhkLabel %}<div>Configurations: {{ project.bhkLabel }}</div>{% endif %}
+                    {% if project.areaLabel %}<div>Area: {{ project.areaLabel }}</div>{% endif %}
+                    {% if project.minCr is not none and project.maxCr is not none %}<div>Indicative price: ₹{{ "%.2f"|format(project.minCr) }} Cr – ₹{{ "%.2f"|format(project.maxCr) }} Cr</div>{% endif %}
+                    {% if project.rera %}<div>RERA ID: {{ project.rera }}</div>{% endif %}
+                    {% if project.status %}<div>Status: {{ project.status }}</div>{% endif %}
+                  </div>
+                </article>
+              {% endfor %}
+            </div>
+            <footer><a href="/">Search all properties →</a></footer>
+          </main>
+        </body>
+        </html>
+        """,
+        projects=area_projects,
+        city=city_name,
+        locality=locality,
+        canonical=canonical,
+    )
 
 
 @app.route("/compare/<comp_slug>")
