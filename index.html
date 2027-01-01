@@ -19,8 +19,24 @@
   <meta name="description" content="Explore flats, villas and new projects in Hyderabad. Compare prices, locations, possession details and RERA information, with clear tools to help you choose your next home." />
   <link rel="canonical" href="https://thewaypropindia.com/" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="icon" type="image/png" sizes="400x400" href="/assets/the-way-prop-india-logo.png" />
+  <link rel="apple-touch-icon" href="/assets/the-way-prop-india-logo.png" />
   <meta name="theme-color" content="#0F172A" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://thewaypropindia.com/" />
+  <meta property="og:title" content="Real Estate in Hyderabad | Flats, Villas &amp; New Projects – The Way Prop India" />
+  <meta property="og:description" content="Explore flats, villas and new projects in Hyderabad. Compare prices, locations, possession details and RERA information, with clear tools to help you choose your next home." />
+  <meta property="og:site_name" content="The Way Prop India" />
+  <meta property="og:image" content="https://thewaypropindia.com/assets/the-way-prop-india-logo.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="400" />
+  <meta property="og:image:height" content="400" />
+  <meta property="og:image:alt" content="The Way Prop India logo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Real Estate in Hyderabad | Flats, Villas &amp; New Projects – The Way Prop India" />
+  <meta name="twitter:description" content="Explore flats, villas and new projects in Hyderabad. Compare prices, locations, possession details and RERA information, with clear tools to help you choose your next home." />
+  <meta name="twitter:image" content="https://thewaypropindia.com/assets/the-way-prop-india-logo.png" />
+  <meta name="twitter:image:alt" content="The Way Prop India logo" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -77,9 +93,7 @@
   <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-800 text-white shadow-sm">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
       <a href="#top" onclick="resetAllFilters()" class="flex items-center gap-2 min-w-0">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center shadow-md shrink-0">
-          TW
-        </div>
+        <img src="/assets/the-way-prop-india-logo.png" alt="The Way Prop India" width="40" height="40" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover shadow-md shrink-0" />
         <div class="text-base sm:text-lg font-black tracking-tight leading-none text-white whitespace-nowrap">
           The Way Prop <span class="text-amber-400">India</span>
         </div>
@@ -1214,7 +1228,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-xs">
       <div class="space-y-2.5">
         <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center">TW</div>
+          <img src="/assets/the-way-prop-india-logo.png" alt="" width="32" height="32" class="w-8 h-8 rounded-lg object-cover" />
           <span class="text-sm font-black text-white">The Way Prop <span class="text-amber-400">India</span></span>
         </div>
         <p class="text-slate-400 leading-relaxed">
@@ -2548,10 +2562,12 @@
           .twpi-brochure *{box-sizing:border-box}
           .brochure-cover{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(125deg,#101827 0%,#24344c 72%,#725d35 100%);padding:26px 30px;color:#fff}
           .brochure-cover:after{position:absolute;right:-55px;top:-100px;width:260px;height:260px;border:1px solid #f5dda755;border-radius:50%;content:""}
-          .brochure-brand{color:#f5dda7;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+          .brochure-brand{display:flex;align-items:center;gap:10px;color:#f5dda7;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+          .brochure-brand img{width:42px;height:42px;border-radius:10px;object-fit:cover}
           .brochure-title{max-width:600px;margin:20px 0 8px;color:#fff;font-size:31px;line-height:1.1}
           .brochure-subtitle{margin:0;color:#dce3ed;font-size:14px}
           .brochure-photo{display:block;width:100%;height:230px;margin-top:20px;border-radius:12px;object-fit:cover}
+          .brochure-stamp{display:none}
           .brochure-section{margin-top:18px;break-inside:avoid}
           .brochure-section h2{margin:0 0 10px;border-left:4px solid #d8b56d;padding:3px 0 3px 10px;color:#172033;font-size:16px}
           .brochure-overview{margin:0 0 13px;color:#526178;font-size:13px}
@@ -2570,8 +2586,9 @@
           .brochure-footer{margin-top:20px;border-radius:13px;background:#101827;padding:13px 16px;color:#e2e8f0;font-size:10px}
           .brochure-footer strong{color:#f5dda7}
         </style>
+        <img class="brochure-stamp" src="/assets/the-way-prop-india-logo.png" alt="" aria-hidden="true" />
         <section class="brochure-cover">
-          <div class="brochure-brand">The Way Prop India · Signature project dossier</div>
+          <div class="brochure-brand"><img src="/assets/the-way-prop-india-logo.png" alt="" />The Way Prop India · Signature project dossier</div>
           <h1 class="brochure-title">${escapeHtml(p.name)}</h1>
           <p class="brochure-subtitle">By ${escapeHtml(p.builder)} · ${escapeHtml(p.locality)}, ${escapeHtml(p.city)}</p>
           ${imageMarkup}
@@ -2634,6 +2651,7 @@
             .twpi-brochure { position: static !important; left: auto !important; top: auto !important; width: 100% !important; max-width: none !important; z-index: auto !important; visibility: visible !important; }
             .twpi-brochure img { break-inside: avoid; }
             .brochure-section, .brochure-cover, .brochure-footer { break-inside: avoid; }
+            .brochure-stamp { display: block !important; position: fixed; right: 0; bottom: 0; width: 14mm; height: 14mm; border-radius: 2mm; }
           }
         `;
         document.head.append(printStyles);
@@ -2672,7 +2690,15 @@
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         brochure.style.left = '0';
         brochure.style.zIndex = '1000';
-        await window.html2pdf()
+        const logo = new Image();
+        logo.src = '/assets/the-way-prop-india-logo.png';
+        await logo.decode();
+        const logoCanvas = document.createElement('canvas');
+        logoCanvas.width = logo.naturalWidth;
+        logoCanvas.height = logo.naturalHeight;
+        logoCanvas.getContext('2d').drawImage(logo, 0, 0);
+        const logoData = logoCanvas.toDataURL('image/png');
+        const pdfWorker = window.html2pdf()
           .set({
             margin: [8, 8, 8, 8],
             filename: fileName,
@@ -2690,7 +2716,13 @@
             pagebreak: { mode: ['css', 'legacy'], avoid: ['.brochure-card', '.brochure-panel', '.brochure-footer'] }
           })
           .from(brochure)
-          .save();
+          .toPdf();
+        const pdf = await pdfWorker.get('pdf');
+        for (let page = 1; page <= pdf.internal.getNumberOfPages(); page += 1) {
+          pdf.setPage(page);
+          pdf.addImage(logoData, 'PNG', 184, 275, 16, 16, 'TWPI-logo-stamp', 'FAST');
+        }
+        pdf.save(fileName);
       } catch (error) {
         printFallback(error);
       } finally {
@@ -3735,6 +3767,45 @@
       ].filter(Boolean))];
     }
 
+    async function getProjectShareUrl(project) {
+      for (const slug of getProjectPhotoPageSlugs(project)) {
+        for (const pagePath of [`/projects/${slug}.html`, `/${slug}.html`]) {
+          let response;
+          try {
+            response = await fetch(pagePath, { headers: { Accept: 'text/html' } });
+          } catch (error) {
+            console.error(`Unable to check project share metadata at ${pagePath}.`, error);
+            continue;
+          }
+          if (response.status === 404) continue;
+          if (!response.ok) {
+            throw new Error(`Project share page ${pagePath} returned ${response.status}.`);
+          }
+
+          const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+          const image = page.querySelector('meta[property="og:image"]')?.content;
+          if (image && /^https?:\/\//i.test(image)) {
+            return new URL(pagePath, window.location.origin).href;
+          }
+        }
+      }
+      return `${window.location.origin}/?city=${encodeURIComponent(project.city)}&q=${encodeURIComponent(project.name)}`;
+    }
+
+    function shareProjectOnWhatsApp(project, createMessage) {
+      const shareWindow = window.open('about:blank', '_blank');
+      const fallbackUrl = `${window.location.origin}/?city=${encodeURIComponent(project.city)}&q=${encodeURIComponent(project.name)}`;
+      const openShare = projectUrl => {
+        const destination = `https://wa.me/?text=${encodeURIComponent(createMessage(projectUrl))}`;
+        const targetWindow = shareWindow && !shareWindow.closed ? shareWindow : window;
+        targetWindow.location.href = destination;
+      };
+      getProjectShareUrl(project).then(openShare).catch(error => {
+        console.error(`Unable to resolve a project share page for ${project.name}.`, error);
+        openShare(fallbackUrl);
+      });
+    }
+
     async function fetchProjectPhotos(project) {
       if (PROJECT_PHOTO_OVERRIDES[project.id]) return PROJECT_PHOTO_OVERRIDES[project.id];
       if (PROJECT_PHOTO_PAGE_EXCLUSIONS.has(project.id)) return [];
@@ -4205,10 +4276,9 @@
       if (!p) return;
       const allIn = computeAllIn(p);
       const rentInfo = computeRentalYield(p);
-      const text = encodeURIComponent(
-        `*${p.name} (${p.locality}, ${p.city}) — Verified on The Way Prop India*\nOfficial RERA ID: ${p.rera}\nPrice Range: ${formatLakhs(p.priceMin)} – ${formatLakhs(p.priceMax)} (₹${p.rateSqft.toLocaleString('en-IN')}/sq.ft)\nEst. All-In Cost: ${formatLakhs(allIn.total)} | Est. Rent: ${rentInfo.monthlyRent}\nView RERA Audit & PDF Report: https://thewaypropindia.com/?q=${encodeURIComponent(p.name)}`
+      shareProjectOnWhatsApp(p, projectUrl =>
+        `*${p.name} (${p.locality}, ${p.city}) — Verified on The Way Prop India*\nOfficial RERA ID: ${p.rera}\nPrice Range: ${formatLakhs(p.priceMin)} – ${formatLakhs(p.priceMax)} (₹${p.rateSqft.toLocaleString('en-IN')}/sq.ft)\nEst. All-In Cost: ${formatLakhs(allIn.total)} | Est. Rent: ${rentInfo.monthlyRent}\nView RERA Audit & PDF Report: ${projectUrl}`
       );
-      window.open(`https://wa.me/?text=${text}`, '_blank');
     }
 
     function shareFamilyWhatsAppNote() {
@@ -4216,7 +4286,7 @@
       if (!p) return;
       const allIn = computeAllIn(p);
       const rentInfo = computeRentalYield(p);
-      const text = encodeURIComponent(
+      shareProjectOnWhatsApp(p, projectUrl =>
         `Hi Family, check out this RERA-approved option we shortlisted on *The Way Prop India*:\n\n` +
         `• *Project:* ${p.name} by ${p.builder}\n` +
         `• *Location:* ${p.locality}, ${p.city}\n` +
@@ -4225,9 +4295,8 @@
         `• *All-In On-Road Cost (with GST & Stamp Duty):* ${formatLakhs(allIn.total)}\n` +
         `• *Expected Rent & Possession:* ${rentInfo.monthlyRent} | ${p.possession}\n` +
         `• *Official RERA ID:* ${p.rera} (0 Extensions)\n\n` +
-        `Download full PDF Cost Sheet here: https://thewaypropindia.com/?city=${encodeURIComponent(p.city)}&q=${encodeURIComponent(p.name)}`
+        `Download full PDF Cost Sheet here: ${projectUrl}`
       );
-      window.open(`https://wa.me/?text=${text}`, '_blank');
     }
 
     function openVipVisitModal(projectId) {
