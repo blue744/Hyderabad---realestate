@@ -1346,7 +1346,7 @@
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button id="modalPdfReportBtn" onclick="openDueDiligenceReport()" class="px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-black shadow-xs transition">
-            PDF Report
+            Brochure PDF
           </button>
           <button id="modalSaveBtn" onclick="toggleSaveFromModal()" aria-label="Save Project" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-bold flex items-center justify-center">♡</button>
           <button onclick="shareCurrentProjectWhatsApp()" aria-label="Share Project" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center">
@@ -1563,8 +1563,8 @@
         </div>
         <section class="space-y-3 border-t border-slate-200 pt-6">
           <div>
-            <h4 class="text-lg font-black text-slate-900">Similar projects you may like</h4>
-            <p class="text-sm text-slate-500">More RERA-listed homes in the same city, matched by property type, locality and budget.</p>
+            <h4 id="modalSimilarTitle" class="text-lg font-black text-slate-900">Similar projects you may like</h4>
+            <p id="modalSimilarDescription" class="text-sm text-slate-500">More RERA-listed homes in the same city, matched by property type, locality and budget.</p>
           </div>
           <div id="modalSimilarProjects" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3"></div>
         </section>
@@ -2443,7 +2443,7 @@
     }
 
     // =========================================================================
-    // ONE-TAP BRANDED BUYER DUE-DILIGENCE REPORT (NATIVE VECTOR .PDF DOWNLOAD)
+    // ONE-TAP BRANDED PROPERTY BROCHURE (COLOR PDF DOWNLOAD)
     // =========================================================================
     function openDueDiligenceReport() {
       const p = PROJECTS.find(item => item.id === state.activeProjectId);
@@ -2451,12 +2451,13 @@
       const cost = computeAllIn(p);
       const rentInfo = computeRentalYield(p);
       const specs = getProjectSpecs(p);
-      const fileName = `TheWayPropIndia-${slugify(p.name)}-RERA-Report.pdf`;
+      const clpSlabs = buildClpMilestones(p);
+      const fileName = `TheWayPropIndia-${slugify(p.name)}-Project-Brochure.pdf`;
 
-      const pdfButtons = [
+      const pdfButtons = [...new Set([
         document.getElementById('modalPdfReportBtn'),
         ...Array.from(document.querySelectorAll('button')).filter(b => b.textContent.includes('PDF'))
-      ].filter(Boolean);
+      ].filter(Boolean))];
       pdfButtons.forEach(b => {
         b.dataset.origText = b.textContent;
         b.textContent = 'Generating PDF...';
@@ -2468,192 +2469,123 @@
         });
       };
 
-      const pdfMoney = (str) => String(str || '').replace(/₹/g, 'Rs. ');
+      const amenities = (p.amenities || '').split(/,\s+(?=[A-Za-z0-9])/).filter(Boolean);
+      const heroImage = document.getElementById('modalHeroImg');
+      const imageMarkup = heroImage && !heroImage.classList.contains('hidden') && heroImage.currentSrc
+        ? `<img class="brochure-photo" src="${escapeHtml(heroImage.currentSrc)}" alt="${escapeHtml(`${p.name} project photo`)}" />`
+        : '';
+      const brochure = document.createElement('div');
+      brochure.className = 'twpi-brochure';
+      brochure.style.cssText = 'position:fixed;left:-12000px;top:0;width:794px;z-index:-1;background:#f3f5f9;';
+      brochure.innerHTML = `
+        <style>
+          .twpi-brochure{box-sizing:border-box;padding:24px;background:#f3f5f9;color:#172033;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5}
+          .twpi-brochure *{box-sizing:border-box}
+          .brochure-cover{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(125deg,#101827 0%,#24344c 72%,#725d35 100%);padding:26px 30px;color:#fff}
+          .brochure-cover:after{position:absolute;right:-55px;top:-100px;width:260px;height:260px;border:1px solid #f5dda755;border-radius:50%;content:""}
+          .brochure-brand{color:#f5dda7;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+          .brochure-title{max-width:600px;margin:20px 0 8px;color:#fff;font-size:31px;line-height:1.1}
+          .brochure-subtitle{margin:0;color:#dce3ed;font-size:14px}
+          .brochure-photo{display:block;width:100%;height:230px;margin-top:20px;border-radius:12px;object-fit:cover}
+          .brochure-section{margin-top:18px;break-inside:avoid}
+          .brochure-section h2{margin:0 0 10px;border-left:4px solid #d8b56d;padding:3px 0 3px 10px;color:#172033;font-size:16px}
+          .brochure-overview{margin:0 0 13px;color:#526178;font-size:13px}
+          .brochure-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+          .brochure-card{min-height:65px;border:1px solid #dbe3ed;border-top:3px solid #d8b56d;border-radius:11px;background:#fff;padding:10px}
+          .brochure-label{color:#78869a;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+          .brochure-value{margin-top:5px;color:#172033;font-size:14px;font-weight:800;overflow-wrap:anywhere}
+          .brochure-panel{border:1px solid #dbe3ed;border-radius:13px;background:#fff;padding:13px}
+          .brochure-row{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #edf0f4;padding:7px 0}
+          .brochure-row:last-child{border:0}
+          .brochure-row strong{color:#172033}
+          .brochure-row span{color:#526178;text-align:right}
+          .brochure-highlight{border:0;border-radius:10px;background:#f5dda7;padding:10px}
+          .brochure-tags{display:flex;flex-wrap:wrap;gap:7px}
+          .brochure-tag{border:1px solid #e2d4b2;border-radius:999px;background:#fff;padding:5px 9px;color:#344258;font-size:10px}
+          .brochure-footer{margin-top:20px;border-radius:13px;background:#101827;padding:13px 16px;color:#e2e8f0;font-size:10px}
+          .brochure-footer strong{color:#f5dda7}
+        </style>
+        <section class="brochure-cover">
+          <div class="brochure-brand">The Way Prop India · Signature project dossier</div>
+          <h1 class="brochure-title">${escapeHtml(p.name)}</h1>
+          <p class="brochure-subtitle">By ${escapeHtml(p.builder)} · ${escapeHtml(p.locality)}, ${escapeHtml(p.city)}</p>
+          ${imageMarkup}
+        </section>
+        <section class="brochure-section">
+          <h2>Project at a glance</h2>
+          <div class="brochure-grid">
+            <div class="brochure-card"><div class="brochure-label">Indicative price range</div><div class="brochure-value">${formatLakhs(p.priceMin)} – ${formatLakhs(p.priceMax)}</div></div>
+            <div class="brochure-card"><div class="brochure-label">Configuration</div><div class="brochure-value">${escapeHtml(p.config)} ${escapeHtml(p.type)}</div></div>
+            <div class="brochure-card"><div class="brochure-label">Unit area</div><div class="brochure-value">${escapeHtml(p.area)}</div></div>
+            <div class="brochure-card"><div class="brochure-label">Indicative rate</div><div class="brochure-value">₹${p.rateSqft.toLocaleString('en-IN')} / sq.ft</div></div>
+            <div class="brochure-card"><div class="brochure-label">Status & possession</div><div class="brochure-value">${escapeHtml(p.status)} · ${escapeHtml(p.possession)}</div></div>
+            <div class="brochure-card"><div class="brochure-label">RERA reference</div><div class="brochure-value">${escapeHtml(p.rera)}</div></div>
+          </div>
+        </section>
+        <section class="brochure-section">
+          <h2>Indicative investment snapshot</h2>
+          <div class="brochure-panel">
+            <div class="brochure-row"><strong>Base agreement value</strong><span>${formatLakhs(cost.base)}</span></div>
+            <div class="brochure-row"><strong>Clubhouse, parking & infrastructure</strong><span>₹${cost.infra.toFixed(2)} L</span></div>
+            <div class="brochure-row"><strong>Estimated GST (${cost.gstRate}%)</strong><span>₹${cost.gst.toFixed(2)} L</span></div>
+            <div class="brochure-row"><strong>Estimated stamp duty & registration (${cost.stampRate}%)</strong><span>₹${cost.stamp.toFixed(2)} L</span></div>
+            <div class="brochure-row brochure-highlight"><strong>Estimated all-in cost</strong><span><strong>${formatLakhs(cost.total)}</strong></span></div>
+            <div class="brochure-row"><strong>Illustrative EMI (80% loan · 8.5% · 20 years)</strong><span>₹${cost.emi.toLocaleString('en-IN')} / month</span></div>
+            <div class="brochure-row"><strong>Indicative rent / yield estimate</strong><span>${escapeHtml(rentInfo.monthlyRent)} · ${escapeHtml(rentInfo.yieldPct)}</span></div>
+          </div>
+        </section>
+        <section class="brochure-section">
+          <h2>Amenities & lifestyle</h2>
+          <div class="brochure-panel">
+            <div class="brochure-tags">${amenities.map(item => `<span class="brochure-tag">${escapeHtml(item.trim())}</span>`).join('')}</div>
+          </div>
+        </section>
+        <section class="brochure-section">
+          <h2>Illustrative construction-linked payment milestones</h2>
+          <div class="brochure-panel">
+            ${clpSlabs.map(slab => `<div class="brochure-row"><strong>${escapeHtml(slab.stage)} · ${slab.pct}%</strong><span>${formatLakhs(slab.amt)}</span></div>`).join('')}
+          </div>
+        </section>
+        <footer class="brochure-footer">
+          <strong>The Way Prop India</strong> · thewaypropindia.com · Generated ${new Date().toLocaleDateString('en-IN')}<br />
+          Project figures are indicative estimates, not an offer or guarantee. Confirm current pricing, availability, specifications and RERA records with the developer and relevant authority. RERA authority: ${escapeHtml(specs.approvedBy)}.
+        </footer>`;
+      document.body.append(brochure);
+
+      const cleanup = () => {
+        brochure.remove();
+        restoreButtons();
+      };
+      const reportError = error => {
+        console.error(`Unable to generate the ${p.name} project brochure.`, error);
+        window.alert('The project brochure could not be generated. Please try again or use “Save brochure as PDF” from the project page.');
+      };
+
+      if (typeof window.html2pdf !== 'function') {
+        cleanup();
+        reportError(new Error('The brochure PDF library did not load.'));
+        return;
+      }
 
       try {
-        const JsPDFCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
-        if (JsPDFCtor) {
-          const doc = new JsPDFCtor({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-          const pageW = 210;
-          const margin = 14;
-          const contentW = pageW - margin * 2;
-
-          doc.setFillColor(15, 23, 42);
-          doc.roundedRect(margin, 12, contentW, 30, 3, 3, 'F');
-
-          doc.setTextColor(255, 255, 255);
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(17);
-          doc.text('The Way Prop India', margin + 6, 22);
-
-          doc.setTextColor(251, 191, 36);
-          doc.setFontSize(10.5);
-          doc.text('Official Portal: https://thewaypropindia.com', margin + 6, 29);
-
-          doc.setTextColor(203, 213, 225);
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(8.5);
-          doc.text('State RERA Verification, Rental Yield & All-In Flat Cost Report', margin + 6, 35.5);
-
-          doc.setFillColor(16, 185, 129);
-          doc.roundedRect(pageW - margin - 38, 17, 32, 8, 4, 4, 'F');
-          doc.setTextColor(5, 46, 22);
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(8);
-          doc.text('RERA VERIFIED', pageW - margin - 34.5, 22.2);
-
-          let y = 52;
-          doc.setTextColor(15, 23, 42);
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(15);
-          doc.text(`${p.name} (${p.config} ${p.type})`, margin, y);
-
-          y += 6.5;
-          doc.setTextColor(71, 85, 105);
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(10);
-          doc.text(`Builder: ${p.builder}  |  Location: ${p.locality}, ${p.zone}, ${p.city}`, margin, y);
-
-          y += 4;
-          doc.setDrawColor(226, 232, 240);
-          doc.line(margin, y, pageW - margin, y);
-
-          y += 7;
-          doc.setTextColor(15, 23, 42);
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(10.5);
-          doc.text('1. OFFICIAL RERA & PROJECT SPECIFICATIONS', margin, y);
-
-          y += 4;
-          const specRows = [
-            ['Official State RERA ID', `${p.rera} (${specs.approvedBy})`],
-            ['RERA Delay & Extension Audit', `0 Extensions Granted | Possession: ${p.possession} (${p.status})`],
-            ['Super Built-Up Area Range', p.area],
-            ['Asking Base Rate', `Rs. ${p.rateSqft.toLocaleString('en-IN')} / sq.ft`],
-            ['Expected Rent & Rental Yield', `${pdfMoney(rentInfo.monthlyRent)} (${rentInfo.yieldPct})`]
-          ];
-
-          specRows.forEach(([label, val]) => {
-            doc.setFillColor(248, 250, 252);
-            doc.rect(margin, y, 64, 9, 'FD');
-            doc.setFillColor(255, 255, 255);
-            doc.rect(margin + 64, y, contentW - 64, 9, 'FD');
-
-            doc.setTextColor(51, 65, 85);
-            doc.setFont('helvetica', 'bold');
-            doc.setFontSize(9);
-            doc.text(label, margin + 3, y + 6);
-
-            doc.setTextColor(15, 23, 42);
-            doc.setFont('helvetica', 'normal');
-            doc.text(String(val).slice(0, 62), margin + 67, y + 6);
-            y += 9;
-          });
-
-          y += 9;
-          doc.setTextColor(15, 23, 42);
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(10.5);
-          doc.text('2. ALL-IN ENTRY FLAT COST & EMI SHEET', margin, y);
-
-          y += 4;
-          const costRows = [
-            ['Base Agreement Value', pdfMoney(formatLakhs(cost.base)), false],
-            ['Clubhouse, Car Parking & Infra', `Rs. ${cost.infra.toFixed(2)} Lakhs`, false],
-            [`Statutory GST (${cost.gstRate}%)`, `Rs. ${cost.gst.toFixed(2)} Lakhs`, false],
-            [`State Stamp Duty & Registration (${cost.stampRate}%)`, `Rs. ${cost.stamp.toFixed(2)} Lakhs`, false],
-            ['ESTIMATED ALL-IN ON-ROAD FLAT COST', pdfMoney(formatLakhs(cost.total)), true],
-            ['Est. Monthly EMI (80% Loan @ 8.5% / 20 Yrs)', `Rs. ${cost.emi.toLocaleString('en-IN')} / month`, false]
-          ];
-
-          costRows.forEach(([label, val, highlight]) => {
-            if (highlight) {
-              doc.setFillColor(254, 243, 199);
-              doc.rect(margin, y, contentW, 10.5, 'FD');
-              doc.setTextColor(15, 23, 42);
-              doc.setFont('helvetica', 'bold');
-              doc.setFontSize(10);
-              doc.text(label, margin + 3, y + 7);
-              doc.text(val, pageW - margin - 4, y + 7, { align: 'right' });
-              y += 10.5;
-            } else {
-              doc.setFillColor(248, 250, 252);
-              doc.rect(margin, y, 112, 9, 'FD');
-              doc.setFillColor(255, 255, 255);
-              doc.rect(margin + 112, y, contentW - 112, 9, 'FD');
-
-              doc.setTextColor(51, 65, 85);
-              doc.setFont('helvetica', 'bold');
-              doc.setFontSize(9);
-              doc.text(label, margin + 3, y + 6);
-
-              doc.setTextColor(15, 23, 42);
-              doc.text(val, pageW - margin - 4, y + 6, { align: 'right' });
-              y += 9;
-            }
-          });
-
-          y += 8;
-          doc.setFillColor(248, 250, 252);
-          doc.roundedRect(margin, y, contentW, 18, 2.5, 2.5, 'FD');
-          doc.setTextColor(15, 23, 42);
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(9);
-          doc.text('Project Amenities & Lifestyle:', margin + 4, y + 6.5);
-          doc.setFont('helvetica', 'normal');
-          doc.setTextColor(71, 85, 105);
-          const amenLines = doc.splitTextToSize(p.amenities || '', contentW - 8);
-          doc.text(amenLines.slice(0, 2), margin + 4, y + 12.5);
-
-          y = 258;
-          doc.setFillColor(15, 23, 42);
-          doc.roundedRect(margin, y, contentW, 24, 3, 3, 'F');
-
-          doc.setTextColor(255, 255, 255);
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(10);
-          doc.text('Generated by The Way Prop India — Spam-Shield RERA Intelligence', margin + 5, y + 8);
-
-          doc.setTextColor(251, 191, 36);
-          doc.setFontSize(10);
-          doc.text('Compare 193+ RERA Projects & Bank Auctions at: https://thewaypropindia.com', margin + 5, y + 14.5);
-
-          doc.setTextColor(203, 213, 225);
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(8.5);
-          doc.text(`Report Date: ${new Date().toLocaleDateString('en-IN')}  |  Direct Desk: Contactthewaypropindia@gmail.com`, margin + 5, y + 20);
-
-          doc.save(fileName);
-          restoreButtons();
-          return;
-        }
-      } catch (err) {}
-
-      const lines = [
-        'THE WAY PROP INDIA - OFFICIAL RERA DUE-DILIGENCE REPORT',
-        'Website: https://thewaypropindia.com | Direct Desk: Contactthewaypropindia@gmail.com',
-        '--------------------------------------------------------------------------------',
-        `Project: ${p.name} (${p.config} ${p.type})`,
-        `Builder: ${p.builder} | Location: ${p.locality}, ${p.city}`,
-        `Official RERA ID: ${p.rera} | Extension Audit: 0 Extensions Granted`,
-        `Expected Monthly Rent: ${pdfMoney(rentInfo.monthlyRent)} (${rentInfo.yieldPct})`,
-        `Base Value: ${pdfMoney(formatLakhs(cost.base))} | GST (${cost.gstRate}%): Rs. ${cost.gst.toFixed(2)} L`,
-        `Stamp Duty (${cost.stampRate}%): Rs. ${cost.stamp.toFixed(2)} L | Infra: Rs. ${cost.infra.toFixed(2)} L`,
-        `TOTAL ALL-IN ON-ROAD COST: ${pdfMoney(formatLakhs(cost.total))}`,
-        `Estimated Monthly EMI (80% Loan @ 8.5%): Rs. ${cost.emi.toLocaleString('en-IN')}/mo`,
-        '--------------------------------------------------------------------------------',
-        'Compare 193+ Verified RERA Projects & Bank Auctions at https://thewaypropindia.com'
-      ];
-      const pdfTextOps = lines.map((l, idx) => `BT /F1 ${idx === 0 ? 13 : 10} Tf 40 ${780 - idx * 24} Td (${l.replace(/[()\\]/g, '')}) Tj ET`).join('\n');
-      const pdfContent = `%PDF-1.4\n1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n4 0 obj << /Length ${pdfTextOps.length} >> stream\n${pdfTextOps}\nendstream endobj\n5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\nxref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000229 00000 n \n0000000${280 + pdfTextOps.length} 00000 n \ntrailer << /Size 6 /Root 1 0 R >>\nstartxref\n${350 + pdfTextOps.length}\n%%EOF`;
-      const blob = new Blob([pdfContent], { type: 'application/pdf' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      restoreButtons();
+        const pdfTask = window.html2pdf()
+          .set({
+            margin: [8, 8, 8, 8],
+            filename: fileName,
+            image: { type: 'jpeg', quality: 0.96 },
+            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#f3f5f9' },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+            pagebreak: { mode: ['css', 'legacy'], avoid: ['.brochure-card', '.brochure-panel', '.brochure-footer'] }
+          })
+          .from(brochure)
+          .save();
+        Promise.resolve(pdfTask)
+          .catch(reportError)
+          .finally(cleanup);
+      } catch (error) {
+        cleanup();
+        reportError(error);
+      }
     }
 
     // =========================================================================
@@ -3852,9 +3784,10 @@
       const container = document.getElementById('modalSimilarProjects');
       if (!container) return;
 
+      const premiumOnly = project.priceMax >= 1000;
       const currentBudget = (project.priceMin + project.priceMax) / 2;
       const similarProjects = PROJECTS
-        .filter(candidate => candidate.id !== project.id)
+        .filter(candidate => candidate.id !== project.id && (!premiumOnly || candidate.priceMax >= 1000))
         .map(candidate => {
           const sameCity = candidate.city === project.city;
           const sameLocality = candidate.locality.toLowerCase() === project.locality.toLowerCase();
@@ -3869,6 +3802,15 @@
         .sort((left, right) => right.score - left.score || left.budgetGap - right.budgetGap)
         .slice(0, 4)
         .map(match => match.candidate);
+
+      const title = document.getElementById('modalSimilarTitle');
+      const description = document.getElementById('modalSimilarDescription');
+      if (title) title.textContent = premiumOnly ? 'More premium homes to consider' : 'Similar projects you may like';
+      if (description) {
+        description.textContent = premiumOnly
+          ? 'Only projects with published prices reaching ₹10 crore or above are shown here.'
+          : 'More RERA-listed homes in the same city, matched by property type, locality and budget.';
+      }
 
       if (!similarProjects.length) {
         container.innerHTML = '<p class="text-sm text-slate-500">No similar projects are available yet.</p>';
