@@ -12,3 +12,11 @@ sources where appropriate; verify factual claims and dates before publishing.
 Run `python scripts/generate_sitemap.py`, then commit the article, hub and sitemap changes
 to `main`. The news archive at `news/index.html` is separate and is not automatically
 updated by the article hub.
+
+## Project directory and sitemap
+
+After adding or updating static project pages, run
+`python scripts/generate_project_directory.py` followed by
+`python scripts/generate_sitemap.py`, and commit both generated files. The directory
+includes indexable, self-canonical project pages under `projects/`; check project
+details against authoritative sources before publishing.

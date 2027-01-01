@@ -1334,6 +1334,9 @@
           <li><a href="/compare/my-home-sayuk-vs-rajapushpa-sierra" class="hover:text-amber-400">My Home Sayuk vs Rajapushpa Sierra</a></li>
           <li><a href="/compare/whitefield-vs-sarjapur-road" class="hover:text-amber-400">Whitefield vs Sarjapur Road</a></li>
           <li><a href="/compare/kharadi-vs-hinjewadi" class="hover:text-amber-400">Kharadi vs Hinjewadi Pune</a></li>
+          <li><a href="/builders/my-home-constructions.html" class="hover:text-amber-400">My Home Constructions Projects in Hyderabad</a></li>
+          <li><a href="/builders/rajapushpa-properties.html" class="hover:text-amber-400">Rajapushpa Properties Projects in Hyderabad</a></li>
+          <li><a href="/projects/index.html" class="hover:text-amber-400">Browse All Project Pages</a></li>
           <li><button onclick="selectCity('Hyderabad')" class="hover:text-amber-400">Hyderabad RERA Projects (84)</button></li>
           <li><button onclick="selectCity('Bengaluru')" class="hover:text-amber-400">Bengaluru RERA Projects (37)</button></li>
         </ul>
@@ -3302,6 +3305,14 @@
         .filter(Boolean);
     }
 
+    function projectMatchesSearch(project, terms) {
+      if (!terms.length) return true;
+      const hay = `${project.name} ${project.builder} ${project.locality} ${project.zone} ${project.city} ${project.rera} ${project.config} ${project.amenities || ''}`
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ');
+      return terms.every(term => hay.includes(term)) || hay.replace(/\s+/g, '').includes(terms.join(''));
+    }
+
     function renderSearchSuggestions(value) {
       const box = document.getElementById('searchSuggestions');
       if (!box) return;
@@ -3314,10 +3325,7 @@
       }
 
       const matches = PROJECTS.filter(p => {
-        const hay = `${p.name} ${p.builder} ${p.locality} ${p.zone} ${p.city} ${p.rera} ${p.config} ${p.amenities || ''}`
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, ' ');
-        if (!terms.every(term => hay.includes(term))) return false;
+        if (!projectMatchesSearch(p, terms)) return false;
         if (state.city !== 'ALL' && p.city !== state.city) return false;
         if (state.type !== 'ALL' && p.type !== state.type) return false;
         if (!projectOffersBhk(p.config, state.bhk)) return false;
@@ -3687,10 +3695,8 @@
         }
 
         if (q) {
-          const hay = `${p.name} ${p.builder} ${p.locality} ${p.zone} ${p.city} ${p.rera} ${p.config} ${p.amenities || ''}`.toLowerCase();
-          const normalizedHay = hay.replace(/[^a-z0-9]+/g, ' ');
           const terms = getSearchTerms(q);
-          if (!terms.every(term => normalizedHay.includes(term))) return false;
+          if (!projectMatchesSearch(p, terms)) return false;
         }
         return true;
       });
