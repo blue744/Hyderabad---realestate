@@ -15,8 +15,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>The Way Prop India – 193+ Verified RERA Projects, Flat Prices, EMI & Bank Auctions</title>
-  <meta name="description" content="Compare official RERA start & possession dates, ₹/sq.ft rates, RERA carpet area reality check, rental yield, CLP payment schedule, all-in flat cost sheets & bank auctions across 193+ RERA-approved projects in Hyderabad, Bengaluru, Mumbai, Chennai, Delhi NCR & Pune." />
+  <title>Real Estate in Hyderabad | Flats, Villas & New Projects – The Way Prop India</title>
+  <meta name="description" content="Explore flats, villas and new projects in Hyderabad. Compare prices, locations, possession details and RERA information, with clear tools to help you choose your next home." />
   <link rel="canonical" href="https://thewaypropindia.com/" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon.svg" />
@@ -24,6 +24,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
+    .font-sans { font-family: "Segoe UI Variable", Inter, ui-sans-serif, system-ui, sans-serif; }
+    .font-display { font-family: "Aptos Display", "Segoe UI Variable", Inter, ui-sans-serif, system-ui, sans-serif; }
     html { scroll-behavior: smooth; scroll-padding-top: 8rem; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -68,24 +70,43 @@
         <button
           id="installAppBtn"
           onclick="triggerPwaInstall()"
-          class="hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-extrabold transition whitespace-nowrap"
+          class="hidden lg:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-extrabold transition whitespace-nowrap"
         >
           Install App
         </button>
 
         <a
           href="/advertise"
-          class="hidden md:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-extrabold transition whitespace-nowrap"
+          class="hidden lg:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-extrabold transition whitespace-nowrap"
         >
           For Builders
         </a>
 
+        <a
+          href="/premium.html"
+          aria-label="Explore premium homes"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 hover:from-amber-200 hover:to-yellow-100 border border-amber-200 text-slate-950 text-xs font-black shadow-sm transition whitespace-nowrap"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m12 3 2.4 5.2 5.7.7-4.2 4 .9 5.7-4.8-2.8-5 2.8.9-5.7-4.2-4 5.8-.7L12 3Z"/></svg>
+          <span class="hidden md:inline">Premium</span>
+        </a>
+
+        <button
+          onclick="openLoginModal()"
+          aria-label="Sign in or register"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-extrabold transition whitespace-nowrap"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 21a8 8 0 0 0-16 0m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg>
+          <span class="hidden md:inline">Sign in</span>
+        </button>
+
         <button
           onclick="openPostPropertyModal()"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white hover:bg-amber-50 text-slate-950 text-[11px] sm:text-xs font-extrabold shadow-sm transition whitespace-nowrap"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 md:px-4 py-1.5 sm:py-2 rounded-full bg-white hover:bg-amber-50 text-slate-950 text-[11px] sm:text-xs font-extrabold shadow-sm transition whitespace-nowrap"
         >
-          <span>Post Property</span>
-          <span class="px-1.5 py-0.5 rounded-full bg-emerald-600 text-white text-[8px] sm:text-[9px] font-black uppercase tracking-wider">FREE</span>
+          <span class="hidden md:inline">Post Property</span>
+          <span class="md:hidden">Post</span>
+          <span class="hidden md:inline-flex px-1.5 py-0.5 rounded-full bg-emerald-600 text-white text-[8px] sm:text-[9px] font-black uppercase tracking-wider">FREE</span>
         </button>
 
         <button
@@ -188,13 +209,13 @@
           <div class="max-w-2xl rounded-3xl border border-white/15 bg-slate-950/60 backdrop-blur-md px-4 py-3 sm:px-6 sm:py-5 text-white shadow-2xl">
             <p class="flex items-center gap-2 text-[9px] sm:text-[10px] font-black uppercase tracking-[0.18em] text-amber-300">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-              The Way Prop India <span class="text-white/60">•</span> RERA-first home search
+              Hyderabad real estate <span class="text-white/60">•</span> RERA-first home search
             </p>
-            <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black leading-[1.05] tracking-tight mt-2">
-              Find a home you can <span class="text-amber-300">verify.</span>
+            <h1 class="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black leading-[1.05] tracking-tight mt-2">
+              Find your Hyderabad home, <span class="text-amber-300">with clarity.</span>
             </h1>
             <p class="text-[11px] sm:text-sm md:text-base font-semibold text-slate-100 mt-2 max-w-xl">
-              Compare project details, buying costs and homes across India's leading cities—with clearer choices from the start.
+              Explore flats, villas and new projects. Compare prices, locations and RERA details before you decide.
             </p>
             <div class="hidden sm:flex flex-wrap items-center gap-2 mt-3 text-[10px] sm:text-[11px] font-extrabold">
               <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">RERA project details</span>
@@ -499,8 +520,8 @@
       <section class="space-y-2.5">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-base sm:text-lg font-black text-slate-900">Apartments, Villas and more</h2>
-            <p class="text-xs text-slate-500">in <span id="categoryCitySubtitle">Hyderabad</span> • Verified RERA & Direct Listings</p>
+            <h2 class="font-display text-base sm:text-lg font-black text-slate-900">Explore homes in <span id="categoryCitySubtitle">Hyderabad</span></h2>
+            <p class="text-xs text-slate-500">Flats, villas and more • Compare project details before you choose</p>
           </div>
           <span class="text-[11px] font-extrabold text-emerald-700">100% RERA Checked</span>
         </div>
@@ -1170,7 +1191,7 @@
           <span class="text-sm font-black text-white">The Way Prop <span class="text-amber-400">India</span></span>
         </div>
         <p class="text-slate-400 leading-relaxed">
-          India's RERA-verified real estate transparency portal covering 193+ residential projects across Hyderabad, Bengaluru, Mumbai, Chennai, Delhi NCR & Pune. Official RERA handover tracking, rental yield, slab-wise payment plans & zero broker spam.
+          Explore homes across Hyderabad and India's leading cities. Compare project details, RERA information, buying costs and possession timelines in one place.
         </p>
         <p class="text-slate-400 font-semibold">
           Direct Desk: <a href="mailto:Contactthewaypropindia@gmail.com" class="text-amber-400 hover:underline">Contactthewaypropindia@gmail.com</a>
@@ -4872,6 +4893,13 @@
 
       if (tabParam && ['directory', 'auctions', 'emi', 'nri', 'trends'].includes(tabParam)) {
         switchMainTab(tabParam);
+      }
+
+      if (params.get('login') === '1') {
+        openLoginModal();
+        params.delete('login');
+        const nextUrl = `${window.location.pathname}${params.toString() ? `?${params}` : ''}${window.location.hash}`;
+        window.history.replaceState({}, '', nextUrl);
       }
 
       recalculateAllIn();

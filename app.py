@@ -863,6 +863,7 @@ def serve_sitemap():
         )
 
     add_url("https://thewaypropindia.com/", "daily", "1.0")
+    add_url("https://thewaypropindia.com/premium.html", "weekly", "0.85")
     add_url("https://thewaypropindia.com/propshorts", "daily", "0.92")
     add_url("https://thewaypropindia.com/advertise", "monthly", "0.80")
     add_url("https://thewaypropindia.com/about", "monthly", "0.75")

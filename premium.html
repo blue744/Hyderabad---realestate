@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Homes Above ₹10 Crore | The Way Prop India</title>
+  <meta name="description" content="Explore premium apartments and villas with published price ranges that include homes above ₹10 crore in Hyderabad and across India. Compare project details, locations, RERA IDs and indicative prices." />
+  <link rel="canonical" href="https://thewaypropindia.com/premium.html" />
+  <meta name="theme-color" content="#101827" />
+  <style>
+    :root { color-scheme: light; --navy:#101827; --ink:#172033; --muted:#64748b; --gold:#d7b778; --line:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:#f5f6f8; color:var(--ink); font-family:"Segoe UI Variable",Inter,ui-sans-serif,system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    button,select { font:inherit; }
+    .premium-header { position:sticky; top:0; z-index:20; border-bottom:1px solid #334155; background:rgba(16,24,39,.96); color:white; box-shadow:0 8px 25px #0f172a1a; backdrop-filter:blur(14px); }
+    .premium-nav-wrap { width:min(100% - 2rem,80rem); height:4rem; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:.75rem; }
+    .premium-brand { display:flex; min-width:0; align-items:center; gap:.625rem; font-size:.95rem; font-weight:900; letter-spacing:-.025em; }
+    .premium-brand-mark { display:flex; height:2.25rem; width:2.25rem; flex:none; align-items:center; justify-content:center; border-radius:.75rem; background:linear-gradient(135deg,#fde68a,#f59e0b); color:#101827; }
+    .premium-brand-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .premium-brand-name em { color:#fde68a; font-style:normal; }
+    .premium-nav { display:flex; flex:none; align-items:center; gap:.5rem; }
+    .premium-nav>a:first-child { display:none; }
+    .premium-nav-link,.premium-nav-current { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; border-radius:.75rem; padding:.625rem .8rem; font-size:.75rem; font-weight:800; white-space:nowrap; }
+    .premium-nav-link { border:1px solid #ffffff26; color:white; transition:background .18s; }
+    .premium-nav-link:hover { background:#ffffff14; }
+    .premium-nav-current { border:1px solid #d7b77855; background:#d7b77818; color:#f5dda7; }
+    .premium-hero { position:relative; isolation:isolate; overflow:hidden; background:radial-gradient(ellipse at 82% 20%,#bf9b5b40,transparent 38%),radial-gradient(ellipse at 10% 100%,#284159,transparent 45%),var(--navy); color:white; }
+    .premium-hero-inner { width:min(100% - 2rem,80rem); margin:auto; display:grid; gap:2.5rem; padding:3.5rem 0; }
+    .premium-hero-copy { max-width:48rem; }
+    .premium-eyebrow { margin:0 0 1rem; color:#f5dda7; font-size:.7rem; font-weight:900; letter-spacing:.2em; text-transform:uppercase; }
+    .premium-eyebrow>span { display:inline-block; width:.4rem; height:.4rem; margin-right:.35rem; border-radius:50%; background:#fcd34d; vertical-align:middle; }
+    .premium-hero h1 { margin:0; font-size:clamp(2.5rem,7vw,4.25rem); font-weight:750; letter-spacing:-.055em; line-height:1.04; }
+    .premium-hero h1 span { color:#f5dda7; font-family:Georgia,"Times New Roman",serif; font-weight:500; font-style:italic; letter-spacing:-.035em; }
+    .premium-hero-copy>p:not(.premium-eyebrow) { max-width:40rem; margin:1.25rem 0 0; color:#cbd5e1; font-size:.95rem; line-height:1.8; }
+    .premium-hero-cta { display:inline-flex; align-items:center; gap:.5rem; margin-top:1.75rem; border-radius:.8rem; background:#f5dda7; padding:.8rem 1.25rem; color:#101827; font-size:.875rem; font-weight:900; box-shadow:0 10px 24px #0003; transition:background .18s,transform .18s; }
+    .premium-hero-cta:hover { transform:translateY(-1px); background:#fff0c7; }
+    .premium-promise { border:1px solid #ffffff1c; border-radius:1rem; background:#ffffff0d; padding:1.4rem; backdrop-filter:blur(8px); }
+    .premium-promise-label { color:#f5dda7; font-size:.65rem; font-weight:900; letter-spacing:.18em; text-transform:uppercase; }
+    .premium-promise p { margin:.75rem 0 0; font-size:1.2rem; font-weight:750; line-height:1.45; }
+    .premium-pills { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.25rem; }
+    .premium-pills span { border:1px solid #ffffff1a; border-radius:999px; background:#ffffff0d; padding:.4rem .75rem; color:#e2e8f0; font-size:.68rem; font-weight:750; }
+    .premium-collection { width:min(100% - 2rem,80rem); margin:auto; padding:2.75rem 0 3.5rem; }
+    .premium-collection-head { display:flex; align-items:flex-end; justify-content:space-between; gap:1.5rem; }
+    .premium-section-kicker { margin:0; color:#8a6730; font-size:.68rem; font-weight:900; letter-spacing:.18em; text-transform:uppercase; }
+    .premium-collection h2 { margin:.5rem 0 0; color:#172033; font-size:clamp(1.5rem,4vw,2rem); font-weight:850; letter-spacing:-.04em; }
+    .premium-collection-lead { max-width:44rem; margin:.5rem 0 0; color:#64748b; font-size:.875rem; line-height:1.7; }
+    .premium-city-control { display:flex; align-items:center; gap:.6rem; flex:none; color:#475569; font-size:.75rem; font-weight:800; }
+    .premium-city-control select { border:1px solid var(--line); border-radius:.75rem; background:white; padding:.65rem .8rem; color:#172033; box-shadow:0 2px 5px #0f172a0a; font-size:.75rem; font-weight:800; }
+    .premium-filters { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.4rem; }
+    .type-filter { cursor:pointer; border:1px solid var(--line); border-radius:999px; background:white; padding:.6rem 1rem; color:#475569; font-size:.75rem; font-weight:800; transition:border-color .18s,background .18s,color .18s; }
+    .type-filter:hover { border-color:var(--gold); }
+    .type-filter[aria-pressed="true"] { border-color:var(--navy); background:var(--navy); color:white; }
+    #premiumCount { margin-top:1.25rem; color:#64748b; font-size:.75rem; font-weight:750; }
+    #premiumGrid { display:grid; grid-template-columns:1fr; gap:1.15rem; margin-top:.75rem; }
+    .premium-card { min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:1rem; background:white; box-shadow:0 3px 10px #0f172a0a; transition:transform .2s,box-shadow .2s; }
+    .premium-card:hover { transform:translateY(-3px); box-shadow:0 14px 28px #0f172a18; }
+    .premium-card>a { display:flex; height:100%; flex-direction:column; }
+    .premium-card>a>div:first-child { position:relative; height:13rem; overflow:hidden; background:#e2e8f0; }
+    .premium-card>a>div:first-child img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+    .premium-card:hover>a>div:first-child img { transform:scale(1.04); }
+    .premium-card>a>div:first-child span { position:absolute; top:.75rem; left:.75rem; border:1px solid #ffffffaa; border-radius:999px; background:#ffffffed; padding:.35rem .7rem; color:#172033; font-size:.65rem; font-weight:900; }
+    .premium-card>a>div:last-child { display:flex; flex:1; flex-direction:column; padding:1.15rem; }
+    .premium-card>a>div:last-child>div:first-child { display:flex; align-items:flex-start; justify-content:space-between; gap:.6rem; }
+    .premium-card h3 { margin:0; color:#172033; font-size:1.05rem; font-weight:900; letter-spacing:-.02em; }
+    .premium-card-location { margin:.3rem 0 0; color:#64748b; font-size:.75rem; font-weight:650; }
+    .premium-rera { flex:none; border-radius:.5rem; background:#ecfdf5; padding:.3rem .45rem; color:#047857; font-size:.57rem; font-weight:900; }
+    .premium-card-price { margin:1rem 0 0; color:#172033; font-size:.9rem; font-weight:900; }
+    .premium-card-details { margin:.35rem 0 0; color:#64748b; font-size:.72rem; line-height:1.55; }
+    .premium-card-cta { display:inline-flex; gap:.3rem; margin-top:auto; padding-top:1.1rem; color:#8a6730; font-size:.75rem; font-weight:900; }
+    #premiumEmpty { margin-top:1.5rem; border:1px solid var(--line); border-radius:1rem; background:white; padding:3rem 1.25rem; text-align:center; }
+    #premiumEmpty p { margin:.3rem 0; }
+    .premium-disclaimer { margin-top:1.75rem; border:1px solid var(--line); border-radius:.8rem; background:white; padding:.85rem 1rem; color:#64748b; font-size:.68rem; line-height:1.65; }
+    .premium-footer { border-top:1px solid var(--line); background:white; }
+    .premium-footer-inner { width:min(100% - 2rem,80rem); margin:auto; display:flex; flex-direction:column; gap:.75rem; padding:1.35rem 0; color:#64748b; font-size:.75rem; }
+    .premium-footer a { color:#172033; font-weight:850; }
+    .hidden { display:none !important; }
+    html { scroll-behavior: smooth; }
+    :focus-visible { outline: 3px solid #d7b778; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    @media (min-width:640px) {
+      .premium-nav>a:first-child { display:inline-flex; }
+      .premium-hero-inner { grid-template-columns:1.2fr .8fr; align-items:end; padding:5rem 0; }
+      .premium-collection { padding-top:3.5rem; }
+      #premiumGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+      .premium-footer-inner { flex-direction:row; align-items:center; justify-content:space-between; }
+    }
+    @media (min-width:1024px) { #premiumGrid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (max-width:520px) {
+      .premium-nav-wrap,.premium-hero-inner,.premium-collection,.premium-footer-inner { width:calc(100% - 1.5rem); }
+      .premium-brand { font-size:.82rem; }
+      .premium-nav { gap:.35rem; }
+      .premium-nav-link,.premium-nav-current { padding:.55rem .65rem; font-size:.68rem; }
+      .premium-collection-head { align-items:flex-start; flex-direction:column; gap:1rem; }
+      .premium-city-control { width:100%; justify-content:space-between; }
+      .premium-city-control select { flex:1; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#f5f6f8] text-slate-900 antialiased">
+  <header class="premium-header">
+    <div class="premium-nav-wrap">
+      <a href="/" class="premium-brand" aria-label="The Way Prop India home">
+        <span class="premium-brand-mark">TW</span>
+        <span class="premium-brand-name">The Way Prop <em>India</em></span>
+      </a>
+      <nav class="premium-nav" aria-label="Main navigation">
+        <a href="/" class="premium-nav-link">Explore homes</a>
+        <span class="premium-nav-current">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m12 3 2.4 5.2 5.7.7-4.2 4 .9 5.7-4.8-2.8-5 2.8.9-5.7-4.2-4 5.8-.7L12 3Z"/></svg>
+          Premium
+        </span>
+        <a href="/?login=1" class="premium-nav-link">Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="premium-hero">
+      <div class="premium-hero-inner">
+        <div class="premium-hero-copy">
+          <p class="premium-eyebrow">
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-300"></span>
+            The Way Prop India · Signature collection
+          </p>
+          <h1 class="text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+            Exceptional homes.<br /><span class="font-serif italic text-amber-200">Thoughtfully chosen.</span>
+          </h1>
+          <p class="mt-5 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base sm:leading-7">
+            Explore premium apartments and villas with published price ranges that include homes above ₹10 crore—starting in Hyderabad, with standout addresses across India.
+          </p>
+          <a href="#collection" class="premium-hero-cta">
+            Explore the collection <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <aside class="premium-promise">
+          <div class="premium-promise-label">A more considered search</div>
+          <p class="mt-3 text-lg font-bold leading-snug sm:text-xl">Compare the address, configuration and project details—not just the price.</p>
+          <div class="premium-pills">
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5">Flats & villas</span>
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5">RERA details</span>
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5">Indicative pricing</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="collection" class="premium-collection">
+      <div class="premium-collection-head">
+        <div>
+          <p class="premium-section-kicker">The premium edit</p>
+          <h2 class="mt-2 text-2xl font-black tracking-tight sm:text-3xl">Find your kind of extraordinary</h2>
+          <p class="premium-collection-lead">
+            Selected projects with published prices reaching above ₹10 crore. Full price bands are shown so you can compare the complete range transparently.
+          </p>
+        </div>
+        <label class="premium-city-control">
+          <span>City</span>
+          <select id="cityFilter" class="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-800 shadow-sm" aria-label="Filter by city">
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="ALL">All cities</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="premium-filters" role="group" aria-label="Filter property type">
+        <button type="button" data-type-filter="ALL" aria-pressed="true" class="type-filter">All premium homes</button>
+        <button type="button" data-type-filter="Apartment" aria-pressed="false" class="type-filter">Apartments</button>
+        <button type="button" data-type-filter="Villa" aria-pressed="false" class="type-filter">Villas</button>
+      </div>
+
+      <div id="premiumCount" class="mt-5 text-xs font-bold text-slate-500" aria-live="polite"></div>
+      <div id="premiumGrid">
+        <article data-city="Hyderabad" data-type="Apartment" class="premium-card group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+          <a href="/projects/dsr-the-world-jubilee-hills.html" class="block" aria-label="View DSR The World project details">
+            <div class="relative h-52 overflow-hidden bg-slate-200">
+              <img src="https://img.staticmb.com/mbimages/project/Photo_h300_w450/2026/10/26/Project-Photo-14-DSR-The-World-At-Jubilee-Hills-Hyderabad-5418719_900_1600_300_450.jpg" alt="DSR The World residences in Jubilee Hills, Hyderabad" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <span class="absolute left-3 top-3 rounded-full border border-white/60 bg-white/90 px-3 py-1 text-[10px] font-black text-slate-900">Hyderabad · Apartment</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div><h3 class="text-lg font-black">DSR The World</h3><p class="mt-1 text-xs font-semibold text-slate-500">Film Nagar · Jubilee Hills</p></div>
+                <span class="rounded-lg bg-emerald-50 px-2 py-1 text-[9px] font-black text-emerald-800">TG-RERA</span>
+              </div>
+              <p class="mt-4 text-sm font-black text-slate-900">₹11.48 Cr – ₹19.54 Cr</p>
+              <p class="mt-1 text-xs text-slate-500">4 & 5 BHK · 7,957–13,000 sq.ft · Possession May 2028</p>
+              <span class="mt-5 inline-flex items-center gap-1 text-xs font-black text-amber-800">View project details <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+
+        <article data-city="Hyderabad" data-type="Apartment" class="premium-card group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+          <a href="/projects/the-trilight-kokapet.html" class="block" aria-label="View The Trilight project details">
+            <div class="relative h-52 overflow-hidden bg-slate-200">
+              <img src="https://thetrilight.com/wp-content/themes/trilight/Assests/Trilight-project.webp" alt="The Trilight residences in Kokapet, Hyderabad" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <span class="absolute left-3 top-3 rounded-full border border-white/60 bg-white/90 px-3 py-1 text-[10px] font-black text-slate-900">Hyderabad · Apartment</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div><h3 class="text-lg font-black">The Trilight</h3><p class="mt-1 text-xs font-semibold text-slate-500">Golden Mile · Kokapet</p></div>
+                <span class="rounded-lg bg-emerald-50 px-2 py-1 text-[9px] font-black text-emerald-800">TG-RERA</span>
+              </div>
+              <p class="mt-4 text-sm font-black text-slate-900">₹3.61 Cr – ₹14.16 Cr</p>
+              <p class="mt-1 text-xs text-slate-500">3–5 BHK · Larger residences in the published range exceed ₹10 Cr</p>
+              <span class="mt-5 inline-flex items-center gap-1 text-xs font-black text-amber-800">View project details <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+
+        <article data-city="Hyderabad" data-type="Apartment" class="premium-card group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+          <a href="/projects/trump-towers-hyderabad.html" class="block" aria-label="View Trump Towers Hyderabad project details">
+            <div class="relative h-52 overflow-hidden bg-slate-200">
+              <img src="https://www.trumptowerproject.com/trump-tower-hyderabad/images/others/renders-01.jpg" alt="Trump Towers residences in Hyderabad" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <span class="absolute left-3 top-3 rounded-full border border-white/60 bg-white/90 px-3 py-1 text-[10px] font-black text-slate-900">Hyderabad · Apartment</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div><h3 class="text-lg font-black">Trump Towers Hyderabad</h3><p class="mt-1 text-xs font-semibold text-slate-500">Golden Mile Road · Kokapet</p></div>
+                <span class="rounded-lg bg-emerald-50 px-2 py-1 text-[9px] font-black text-emerald-800">TG-RERA</span>
+              </div>
+              <p class="mt-4 text-sm font-black text-slate-900">₹5.04 Cr – ₹16.80 Cr</p>
+              <p class="mt-1 text-xs text-slate-500">3.5 & 4 BHK · Larger homes in the published range exceed ₹10 Cr</p>
+              <span class="mt-5 inline-flex items-center gap-1 text-xs font-black text-amber-800">View project details <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+
+        <article data-city="Hyderabad" data-type="Apartment" class="premium-card group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+          <a href="/projects/mantri-a-jubilee-hills.html" class="block" aria-label="View Mantri A project details">
+            <div class="relative h-52 overflow-hidden bg-slate-200">
+              <img src="https://housing-images.n7net.in/4f2250e8/ed068b4f32a8ff930e115b8317f4d642/v0/large/mantri_a_phase_1-jubilee_hills-hyderabad-mantri_developers.jpeg" alt="Mantri A residences in Jubilee Hills, Hyderabad" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <span class="absolute left-3 top-3 rounded-full border border-white/60 bg-white/90 px-3 py-1 text-[10px] font-black text-slate-900">Hyderabad · Apartment</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div><h3 class="text-lg font-black">Mantri A</h3><p class="mt-1 text-xs font-semibold text-slate-500">Jubilee Hills</p></div>
+                <span class="rounded-lg bg-emerald-50 px-2 py-1 text-[9px] font-black text-emerald-800">TG-RERA</span>
+              </div>
+              <p class="mt-4 text-sm font-black text-slate-900">₹5.38 Cr – ₹16.60 Cr</p>
+              <p class="mt-1 text-xs text-slate-500">3, 4 & 5 BHK · Larger residences in the published range exceed ₹10 Cr</p>
+              <span class="mt-5 inline-flex items-center gap-1 text-xs font-black text-amber-800">View project details <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+
+        <article data-city="Hyderabad" data-type="Apartment" class="premium-card group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+          <a href="/projects/brigade-gateway-neopolis.html" class="block" aria-label="View Brigade Gateway Neopolis project details">
+            <div class="relative h-52 overflow-hidden bg-slate-200">
+              <img src="https://d1di04ifehjy6m.cloudfront.net/media/filer_public/03/1f/031f73b4-8442-4633-a243-2126efa25f17/768x682_6_1.webp" alt="Brigade Gateway Neopolis homes in Kokapet, Hyderabad" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <span class="absolute left-3 top-3 rounded-full border border-white/60 bg-white/90 px-3 py-1 text-[10px] font-black text-slate-900">Hyderabad · Apartment</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div><h3 class="text-lg font-black">Brigade Gateway Neopolis</h3><p class="mt-1 text-xs font-semibold text-slate-500">Neopolis · Kokapet</p></div>
+                <span class="rounded-lg bg-emerald-50 px-2 py-1 text-[9px] font-black text-emerald-800">TG-RERA</span>
+              </div>
+              <p class="mt-4 text-sm font-black text-slate-900">₹4.90 Cr – ₹15.50 Cr</p>
+              <p class="mt-1 text-xs text-slate-500">3, 4 & 5 BHK · Larger residences in the published range exceed ₹10 Cr</p>
+              <span class="mt-5 inline-flex items-center gap-1 text-xs font-black text-amber-800">View project details <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+
+        <article data-city="Hyderabad" data-type="Villa" class="premium-card group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+          <a href="/projects/sage-by-raghava.html" class="block" aria-label="View Sage by Raghava villa details">
+            <div class="relative h-52 overflow-hidden bg-slate-200">
+              <img src="https://housing-images.n7net.in/4f2250e8/c3a9831e3902881e243d29e57403625f/v0/large/sage_by_raghava-kollur-hyderabad-raghava_projects.jpeg" alt="Sage by Raghava villas in Kollur, Hyderabad" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <span class="absolute left-3 top-3 rounded-full border border-white/60 bg-white/90 px-3 py-1 text-[10px] font-black text-slate-900">Hyderabad · Villa</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div><h3 class="text-lg font-black">Sage by Raghava</h3><p class="mt-1 text-xs font-semibold text-slate-500">Kollur · West Hyderabad</p></div>
+                <span class="rounded-lg bg-emerald-50 px-2 py-1 text-[9px] font-black text-emerald-800">TG-RERA</span>
+              </div>
+              <p class="mt-4 text-sm font-black text-slate-900">₹8.25 Cr – ₹10.50 Cr</p>
+              <p class="mt-1 text-xs text-slate-500">4 BHK signature villas · Upper end of published range exceeds ₹10 Cr</p>
+              <span class="mt-5 inline-flex items-center gap-1 text-xs font-black text-amber-800">View project details <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+
+        <article data-city="Hyderabad" data-type="Villa" class="premium-card group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+          <a href="/projects/vertex-kingston-park.html" class="block" aria-label="View Vertex Kingston Park villa details">
+            <div class="relative h-52 overflow-hidden bg-slate-200">
+              <img src="https://housing-images.n7net.in/4f2250e8/526025f8de5c9be29c5529bd79052f0b/v0/large/vertex_kingston_park-nallagandla-hyderabad-vertex_homes.jpg" alt="Vertex Kingston Park villas in Nallagandla, Hyderabad" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <span class="absolute left-3 top-3 rounded-full border border-white/60 bg-white/90 px-3 py-1 text-[10px] font-black text-slate-900">Hyderabad · Villa</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div><h3 class="text-lg font-black">Vertex Kingston Park</h3><p class="mt-1 text-xs font-semibold text-slate-500">Nallagandla · West Hyderabad</p></div>
+                <span class="rounded-lg bg-emerald-50 px-2 py-1 text-[9px] font-black text-emerald-800">TG-RERA</span>
+              </div>
+              <p class="mt-4 text-sm font-black text-slate-900">₹9.15 Cr – ₹12.04 Cr</p>
+              <p class="mt-1 text-xs text-slate-500">4 & 5 BHK triplex villas · Larger villas in the published range exceed ₹10 Cr</p>
+              <span class="mt-5 inline-flex items-center gap-1 text-xs font-black text-amber-800">View project details <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+
+        <article data-city="Delhi NCR" data-type="Apartment" class="premium-card group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+          <a href="/projects/dlf-the-dahlias-sector-54.html" class="block" aria-label="View DLF The Dahlias project details">
+            <div class="relative h-52 overflow-hidden bg-slate-200">
+              <img src="https://img.staticmb.com/mbimages/project/Photo_h300_w450/2025/08/20/Project-Photo-3-DLF-The-Dahlias-Gurgaon-5426135_398_613_300_450.jpg" alt="DLF The Dahlias residences in Gurugram" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <span class="absolute left-3 top-3 rounded-full border border-white/60 bg-white/90 px-3 py-1 text-[10px] font-black text-slate-900">Delhi NCR · Apartment</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div><h3 class="text-lg font-black">DLF The Dahlias</h3><p class="mt-1 text-xs font-semibold text-slate-500">Sector 54 · Gurugram</p></div>
+                <span class="rounded-lg bg-emerald-50 px-2 py-1 text-[9px] font-black text-emerald-800">HRERA</span>
+              </div>
+              <p class="mt-4 text-sm font-black text-slate-900">₹65 Cr – ₹100 Cr</p>
+              <p class="mt-1 text-xs text-slate-500">4 & 5 BHK · 9,500–16,000 sq.ft · Possession Dec 2031</p>
+              <span class="mt-5 inline-flex items-center gap-1 text-xs font-black text-amber-800">View project details <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+
+        <article data-city="Delhi NCR" data-type="Apartment" class="premium-card group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+          <a href="/projects/max-estate-128-noida.html" class="block" aria-label="View Max Estate 128 project details">
+            <div class="relative h-52 overflow-hidden bg-slate-200">
+              <img src="https://maxestates.in/wp-content/uploads/2024/01/me-128-spotlight-2.jpg" alt="Max Estate 128 residences in Noida" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <span class="absolute left-3 top-3 rounded-full border border-white/60 bg-white/90 px-3 py-1 text-[10px] font-black text-slate-900">Delhi NCR · Apartment</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div><h3 class="text-lg font-black">Max Estate 128</h3><p class="mt-1 text-xs font-semibold text-slate-500">Sector 128 · Noida</p></div>
+                <span class="rounded-lg bg-emerald-50 px-2 py-1 text-[9px] font-black text-emerald-800">UP-RERA</span>
+              </div>
+              <p class="mt-4 text-sm font-black text-slate-900">₹11.35 Cr – ₹32.77 Cr</p>
+              <p class="mt-1 text-xs text-slate-500">4 & 5 BHK · 4,400–5,700 sq.ft · Possession May 2028</p>
+              <span class="mt-5 inline-flex items-center gap-1 text-xs font-black text-amber-800">View project details <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+
+        <article data-city="Mumbai" data-type="Apartment" class="premium-card group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+          <a href="/projects/prestige-ocean-towers.html" class="block" aria-label="View Prestige Ocean Towers project details">
+            <div class="relative h-52 overflow-hidden bg-slate-200">
+              <img src="https://www.mumbaipropertyexchange.com/img/projects/30844/main_w2160.webp" alt="Prestige Ocean Towers residences in Marine Lines, Mumbai" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <span class="absolute left-3 top-3 rounded-full border border-white/60 bg-white/90 px-3 py-1 text-[10px] font-black text-slate-900">Mumbai · Apartment</span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div><h3 class="text-lg font-black">Prestige Ocean Towers</h3><p class="mt-1 text-xs font-semibold text-slate-500">Marine Lines · Mumbai</p></div>
+                <span class="rounded-lg bg-emerald-50 px-2 py-1 text-[9px] font-black text-emerald-800">MahaRERA</span>
+              </div>
+              <p class="mt-4 text-sm font-black text-slate-900">₹28.25 Cr – ₹62.70 Cr</p>
+              <p class="mt-1 text-xs text-slate-500">4 & 5 BHK · 2,500–5,000 sq.ft carpet · Possession Dec 2030</p>
+              <span class="mt-5 inline-flex items-center gap-1 text-xs font-black text-amber-800">View project details <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <div id="premiumEmpty" class="hidden mt-6 rounded-2xl border border-slate-200 bg-white px-5 py-12 text-center">
+        <p class="font-black text-slate-800">No homes in this selection yet</p>
+        <p class="mt-1 text-sm text-slate-500">Try another property type or choose all cities.</p>
+      </div>
+      <p class="mt-7 rounded-xl border border-slate-200 bg-white px-4 py-3 text-[11px] leading-5 text-slate-500">
+        Prices and possession dates are indicative ranges published for these projects, not live unit inventory. Availability, specifications, RERA status and final prices can change; confirm directly with the developer and the relevant RERA authority before making a decision.
+      </p>
+    </section>
+  </main>
+
+  <footer class="premium-footer">
+    <div class="premium-footer-inner">
+      <span>© The Way Prop India · Premium homes collection</span>
+      <a href="/" class="font-bold text-slate-800 hover:text-amber-800">Back to Hyderabad home search →</a>
+    </div>
+  </footer>
+
+  <script>
+    const cards = [...document.querySelectorAll('.premium-card')];
+    const cityFilter = document.getElementById('cityFilter');
+    const count = document.getElementById('premiumCount');
+    const empty = document.getElementById('premiumEmpty');
+    let selectedType = 'ALL';
+
+    function filterPremiumHomes() {
+      let visible = 0;
+      cards.forEach(card => {
+        const show = (cityFilter.value === 'ALL' || card.dataset.city === cityFilter.value)
+          && (selectedType === 'ALL' || card.dataset.type === selectedType);
+        card.classList.toggle('hidden', !show);
+        if (show) visible += 1;
+      });
+      count.textContent = `${visible} selected project${visible === 1 ? '' : 's'}`;
+      empty.classList.toggle('hidden', visible !== 0);
+    }
+
+    cityFilter.addEventListener('change', filterPremiumHomes);
+    document.querySelectorAll('.type-filter').forEach(button => {
+      button.addEventListener('click', () => {
+        selectedType = button.dataset.typeFilter;
+        document.querySelectorAll('.type-filter').forEach(option => {
+          const active = option === button;
+          option.setAttribute('aria-pressed', String(active));
+          option.className = active
+            ? 'type-filter rounded-full bg-slate-900 px-4 py-2 text-xs font-black text-white'
+            : 'type-filter rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600 transition hover:border-amber-400';
+        });
+        filterPremiumHomes();
+      });
+    });
+    filterPremiumHomes();
+  </script>
+</body>
+</html>
