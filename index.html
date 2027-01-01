@@ -54,6 +54,43 @@
     html { scroll-behavior: smooth; scroll-padding-top: 8rem; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    #menuDrawer {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: flex-end;
+      visibility: hidden;
+      pointer-events: none;
+      transition: visibility 0s linear .3s;
+    }
+    #menuDrawer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(3, 10, 25, .65);
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+    #menuDrawer[data-open="true"] { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+    #menuDrawer[data-open="true"]::before { opacity: 1; }
+    .menu-drawer-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: min(480px, calc(100% - 20px));
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: #fff;
+      border-left: 1px solid rgba(241, 245, 249, .7);
+      box-shadow: -20px 0 70px rgba(2, 6, 23, .3);
+      transform: translateX(100%);
+      transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+    }
+    #menuDrawer[data-open="true"] .menu-drawer-panel { transform: translateX(0); }
+    #menuDrawer .menu-drawer-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+    @media (max-width: 400px) { #menuDrawer .menu-cities { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     #highDemandStrip, #topBuildersStrip {
       display: flex;
       min-width: 0;
@@ -68,6 +105,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      #menuDrawer, #menuDrawer::before, .menu-drawer-panel { transition-duration: 0.01ms; transition-delay: 0s; }
     }
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(8px); }
@@ -145,6 +183,9 @@
         <button
           onclick="toggleMenuDrawer(true)"
           aria-label="Open Menu"
+          aria-controls="menuDrawerPanel"
+          aria-expanded="false"
+          data-menu-trigger
           class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-white transition shrink-0"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1348,7 +1389,7 @@
         <span class="tracking-tight">Saved (<span id="mobileActivityCount">0</span>)</span>
       </button>
 
-      <button onclick="toggleMenuDrawer(true)" class="flex flex-col items-center justify-center gap-1 text-slate-600 hover:text-slate-950 group">
+      <button onclick="toggleMenuDrawer(true)" aria-controls="menuDrawerPanel" aria-expanded="false" data-menu-trigger class="flex flex-col items-center justify-center gap-1 text-slate-600 hover:text-slate-950 group">
         <div class="px-3 py-1 rounded-full group-hover:bg-slate-100 flex items-center justify-center transition group-active:scale-95">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
@@ -1747,21 +1788,21 @@
     <div id="propShortModalCard" class="relative w-full max-w-sm h-[82vh] max-h-[660px] rounded-3xl overflow-hidden bg-slate-900 text-white shadow-2xl border border-amber-400/40 flex flex-col justify-between"></div>
   </div>
 
-  <!-- SIGNATURE THE WAY PROP INDIA COMMAND SHEET -->
-  <div id="menuDrawer" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade">
-    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
-      <div class="bg-gradient-to-r from-[#0B1120] via-[#0F172A] to-slate-800 text-white px-5 py-4 flex items-center justify-between shrink-0">
+  <!-- SIDE NAVIGATION DRAWER -->
+  <div id="menuDrawer" aria-hidden="true">
+    <div id="menuDrawerPanel" class="menu-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="menuDrawerTitle">
+      <div class="bg-gradient-to-r from-[#0B1120] via-[#0F172A] to-slate-800 text-white px-5 py-5 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center shadow">TW</div>
+          <img src="/assets/the-way-prop-india-logo.png" alt="" class="w-10 h-10 rounded-xl object-cover shadow" />
           <div>
-            <div class="text-sm font-black tracking-tight">The Way Prop <span class="text-amber-400">Navigation</span></div>
-            <div class="text-[10px] text-slate-400 font-semibold">193 RERA Projects • Zero Broker Spam</div>
+            <div id="menuDrawerTitle" class="text-sm font-black tracking-tight">The Way Prop <span class="text-amber-400">India</span></div>
+            <div class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Explore your next move</div>
           </div>
         </div>
-        <button onclick="toggleMenuDrawer(false)" aria-label="Close Menu" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold flex items-center justify-center">✕</button>
+        <button id="menuDrawerClose" onclick="toggleMenuDrawer(false)" aria-label="Close Menu" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold flex items-center justify-center">✕</button>
       </div>
 
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+      <div class="menu-drawer-content p-4 sm:p-5 space-y-4">
         <div id="menuUserBox" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5"></div>
 
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
@@ -1790,7 +1831,7 @@
 
         <div class="pt-1 space-y-2">
           <div class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Switch RERA Metro Hub</div>
-          <div class="grid grid-cols-3 gap-2 text-xs font-extrabold">
+          <div class="menu-cities grid grid-cols-3 gap-2 text-xs font-extrabold">
             <button onclick="toggleMenuDrawer(false); selectCity('Hyderabad')" class="py-2 px-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 text-slate-900">Hyderabad</button>
             <button onclick="toggleMenuDrawer(false); selectCity('Bengaluru')" class="py-2 px-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 text-slate-900">Bengaluru</button>
             <button onclick="toggleMenuDrawer(false); selectCity('Mumbai')" class="py-2 px-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 text-slate-900">Mumbai</button>
@@ -4812,16 +4853,55 @@
       }
     }
 
+    let menuDrawerTrigger = null;
+    let menuPreviousBodyOverflow = '';
+
     function toggleMenuDrawer(open) {
       const drawer = document.getElementById('menuDrawer');
       if (!drawer) return;
-      drawer.classList.toggle('hidden', !open);
+      if ((drawer.dataset.open === 'true') === open) return;
       if (open) {
+        menuDrawerTrigger = document.activeElement;
+        menuPreviousBodyOverflow = document.body.style.overflow;
         renderMenuUserBox();
         const defaultBtn = document.querySelector('.menu-rail-btn');
         selectMenuCategory('buy', defaultBtn);
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = menuPreviousBodyOverflow;
       }
+      drawer.dataset.open = String(open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      document.querySelectorAll('[data-menu-trigger]').forEach(trigger => trigger.setAttribute('aria-expanded', String(open)));
+      if (open) document.getElementById('menuDrawerClose').focus();
+      else if (menuDrawerTrigger?.isConnected) menuDrawerTrigger.focus();
     }
+
+    document.getElementById('menuDrawer').addEventListener('click', event => {
+      if (event.target === event.currentTarget) toggleMenuDrawer(false);
+    });
+
+    document.addEventListener('keydown', event => {
+      const drawer = document.getElementById('menuDrawer');
+      if (drawer.dataset.open !== 'true') return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        toggleMenuDrawer(false);
+      } else if (event.key === 'Tab') {
+        const panel = document.getElementById('menuDrawerPanel');
+        const focusable = [...panel.querySelectorAll('a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')]
+          .filter(element => element.getClientRects().length > 0);
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }
+    });
 
     function focusMobileSearch() {
       switchMainTab('directory');
