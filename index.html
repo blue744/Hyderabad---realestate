@@ -209,10 +209,10 @@
           <div class="max-w-2xl rounded-3xl border border-white/15 bg-slate-950/60 backdrop-blur-md px-4 py-3 sm:px-6 sm:py-5 text-white shadow-2xl">
             <p class="flex items-center gap-2 text-[9px] sm:text-[10px] font-black uppercase tracking-[0.18em] text-amber-300">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-              Hyderabad real estate <span class="text-white/60">•</span> RERA-first home search
+              <span id="heroCityEyebrow">Hyderabad real estate</span> <span class="text-white/60">•</span> RERA-first home search
             </p>
             <h1 class="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black leading-[1.05] tracking-tight mt-2">
-              Find your Hyderabad home, <span class="text-amber-300">with clarity.</span>
+              Find your <span id="heroCityTitle">Hyderabad</span> home, <span class="text-amber-300">with clarity.</span>
             </h1>
             <p class="text-[11px] sm:text-sm md:text-base font-semibold text-slate-100 mt-2 max-w-xl">
               Explore flats, villas and new projects. Compare prices, locations and RERA details before you decide.
@@ -272,7 +272,7 @@
       </div>
 
       <!-- Carousel Dots -->
-      <div class="absolute bottom-8 sm:bottom-10 inset-x-0 flex items-center justify-center gap-1.5 z-10">
+      <div id="heroCarouselDots" class="absolute bottom-8 sm:bottom-10 inset-x-0 flex items-center justify-center gap-1.5 z-10">
         <button onclick="goToHeroSlide(0)" class="hero-dot w-5 h-1.5 rounded-full bg-amber-400 transition-all" aria-label="Slide 1"></button>
         <button onclick="goToHeroSlide(1)" class="hero-dot w-2 h-1.5 rounded-full bg-white/50 transition-all" aria-label="Slide 2"></button>
         <button onclick="goToHeroSlide(2)" class="hero-dot w-2 h-1.5 rounded-full bg-white/50 transition-all" aria-label="Slide 3"></button>
@@ -1363,33 +1363,35 @@
       </div>
 
       <div id="projectModalScroll" class="flex-1 min-h-0 overflow-y-auto">
-        <div class="mx-auto w-full max-w-[1600px] p-4 sm:p-6 lg:p-8 space-y-6 text-xs">
+        <div class="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-7 space-y-5 text-xs">
         <div id="modalSecOverview" class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 text-white relative">
-          <div class="relative bg-slate-950">
-            <img id="modalHeroImg" alt="" class="hidden w-full h-72 sm:h-[26rem] lg:h-[32rem] object-cover" />
-            <div id="modalPhotoStatus" role="status" aria-live="polite" class="h-72 sm:h-[26rem] lg:h-[32rem] flex items-center justify-center px-5 text-center text-xs sm:text-sm font-bold text-slate-300">
-              Loading project photos…
+          <div class="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)]">
+            <div class="relative bg-slate-950">
+              <img id="modalHeroImg" alt="" class="hidden w-full h-64 sm:h-80 lg:h-[26rem] object-cover" />
+              <div id="modalPhotoStatus" role="status" aria-live="polite" class="h-64 sm:h-80 lg:h-[26rem] flex items-center justify-center px-5 text-center text-xs sm:text-sm font-bold text-slate-300">
+                Loading project photos…
+              </div>
+            </div>
+            <div class="flex flex-col justify-center p-4 sm:p-5 bg-gradient-to-br from-slate-900 to-slate-950 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="modalStatusPill" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase">Under Construction</span>
+                <span id="modalPossessionText" class="text-[11px] font-bold text-emerald-400">Possession: Dec 2028</span>
+              </div>
+              <h3 id="modalTitle" class="text-lg sm:text-xl font-black text-white">My Home Sayuk</h3>
+              <p id="modalSubtitle" class="text-slate-300">By My Home Constructions • Tellapur, Hyderabad</p>
+              <div class="pt-2 flex flex-wrap items-baseline justify-between gap-2 border-t border-slate-800">
+                <div>
+                  <div class="text-[10px] text-slate-400 uppercase font-bold">Agreement Price Range</div>
+                  <div id="modalPriceRange" class="text-base sm:text-lg font-black text-amber-400">₹1.12 Cr – ₹1.85 Cr</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[10px] text-slate-400 uppercase font-bold">Asking Base Rate</div>
+                  <div id="modalRateSqft" class="text-sm font-black text-white">₹7,800 / sq.ft</div>
+                </div>
+              </div>
             </div>
           </div>
           <div id="modalPhotoThumbs" class="hidden gap-2 overflow-x-auto bg-slate-950 px-3 py-2 no-scrollbar"></div>
-          <div class="p-4 bg-gradient-to-t from-slate-950 via-slate-900/95 to-slate-900/80 space-y-1.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span id="modalStatusPill" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase">Under Construction</span>
-              <span id="modalPossessionText" class="text-[11px] font-bold text-emerald-400">Possession: Dec 2028</span>
-            </div>
-            <h3 id="modalTitle" class="text-lg sm:text-xl font-black text-white">My Home Sayuk</h3>
-            <p id="modalSubtitle" class="text-slate-300">By My Home Constructions • Tellapur, Hyderabad</p>
-            <div class="pt-2 flex flex-wrap items-baseline justify-between gap-2 border-t border-slate-800">
-              <div>
-                <div class="text-[10px] text-slate-400 uppercase font-bold">Agreement Price Range</div>
-                <div id="modalPriceRange" class="text-base sm:text-lg font-black text-amber-400">₹1.12 Cr – ₹1.85 Cr</div>
-              </div>
-              <div class="text-right">
-                <div class="text-[10px] text-slate-400 uppercase font-bold">Asking Base Rate</div>
-                <div id="modalRateSqft" class="text-sm font-black text-white">₹7,800 / sq.ft</div>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -2985,7 +2987,7 @@
       });
 
       const displayCity = cityName === 'ALL' ? 'India' : cityName;
-      if (document.getElementById('heroCityTitle')) document.getElementById('heroCityTitle').textContent = displayCity;
+      renderCityHero(cityName);
       document.getElementById('resultsCityName').textContent = displayCity;
       document.getElementById('categoryCitySubtitle').textContent = displayCity;
       document.getElementById('highDemandCityLabel').textContent = displayCity;
@@ -3008,6 +3010,63 @@
       renderDiscoverySections();
       hideSearchSuggestions();
       applyFilters();
+    }
+
+    function renderCityHero(cityName) {
+      const track = document.getElementById('heroCarouselTrack');
+      const dots = document.getElementById('heroCarouselDots');
+      if (!track || !dots) return;
+
+      const displayCity = cityName === 'ALL' ? 'India' : cityName;
+      const fallbackImage = 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1800&q=85';
+      const cityImages = {
+        Hyderabad: '/assets/cities/hyderabad-charminar.webp',
+        Bengaluru: '/assets/cities/bengaluru-vidhana-soudha.webp',
+        Mumbai: 'https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?auto=format&fit=crop&w=1800&q=85',
+        Chennai: '/assets/cities/chennai-city-view.jpg',
+        'Delhi NCR': 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1800&q=85',
+        Pune: 'https://commons.wikimedia.org/wiki/Special:FilePath/Shaniwar_Wada_during_sunset.jpg?width=1600',
+        ALL: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85'
+      };
+      const heroImage = cityImages[cityName] || cityImages.Hyderabad;
+      const cityOrder = ['Hyderabad', 'Bengaluru', 'Mumbai', 'Chennai', 'Delhi NCR', 'Pune'];
+      const featuredProjects = cityName === 'ALL'
+        ? cityOrder.map(city => PROJECTS.find(project => project.city === city)).filter(Boolean)
+        : PROJECTS.filter(project => project.city === cityName);
+      const slides = featuredProjects.slice(0, 4);
+
+      document.getElementById('heroCityEyebrow').textContent = `${displayCity} real estate`;
+      document.getElementById('heroCityTitle').textContent = displayCity;
+      if (!slides.length) {
+        heroSlideCount = 1;
+        heroSlideIndex = 0;
+        track.innerHTML = `<div class="w-full h-full shrink-0 flex items-center justify-center bg-slate-900 text-white font-bold">New listings in ${escapeHtml(displayCity)} are coming soon.</div>`;
+        dots.innerHTML = '';
+        return;
+      }
+
+      heroSlideCount = slides.length;
+      heroSlideIndex = 0;
+      track.innerHTML = slides.map(project => `
+        <button type="button" onclick="openProjectModal(${project.id})" class="w-full h-full shrink-0 snap-center relative text-left">
+          <img src="${escapeHtml(heroImage)}" alt="${escapeHtml(`${project.city} residential projects`)}" class="hero-city-image w-full h-full object-cover" />
+          <span class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent"></span>
+          <span class="absolute bottom-11 sm:bottom-14 inset-x-0 mx-auto block max-w-5xl px-4 sm:px-6 text-white">
+            <span class="block text-[11px] sm:text-xs font-extrabold text-amber-300 uppercase tracking-wider">${escapeHtml(project.locality)}, ${escapeHtml(project.city)} • Featured project</span>
+            <span class="block text-lg sm:text-2xl font-black leading-tight mt-0.5">${escapeHtml(project.name)} — ${escapeHtml(project.config)}</span>
+            <span class="block text-xs sm:text-sm font-bold text-slate-200 mt-0.5">${formatLakhs(project.priceMin)} onwards | ₹${project.rateSqft.toLocaleString('en-IN')}/sq.ft →</span>
+          </span>
+        </button>
+      `).join('');
+      track.querySelectorAll('.hero-city-image').forEach(image => {
+        image.addEventListener('error', () => {
+          image.src = fallbackImage;
+        }, { once: true });
+      });
+      dots.innerHTML = slides.map((_, index) => `
+        <button type="button" onclick="goToHeroSlide(${index})" aria-label="Slide ${index + 1}" class="hero-dot ${index === 0 ? 'w-5 bg-amber-400' : 'w-2 bg-white/50'} h-1.5 rounded-full transition-all"></button>
+      `).join('');
+      track.scrollLeft = 0;
     }
 
     function renderCorridorChips() {
@@ -4950,6 +5009,7 @@
     }
 
     let heroSlideIndex = 0;
+    let heroSlideCount = 4;
     let heroCarouselTimer = null;
 
     (function initPortal() {
@@ -5039,7 +5099,7 @@
     function goToHeroSlide(idx) {
       const track = document.getElementById('heroCarouselTrack');
       if (!track) return;
-      heroSlideIndex = idx % 4;
+      heroSlideIndex = idx % heroSlideCount;
       track.scrollTo({ left: track.clientWidth * heroSlideIndex, behavior: 'smooth' });
       document.querySelectorAll('.hero-dot').forEach((dot, i) => {
         dot.className = i === heroSlideIndex
@@ -5053,12 +5113,12 @@
       if (!track) return;
       if (heroCarouselTimer) clearInterval(heroCarouselTimer);
       heroCarouselTimer = setInterval(() => {
-        goToHeroSlide((heroSlideIndex + 1) % 4);
+        goToHeroSlide((heroSlideIndex + 1) % heroSlideCount);
       }, 4200);
       track.addEventListener('scroll', () => {
         if (!track.clientWidth) return;
         const idx = Math.round(track.scrollLeft / track.clientWidth);
-        if (idx !== heroSlideIndex && idx >= 0 && idx < 4) {
+        if (idx !== heroSlideIndex && idx >= 0 && idx < heroSlideCount) {
           heroSlideIndex = idx;
           document.querySelectorAll('.hero-dot').forEach((dot, i) => {
             dot.className = i === heroSlideIndex
