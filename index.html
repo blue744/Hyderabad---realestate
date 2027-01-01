@@ -514,7 +514,7 @@
         </div>
 
         <div id="propShortsStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-3 pb-1"></div>
-        <a href="/propshorts" class="inline-flex rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white">View all channel videos →</a>
+        <a href="/propshorts/" class="inline-flex rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white">View all channel videos →</a>
       </section>
 
       <!-- CURATED COLLECTIONS CAROUSEL -->
@@ -2843,13 +2843,12 @@
       renderVideos([sharedReel]);
       if (count) count.textContent = '1 Shared Reel';
 
-      fetch('/api/propshorts', { headers: { Accept: 'application/json' } })
+      fetch('/propshorts/videos.json', { headers: { Accept: 'application/json' } })
         .then(response => {
           if (!response.ok) throw new Error(`PropShorts feed returned ${response.status}`);
           return response.json();
         })
         .then(data => {
-          if (data.error) console.warn(`PropShorts feed: ${data.error}`);
           if (!Array.isArray(data.videos) || data.videos.length === 0) return;
 
           const videos = data.videos.slice(0, 4);

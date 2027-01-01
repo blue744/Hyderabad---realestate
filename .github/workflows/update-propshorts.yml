@@ -1,0 +1,42 @@
+name: Update PropShorts YouTube videos
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  refresh-channel-videos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Fetch channel uploads
+        run: python scripts/update_propshorts.py
+
+      - name: Publish updated video feed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- propshorts/videos.json; then
+            echo "No PropShorts changes to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add propshorts/videos.json
+          git commit -m "Refresh PropShorts YouTube uploads"
+          git push origin main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

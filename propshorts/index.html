@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PropShorts — The Way Prop India YouTube Videos</title>
+  <meta name="description" content="Watch all The Way Prop India property videos and Shorts, with new uploads added automatically." />
+  <link rel="canonical" href="https://thewaypropindia.com/propshorts/" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-[#0F172A] text-white font-sans antialiased">
+  <header class="sticky top-0 z-30 border-b border-slate-800 bg-[#0F172A]/95 px-4 py-3.5">
+    <div class="mx-auto flex max-w-5xl items-center justify-between">
+      <a href="/" class="font-black text-base">Prop<span class="text-amber-400">Shorts</span></a>
+      <a href="/" class="rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-black text-slate-950">← RERA Directory</a>
+    </div>
+  </header>
+  <main class="mx-auto max-w-5xl space-y-8 px-4 py-6">
+    <section class="space-y-3">
+      <div>
+        <h1 class="text-xl font-black sm:text-2xl">The Way Prop India • YouTube videos</h1>
+        <p class="mt-1 text-sm text-slate-400">Browse the complete channel archive. New uploads sync automatically throughout the week.</p>
+      </div>
+      <div id="uploadsPlaylist" class="hidden aspect-video w-full overflow-hidden rounded-2xl bg-black"></div>
+      <a href="https://www.youtube.com/@Thewaypropindia/videos" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-xl bg-white/10 px-3 py-2 text-xs font-bold text-white">Open full YouTube channel →</a>
+    </section>
+    <section class="space-y-3">
+      <h2 class="text-lg font-black">Latest channel videos</h2>
+      <p id="feedStatus" role="status" class="text-sm text-slate-400">Loading videos…</p>
+      <div id="videoGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+  <script>
+    const videoGrid = document.getElementById('videoGrid');
+    const feedStatus = document.getElementById('feedStatus');
+    const playlist = document.getElementById('uploadsPlaylist');
+
+    function renderVideos(videos) {
+      videoGrid.replaceChildren();
+      videos.forEach(video => {
+        const article = document.createElement('article');
+        article.className = 'overflow-hidden rounded-2xl border border-slate-800 bg-slate-900';
+
+        const link = document.createElement('a');
+        link.href = `https://www.youtube.com/watch?v=${encodeURIComponent(video.video_id)}`;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+
+        const image = document.createElement('img');
+        image.src = `https://i.ytimg.com/vi/${encodeURIComponent(video.video_id)}/hqdefault.jpg`;
+        image.alt = video.title;
+        image.loading = 'lazy';
+        image.className = 'aspect-video w-full object-cover';
+        link.append(image);
+        article.append(link);
+
+        const title = document.createElement('h3');
+        title.className = 'p-4 text-sm font-bold';
+        title.textContent = video.title;
+        article.append(title);
+        videoGrid.append(article);
+      });
+    }
+
+    fetch('./videos.json', { headers: { Accept: 'application/json' } })
+      .then(response => {
+        if (!response.ok) throw new Error(`Video feed returned ${response.status}`);
+        return response.json();
+      })
+      .then(data => {
+        if (data.playlist_url) {
+          const frame = document.createElement('iframe');
+          frame.src = data.playlist_url;
+          frame.title = 'All videos from The Way Prop India';
+          frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          frame.allowFullscreen = true;
+          frame.className = 'h-full w-full';
+          playlist.append(frame);
+          playlist.classList.remove('hidden');
+        }
+        renderVideos(data.videos || []);
+        feedStatus.textContent = data.videos?.length
+          ? `${data.videos.length} recent videos. The playlist above contains the full archive.`
+          : 'No channel videos were returned.';
+      })
+      .catch(error => {
+        console.error('Could not load PropShorts videos:', error);
+        renderVideos([{ video_id: 'pmDqLPpS6Ew', title: 'The Way Prop India Reel' }]);
+        feedStatus.textContent = 'Showing the shared reel. The channel feed will appear after the next successful sync.';
+      });
+  </script>
+</body>
+</html>
