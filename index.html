@@ -28,6 +28,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     :focus-visible { outline: 3px solid #fbbf24 !important; outline-offset: 2px !important; }
+    #searchInput:focus-visible { outline: none !important; outline-offset: 0 !important; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -2976,19 +2977,14 @@
 
     function handleSearchFocus() {
       const shell = document.getElementById('searchInputShell');
-      const premiumShell = document.getElementById('premiumSearchShell');
-      shell?.classList.add('bg-white', 'border-amber-400', 'ring-4', 'ring-amber-100');
-      premiumShell?.classList.add('shadow-[0_22px_70px_-18px_rgba(15,23,42,.48)]');
+      shell?.classList.add('bg-white', 'border-slate-400', 'ring-2', 'ring-slate-200/80');
       const val = document.getElementById('searchInput')?.value.trim();
       if (val) renderSearchSuggestions(val);
-      else renderSearchSuggestions('');
     }
 
     function handleSearchBlur() {
       const shell = document.getElementById('searchInputShell');
-      const premiumShell = document.getElementById('premiumSearchShell');
-      shell?.classList.remove('bg-white', 'border-amber-400', 'ring-4', 'ring-amber-100');
-      premiumShell?.classList.remove('shadow-[0_22px_70px_-18px_rgba(15,23,42,.48)]');
+      shell?.classList.remove('bg-white', 'border-slate-400', 'ring-2', 'ring-slate-200/80');
       hideSearchSuggestions();
     }
 
@@ -3007,26 +3003,8 @@
 
       const terms = getSearchTerms(value);
       if (!terms.length) {
-        const popular = (CITY_CORRIDORS[state.city] || CITY_CORRIDORS['Hyderabad']).slice(0, 5);
-        box.innerHTML = `
-          <div class="px-4 pt-3 pb-2 flex items-center justify-between">
-            <span class="text-[9px] font-black uppercase tracking-[0.14em] text-slate-400">Popular in ${escapeHtml(state.city)}</span>
-            <span class="text-[9px] font-bold text-slate-400">Press Enter to search</span>
-          </div>
-          ${popular.map((term, index) => `
-            <button type="button" data-search-suggestion onclick="quickSearchCorridor(${escapeHtml(JSON.stringify(term))}); hideSearchSuggestions();" class="search-suggestion-row w-full px-4 py-2.5 flex items-center gap-3 text-left hover:bg-amber-50 border-t border-slate-100 ${index === activeSearchSuggestion ? 'bg-amber-50' : ''}">
-              <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.1 7-12a7 7 0 10-14 0c0 6.9 7 12 7 12z"/><circle cx="12" cy="9" r="2"/></svg>
-              </span>
-              <div class="min-w-0">
-                <div class="text-xs sm:text-sm font-black text-slate-900">${escapeHtml(term)}</div>
-                <div class="text-[10px] font-bold text-slate-500">${escapeHtml(state.city)} • Popular location</div>
-              </div>
-              <span class="ml-auto text-slate-300">→</span>
-            </button>
-          `).join('')}
-        `;
-        box.classList.remove('hidden');
+        box.classList.add('hidden');
+        box.innerHTML = '';
         return;
       }
 
